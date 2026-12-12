@@ -1,0 +1,42 @@
+slug: spotify-to-yt-music
+title: Migrate from Spotify to YouTube Music
+summary: Export your Spotify playlists and liked songs, normalize the track metadata, import them into YouTube Music, and safely cancel Spotify Premium.
+source_service: spotify
+destination_service: youtube-music
+last_verified: 2026-12-11
+status: untested
+steps:
+  - kind: pattern
+    id: export-spotify
+    pattern_ref: spotify/export-library
+    optional: false
+    destructive: false
+    notes: Request your Spotify Account Data ZIP and keep a local backup before proceeding.
+
+  - kind: transform
+    id: normalize-playlists
+    title: Normalize Spotify Playlist JSON for YouTube Music
+    script_ref: transforms/spotify-to-yt-music.js
+    input_format: Spotify Playlist1.json
+    output_format: Light Patterns Normalized Track List JSON
+    notes: Runs locally in a sandboxed Web Worker; no data leaves your browser.
+
+  - kind: pattern
+    id: import-yt-music
+    pattern_ref: youtube-music/import-library
+    optional: false
+    destructive: false
+    notes: Verify matched and unmatched tracks in YouTube Music before canceling Spotify.
+
+  - kind: pattern
+    id: cancel-spotify
+    pattern_ref: spotify/cancel-subscription
+    optional: true
+    destructive: true
+    safety_gate:
+      required: true
+      prompt: Confirm your Spotify data is backed up and your YouTube Music library looks right before canceling.
+      checklist:
+        - I have saved a local copy of my_spotify_data.zip.
+        - I have verified my playlists and tracks in YouTube Music.
+        - I understand that canceling stops billing at the end of the current cycle.

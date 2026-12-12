@@ -1,0 +1,69 @@
+name: Validate Catalog
+
+on:
+  pull_request:
+    paths:
+      - "patterns/**"
+      - "migrations/**"
+      - "transforms/**"
+      - "schemas/**"
+      - "scripts/validate-catalog.ts"
+      - ".github/workflows/validate-catalog.yml"
+  push:
+    branches: [main]
+    paths:
+      - "patterns/**"
+      - "migrations/**"
+      - "transforms/**"
+      - "schemas/**"
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Scan for Leaked Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run TruffleHog OSS
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
+
+  validate-schemas:
+    name: Validate Patterns & Migrations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run catalog validator
+        run: npx tsx scripts/validate-catalog.ts
+
+  check-links:
+    name: Check Documentation Links
+    runs-on: ubuntu-latest
+    continue-on-error: true # Avoid blocking PRs on transient 403/rate-limits from SaaS sites
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Lychee Link Checker
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --accept 200,204,403,429 "patterns/**/*.md"
+          fail: true
