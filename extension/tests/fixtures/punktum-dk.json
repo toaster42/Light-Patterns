@@ -1,0 +1,5 @@
+{
+  "provider": "cookiebot",
+  "accept": "Allow all cookies",
+  "reject": "Use necessary cookies only"
+}

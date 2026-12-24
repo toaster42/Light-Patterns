@@ -1,0 +1,122 @@
+{
+    "commands":  [
+                     {
+                         "name":  "install",
+                         "command":  "npm ci --loglevel=error --no-fund --no-audit",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "extensionBuild",
+                         "command":  "npm run build:extension",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "validate",
+                         "command":  "npm run validate",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "lint",
+                         "command":  "npm run lint",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "typecheck",
+                         "command":  "npx tsc --noEmit",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "build",
+                         "command":  "npm run build",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "test",
+                         "command":  "npm run test:extension",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "playground",
+                         "command":  "npm run test:playground",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "live",
+                         "command":  "npm run verify:live",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "retry",
+                         "command":  "npm run verify:live -- eucsyd-dk",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "retryLint",
+                         "command":  "npx eslint extension/tests/live.ts",
+                         "exitCode":  0
+                     }
+                 ],
+    "notes":  "Full live run passed. Repeat on the final selector build passed nine with one screenshot timeout. EUC Syd passed separately after the timeout adjustment.",
+    "reviewerApproved":  true,
+    "qaApproved":  true,
+    "runId":  "RUN-20261224-002",
+    "acceptanceCriteria":  [
+                               {
+                                   "id":  "AC-1",
+                                   "status":  "pass",
+                                   "evidence":  "Strict schemas and fixed selectors. Cookiebot and CookieYes use multiple sites without per-site code. Contract tests reject duplicate IDs, overlapping scopes and arbitrary fields."
+                               },
+                               {
+                                   "id":  "AC-2",
+                                   "status":  "pass",
+                                   "evidence":  "Both locale orders, unsupported controls, lookalike hosts, duplicate buttons and balanced backgrounds tested against the shared matcher and browser fixtures."
+                               },
+                               {
+                                   "id":  "AC-3",
+                                   "status":  "pass",
+                                   "evidence":  "On an unreviewed OneTrust example, the toolbar explains recognition, shows reporting and leaves zero markers and adopted sheets."
+                               },
+                               {
+                                   "id":  "AC-4",
+                                   "status":  "pass",
+                                   "evidence":  "Every fixture exercises keyboard activation, focus, computed style equality and overflow at 200% CSS zoom. Both presets pair white with #075952."
+                               },
+                               {
+                                   "id":  "AC-5",
+                                   "status":  "pass",
+                                   "evidence":  "Repeated activation, two tabs, two undo cycles, replacement cleanup and input retention across fixtures. Real toolbar tests also cover reload, history changes, links and reporting."
+                               },
+                               {
+                                   "id":  "AC-6",
+                                   "status":  "pass",
+                                   "evidence":  "Production playground tested at 360 and 1280 CSS pixels with all providers, shared decision and preset code, reset and balanced simulation. Separate visual review passed."
+                               },
+                               {
+                                   "id":  "AC-7",
+                                   "status":  "pass",
+                                   "evidence":  "Playwright export and reimport after reload. Oversized, malformed and review-bearing files leave the previous draft intact."
+                               },
+                               {
+                                   "id":  "AC-8",
+                                   "status":  "pass",
+                                   "evidence":  "Ten distinct public domains in a US desktop profile. One OneTrust, six Cookiebot and three CookieYes examples. All ten passed the live toolbar and undo checks without submitting consent."
+                               },
+                               {
+                                   "id":  "AC-9",
+                                   "status":  "pass",
+                                   "evidence":  "Offline per-rule tests, evidence and fixture rejection, retirement and CI path checks. Live checks are separate from PR CI."
+                               },
+                               {
+                                   "id":  "AC-10",
+                                   "status":  "pass",
+                                   "evidence":  "Manifest permissions unchanged. Fixture network interception, static bundle checks, unreviewed host and local draft tests passed."
+                               },
+                               {
+                                   "id":  "AC-11",
+                                   "status":  "pass",
+                                   "evidence":  "Clean temporary npm installation and extension build, README and rule guide reviewed, coverage shared from the release catalog."
+                               }
+                           ],
+    "verifiedAtUtc":  "2026-12-24T22:07:50.8456983Z",
+    "specPath":  "factory/specs/SPEC-002-pattern-engine.md"
+}

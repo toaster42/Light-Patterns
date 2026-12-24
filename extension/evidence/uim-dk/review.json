@@ -1,0 +1,13 @@
+{
+  "host": "uim.dk",
+  "digest": "649a14847db7d4b9eacf7e83961d462d3be9fedf73e66c3b8ef7b383cd919197",
+  "before": [
+    "rgb(16, 50, 207)",
+    "rgb(255, 255, 255)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}

@@ -1,0 +1,200 @@
+.studio {
+  background: #f7f6ef;
+  color: #153b38;
+  min-height: 100vh;
+  font: 15px/1.5 system-ui;
+  padding: 24px clamp(16px, 4vw, 60px) 64px;
+  overflow-wrap: anywhere;
+}
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+}
+.studio nav,
+.line,
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studio nav {
+  border-bottom: 1px solid #ccd6cb;
+  padding-bottom: 18px;
+  font-size: 14px;
+}
+.studio nav a,
+.studio strong,
+.studio button,
+.upload {
+  font-weight: 650;
+}
+.studio h1 {
+  font:
+    normal clamp(36px, 5vw, 68px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 36px 0 12px;
+}
+.studio h2 {
+  font:
+    normal 26px Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.studio h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 24px 0 9px;
+}
+.studio p {
+  color: #425c56;
+  margin: 6px 0 12px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+  margin: 30px 0 40px;
+  border: 1px solid #ccd6cb;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.editor,
+.preview {
+  padding: clamp(16px, 3vw, 32px);
+  min-width: 0;
+}
+.editor {
+  background: #fff;
+}
+.editor label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.editor input,
+.editor select {
+  display: block;
+  width: 100%;
+  background: #fafbf8;
+  border: 1px solid #a9bcb5;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-top: 4px;
+  font: 14px/1.5 system-ui;
+}
+.editor .line:last-of-type {
+  margin-top: 22px;
+  font-size: 13px;
+}
+.editor .upload {
+  position: relative;
+  margin: 0;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.editor button,
+.upload {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio button {
+  cursor: pointer;
+}
+.studio button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.studio :focus-visible,
+.upload:focus-within {
+  outline: 3px solid #bf5500;
+  outline-offset: 3px;
+}
+.preview {
+  background: #e2eee7;
+}
+.toggle {
+  background: #fff;
+  border-radius: 20px;
+  padding: 3px;
+}
+.toggle button {
+  border-radius: 18px;
+  text-transform: capitalize;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.toggle [aria-pressed="true"] {
+  background: #103f3b;
+  color: white;
+}
+.preview article {
+  padding: clamp(16px, 3vw, 28px);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #173c3010;
+}
+.preview article strong {
+  font-size: 18px;
+}
+.pair button {
+  flex: 1 1 132px;
+  min-width: 0;
+  color: #275498;
+  background: #fff;
+  border: 1px solid #a8bad4;
+  border-radius: 6px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.pair button:last-child {
+  color: white;
+  background: #244faa;
+  border-color: #244faa;
+}
+.preview aside {
+  font-size: 14px;
+  margin-top: 24px;
+  border-left: 3px solid #075952;
+  padding-left: 14px;
+}
+.catalog {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+}
+.catalog button {
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid #c1cfc5;
+  border-radius: 8px;
+  background: white;
+}
+.catalog button:hover {
+  background: #e2eee7;
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.check input {
+  accent-color: #075952;
+}

@@ -1,7 +1,9 @@
-import type { Rule, Catalog } from "../shared/types";
-import { apply } from "../content/apply";
-
-declare const RULES: Rule[];
+import {
+  providers,
+  taxonomy,
+  type Provider,
+} from "../../shared/pattern-engine/model";
+import type { Catalog } from "../shared/types";
 declare const GUIDES: Catalog;
 
 const title = document.querySelector("h2")!;
@@ -32,25 +34,67 @@ async function run() {
     list.append(link);
     list.hidden = false;
   }
-  const rule = RULES.find(r => "https://" + r.host === url.origin && r.path === url.pathname);
-  if (!rule) return status("No matching rule", "This page is unchanged.");
-  async function execute(rule: Rule, revert: boolean) {
-    const [frame] = await chrome.scripting.executeScript({
-      target: { tabId }, func: apply, args: [rule, revert]
-    });
-    if (!frame?.result) throw Error();
-    return frame.result;
-  }
-  if (await execute(rule, false) !== "applied")
-    return status("Banner not matched", "The reviewed controls aren’t visible here. Nothing changed.");
-  status("Choices rebalanced", rule.explanation, true);
+
+  const [frame] = await chrome.scripting.executeScript({
+    target: { tabId },
+    files: ["content.js"],
+  });
+  const result = frame?.result as { state: string; provider?: Provider };
+  if (!result) throw Error();
+  const name = result.provider && providers[result.provider].name;
+  if (result.state === "recognized")
+    return status(
+      "No matching rule",
+      name +
+        " controls detected. This variant is unreviewed. Nothing changed. You can report it below.",
+    );
+  if (result.state === "balanced")
+    return status(
+      "Matching fills",
+      name + " choices already share a background. Nothing changed.",
+    );
+  if (result.state === "unknown")
+    return status("No matching rule", "This page is unchanged.");
+  if (result.state !== "applied")
+    return status(
+      "Banner not matched",
+      "Could not verify both controls and their layout. Nothing changed.",
+    );
+  status(
+    "Choices rebalanced",
+    name +
+      " · " +
+      taxonomy.issue +
+      ". " +
+      taxonomy.remedy +
+      " applied. No consent was submitted.",
+    true,
+  );
   undo.onclick = async () => {
     try {
-      await execute(rule, true);
-      status("Original styles restored", "Open Light Patterns again to reapply.");
+      await chrome.scripting.executeScript({
+        target: { tabId, documentIds: [frame.documentId!] },
+        func: () => {
+          (
+            window as Window & { lightPatterns?: { clear: () => void } }
+          ).lightPatterns?.clear();
+        },
+      });
+      status(
+        "Original styles restored",
+        "Open Light Patterns again to reapply.",
+      );
     } catch {
-      status("Page unavailable", "Reload the page to restore its original styles.");
+      status(
+        "Page unavailable",
+        "Reload the page to restore its original styles.",
+      );
     }
   };
 }
-run().catch(() => status("Page unavailable", "Open a regular HTTPS page to use Light Patterns."));
+run().catch(() =>
+  status(
+    "Page unavailable",
+    "Open a regular HTTPS page to use Light Patterns.",
+  ),
+);

@@ -13,6 +13,7 @@ export default function HomePage() {
           Crowdsourced methods to export your data, cancel subscriptions, and
           move to a different service.
         </p>
+        <Link className="mt-4 inline-block font-semibold underline underline-offset-4" href="/playground">Explore the pattern playground →</Link>
       </header>
 
       <section className="mb-12">

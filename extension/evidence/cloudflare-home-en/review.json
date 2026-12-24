@@ -1,0 +1,13 @@
+{
+  "host": "www.cloudflare.com",
+  "digest": "1d0c13330cbe93b497de5632c729c36227e613830f0a6a8ab0174b598851139d",
+  "before": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 94, 31)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}

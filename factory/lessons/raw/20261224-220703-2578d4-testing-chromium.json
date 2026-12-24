@@ -1,0 +1,20 @@
+{
+  "id": "L-20261224-2578d4",
+  "agent_role": "factory_qa",
+  "scope": "project",
+  "category": "testing",
+  "severity": "medium",
+  "outcome": "verified_fix",
+  "symptom": "CookieYes choices passed color assertions while the group clipped both edge controls.",
+  "root_cause": "A flex sizing override reduced the intrinsic width of the banner group.",
+  "recommendation": "Verify group bounds and compare whole-group captures alongside per-button styles.",
+  "tags": [
+    "chromium",
+    "layout"
+  ],
+  "created_at": "2026-12-24T22:07:03Z",
+  "verified_pattern": "Preserve native CookieYes flex sizing and check button rectangles against their parent.",
+  "evidence_ref": "extension/evidence/laois-ie/after.png",
+  "project": ".",
+  "run_id": "RUN-20261224-002"
+}

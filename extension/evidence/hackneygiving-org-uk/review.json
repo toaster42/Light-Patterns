@@ -1,0 +1,13 @@
+{
+  "host": "www.hackneygiving.org.uk",
+  "digest": "bcc48c845d1e011ba4ccee62fafce2eb0c05d1eea44a340873c6b9a1c68208bd",
+  "before": [
+    "rgba(0, 0, 0, 0)",
+    "rgb(24, 99, 220)"
+  ],
+  "after": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+  ],
+  "restored": true
+}

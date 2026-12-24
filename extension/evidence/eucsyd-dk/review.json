@@ -1,0 +1,13 @@
+{
+  "host": "www.eucsyd.dk",
+  "digest": "f0a7e251567c109307511438b94e0a40bfe2ac5aad6f8f1d0579418553efd955",
+  "before": [
+    "rgb(16, 50, 207)",
+    "rgb(255, 255, 255)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}

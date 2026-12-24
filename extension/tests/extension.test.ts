@@ -93,7 +93,9 @@ test("toolbar, undo, invalidation and guide links", { timeout: 90000 }, async ()
     }
     await page.goto("https://www.cloudflare.com.example.org/");
     const unknown = await activate(page);
-    assert.match(unknown.text, /No matching rule/);
+    assert.match(unknown.text, /OneTrust controls detected/);
+    assert.equal(await marked.count(),0);
+    assert.equal(await page.evaluate(()=>document.adoptedStyleSheets.length),0);
     assert.equal(await unknown.evaluate("document.querySelectorAll('section a').length.toString()"), "0");
     await unknown.close();
     await page.goto("https://www.spotify.com/?private=example");

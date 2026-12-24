@@ -10,7 +10,9 @@
     "postbuild": "pagefind --site .next/server/app --output-path public/pagefind",
     "start": "next start",
     "lint": "eslint",
-    "validate": "tsx scripts/validate-catalog.ts"
+    "validate": "tsx scripts/validate-catalog.ts",
+    "verify:live": "npm run build:extension && tsx extension/tests/live.ts",
+    "test:playground": "tsx --test tests/playground/*.test.ts"
   },
   "dependencies": {
     "@serwist/next": "^9.6.0",

@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "extension/**"
+      - "shared/pattern-engine/**"
+      - "src/app/playground/**"
+      - "src/app/page.tsx"
+      - "tests/playground/**"
       - "package*.json"
       - "src/lib/catalog.ts"
       - "tsconfig.json"
@@ -17,6 +21,10 @@ on:
     branches: [main]
     paths:
       - "extension/**"
+      - "shared/pattern-engine/**"
+      - "src/app/playground/**"
+      - "src/app/page.tsx"
+      - "tests/playground/**"
       - "package*.json"
       - "src/lib/catalog.ts"
       - "tsconfig.json"
@@ -99,6 +107,11 @@ jobs:
 
       - name: Verify browser companion
         run: npm run test:extension
+
+      - name: Build and verify the playground
+        run: |
+          npm run build
+          npm run test:playground
 
   check-links:
     name: Check Documentation Links

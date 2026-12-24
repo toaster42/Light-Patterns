@@ -1,0 +1,13 @@
+{
+  "host": "punktum.dk",
+  "digest": "0949cb07e89edeba91b87005b103d50bc5694830b6e8f0b964c7e3011b8b49a3",
+  "before": [
+    "rgb(0, 175, 111)",
+    "rgb(215, 38, 65)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}

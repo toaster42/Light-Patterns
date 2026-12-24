@@ -1,0 +1,13 @@
+{
+  "host": "firstfarms.dk",
+  "digest": "e7b45cdf7caad7ec4bb4675bd3f23fed64b8c412f25dbe6fd2db859fa8e37610",
+  "before": [
+    "rgb(255, 255, 255)",
+    "rgb(209, 190, 126)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}

@@ -1,0 +1,13 @@
+{
+  "host": "hcvs.org.uk",
+  "digest": "c4b5bbb16726a9e0ef86873d0f759fee35d098da1608c792ed44d6fc31a89bb6",
+  "before": [
+    "rgba(0, 0, 0, 0)",
+    "rgb(24, 99, 220)"
+  ],
+  "after": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+  ],
+  "restored": true
+}

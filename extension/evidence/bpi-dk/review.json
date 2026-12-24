@@ -1,0 +1,13 @@
+{
+  "host": "bpi.dk",
+  "digest": "6b8fbf1ecf237d8735aff4c0101f8cc8475eb2aa339dde5069ca25e46462a263",
+  "before": [
+    "rgba(0, 0, 0, 0)",
+    "rgb(16, 50, 207)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}
