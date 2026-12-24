@@ -1,0 +1,13 @@
+{
+  "host": "laois.ie",
+  "digest": "7fe941749a4ee13d4d456893212f5a6d78300348d5aee82df3b823c8ca3cc7f8",
+  "before": [
+    "rgb(255, 255, 255)",
+    "rgb(24, 99, 220)"
+  ],
+  "after": [
+    "rgb(255, 255, 255)",
+    "rgb(255, 255, 255)"
+  ],
+  "restored": true
+}

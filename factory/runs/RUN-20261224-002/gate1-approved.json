@@ -1,0 +1,8 @@
+{
+    "runId":  "RUN-20261224-002",
+    "specPath":  "factory/specs/SPEC-002-pattern-engine.md",
+    "specSha256":  "6125e8e0967a1ace1cce150d7073da9e9cac98a23cdde0ece2d674bb4461c2f4",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-24T21:51:07Z",
+    "approvedBy":  "user"
+}

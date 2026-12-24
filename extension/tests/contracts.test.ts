@@ -25,9 +25,9 @@ test("service references and release origin", () => {
 
 test("unpacked files and permissions", () => {
   const folder = "build/extension/";
-  assert.deepEqual(readdirSync(folder).sort(), ["manifest.json", "popup.html", "popup.js"]);
+  assert.deepEqual(readdirSync(folder).sort(), ["content.js", "manifest.json", "popup.html", "popup.js"]);
   assert.deepEqual(JSON.parse(readFileSync(folder + "manifest.json", "utf8")), manifest);
   assert.deepEqual(manifest.permissions, ["activeTab", "scripting"]);
   assert.equal("host_permissions" in manifest, false);
-  assert.doesNotMatch(readFileSync(folder + "popup.js", "utf8"), /fixture|localStorage|chrome\.storage/);
+  for(const file of ["popup.js","content.js"]) assert.doesNotMatch(readFileSync(folder + file, "utf8"), /fixture|localStorage|chrome\.storage|fetch\(/);
 });

@@ -1,12 +1,202 @@
-[{
-  "id": "cloudflare-home-en",
-  "host": "www.cloudflare.com",
-  "path": "/",
-  "locale": "en",
-  "banner": "#onetrust-button-group",
-  "accept": { "selector": "#onetrust-accept-btn-handler", "name": "Accept Cookies" },
-  "reject": { "selector": "#onetrust-reject-all-handler", "name": "Reject All" },
-  "preset": "equal-choice",
-  "explanation": "The banner highlighted Accept Cookies. Both choices now have the same weight. No choice has been made.",
-  "review": { "date": "2026-12-24", "reviewer": "Codex (Chromium)", "evidence": "cloudflare-home-en.md" }
-}]
+[
+  {
+    "version": 1,
+    "provider": "onetrust",
+    "providerVersion": 1,
+    "host": "www.cloudflare.com",
+    "path": "/",
+    "locale": "en",
+    "accept": "Accept Cookies",
+    "reject": "Reject All",
+    "preset": "filled",
+    "id": "cloudflare-home-en",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "1d0c13330cbe93b497de5632c729c36227e613830f0a6a8ab0174b598851139d"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookiebot",
+    "providerVersion": 1,
+    "host": "web2media.dk",
+    "path": "/en/",
+    "locale": "en-GB",
+    "accept": "Allow all cookies",
+    "reject": "Use necessary cookies only",
+    "preset": "filled",
+    "id": "web2media-dk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "8757b9d1e512e3d6a61b4e41190f5d7e4f67fda6829611820f0dbd4c9f19eee8"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookiebot",
+    "providerVersion": 1,
+    "host": "punktum.dk",
+    "path": "/en",
+    "locale": "en",
+    "accept": "Allow all cookies",
+    "reject": "Use necessary cookies only",
+    "preset": "filled",
+    "id": "punktum-dk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "0949cb07e89edeba91b87005b103d50bc5694830b6e8f0b964c7e3011b8b49a3"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookiebot",
+    "providerVersion": 1,
+    "host": "firstfarms.dk",
+    "path": "/en/",
+    "locale": "en-GB",
+    "accept": "Allow all cookies",
+    "reject": "Use necessary cookies only",
+    "preset": "filled",
+    "id": "firstfarms-dk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "e7b45cdf7caad7ec4bb4675bd3f23fed64b8c412f25dbe6fd2db859fa8e37610"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookiebot",
+    "providerVersion": 1,
+    "host": "bpi.dk",
+    "path": "/en/",
+    "locale": "en-US",
+    "accept": "Allow all",
+    "reject": "Deny",
+    "preset": "filled",
+    "id": "bpi-dk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "6b8fbf1ecf237d8735aff4c0101f8cc8475eb2aa339dde5069ca25e46462a263"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookiebot",
+    "providerVersion": 1,
+    "host": "uim.dk",
+    "path": "/",
+    "locale": "da",
+    "accept": "Tillad alle cookies",
+    "reject": "Kun nødvendige cookies",
+    "preset": "filled",
+    "id": "uim-dk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "649a14847db7d4b9eacf7e83961d462d3be9fedf73e66c3b8ef7b383cd919197"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookiebot",
+    "providerVersion": 1,
+    "host": "www.eucsyd.dk",
+    "path": "/",
+    "locale": "da-DK",
+    "accept": "Allow all",
+    "reject": "Deny",
+    "preset": "filled",
+    "id": "eucsyd-dk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "f0a7e251567c109307511438b94e0a40bfe2ac5aad6f8f1d0579418553efd955"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookieyes",
+    "providerVersion": 1,
+    "host": "hcvs.org.uk",
+    "path": "/",
+    "locale": "en-US",
+    "accept": "Accept All",
+    "reject": "Reject All",
+    "preset": "outlined",
+    "id": "hcvs-org-uk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "c4b5bbb16726a9e0ef86873d0f759fee35d098da1608c792ed44d6fc31a89bb6"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookieyes",
+    "providerVersion": 1,
+    "host": "www.hackneygiving.org.uk",
+    "path": "/",
+    "locale": "en",
+    "accept": "Accept All",
+    "reject": "Reject All",
+    "preset": "outlined",
+    "id": "hackneygiving-org-uk",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "bcc48c845d1e011ba4ccee62fafce2eb0c05d1eea44a340873c6b9a1c68208bd"
+    }
+  },
+  {
+    "version": 1,
+    "provider": "cookieyes",
+    "providerVersion": 1,
+    "host": "laois.ie",
+    "path": "/",
+    "locale": "en",
+    "accept": "Accept All",
+    "reject": "Reject All",
+    "preset": "outlined",
+    "id": "laois-ie",
+    "revision": 1,
+    "review": {
+      "date": "2026-12-24",
+      "region": "US",
+      "reviewer": "Codex (Chromium)",
+      "status": "approved",
+      "digest": "7fe941749a4ee13d4d456893212f5a6d78300348d5aee82df3b823c8ca3cc7f8"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "host": "web2media.dk",
+  "digest": "8757b9d1e512e3d6a61b4e41190f5d7e4f67fda6829611820f0dbd4c9f19eee8",
+  "before": [
+    "rgb(255, 255, 255)",
+    "rgb(0, 45, 255)"
+  ],
+  "after": [
+    "rgb(7, 89, 82)",
+    "rgb(7, 89, 82)"
+  ],
+  "restored": true
+}

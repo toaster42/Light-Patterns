@@ -28,18 +28,22 @@ npm run build:extension
 npm run dev
 ```
 
-The build uses Playwright's Chromium to check selectors. The web app serves the guide links at `http://localhost:3000` by default. For a hosted build, set `PWA_ORIGIN` to the app's HTTPS origin without a trailing slash and `NODE_ENV` to `production` before building.
+The build validates the rule catalog, fixtures and review records. The web app serves the guide links at `http://localhost:3000` by default. For a hosted build, set `PWA_ORIGIN` to the app's HTTPS origin without a trailing slash and `NODE_ENV` to `production` before building.
 
 1. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select **build/extension**. Pin Light Patterns for easy access.
 2. Visit the [Cloudflare homepage](https://www.cloudflare.com/) in a fresh profile. If the English cookie banner shows **Reject All** and **Accept Cookies**, click Light Patterns. Both original buttons should now have equal visual weight. No consent is submitted.
 3. Click **Undo changes** in the popup to restore the original styles. You can reopen the popup to undo later. Reloading also clears the change.
 4. On `www.spotify.com`, `accounts.spotify.com`, `open.spotify.com` or `music.youtube.com`, click the extension for relevant catalog guides. Check each guide's verification status before relying on it.
 
-The extension uses **activeTab** to access the current tab when invoked and **scripting** to check the reviewed top-level page and apply reversible styling. It stores no browsing history. Other pages, embedded banners, different languages, previously dismissed banners and regional variants may show no match. Only the [reviewed Cloudflare layout](extension/evidence/cloudflare-home-en.md) has a styling rule.
+The extension uses **activeTab** and **scripting** to inspect the top-level page only when invoked. It stores no browsing history. It recognizes OneTrust, Cookiebot and CookieYes. Unreviewed variants receive an explanation and a reporting option. Styling requires an exact reviewed page, language and control pair. Already matching fills, embedded banners and ambiguous controls stay unchanged.
 
 **Report a pattern** opens a blank GitHub issue. Describe the choices and public page without personal data, review your report, then submit it yourself.
 
-Run `npm run test:extension` for offline fixtures and contract checks. To refresh the live evidence, run `npx tsx extension/tests/live.ts` after building. It visits the public homepage, captures only the button group, and tests undo without choosing either consent option.
+## Pattern playground
+
+Open [the playground](http://localhost:3000/playground) with the web app running. Select one of ten [reviewed examples](extension/rules/live.json), compare filled and outlined choices, simulate already balanced buttons, or edit the labels and export a draft. The examples are synthetic. Importing JSON never authorizes live changes.
+
+See the [rule guide](docs/pattern-rules.md) to contribute. Run `npm run test:extension` for offline fixtures and `npm run build` followed by `npm run test:playground` for PWA tests. Separately, `npm run verify:live` visits the reviewed sites and saves fresh button crops and undo results under `build/live/` without making consent choices.
 
 ## What belongs here
 

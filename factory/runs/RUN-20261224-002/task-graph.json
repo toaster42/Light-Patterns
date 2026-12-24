@@ -1,0 +1,16 @@
+{
+    "criteria":  "T01 AC1-2, T02 AC2-5/10, T03 AC6-7, T04 AC8, T05 AC1-11",
+    "waves":  [
+                  "| 1 | T-01 | Shared contracts, taxonomy, matcher and presets | `shared/pattern-engine/**`, `extension/shared/**`, `extension/build/**`, `package*.json`, `extension/tsconfig.json` | ??? |",
+                  "| 2 | T-02 | Provider recognition, popup and undo | `extension/content/**`, `extension/popup/**`, `extension/manifest.json` | T-01 |",
+                  "| 2 | T-03 | Playground and catalog entry | `src/app/playground/**`, `src/app/page.tsx`, `src/components/playground/**` | T-01 |",
+                  "| 3 | T-04 | Site records, review evidence and fixtures | `extension/rules/**`, `extension/evidence/**`, `extension/tests/fixtures/**` | T-02 |",
+                  "| 4 | T-05 | Regression coverage, CI and docs | `extension/tests/*.ts`, `tests/playground/**`, `.github/workflows/validate-catalog.yml`, `README.md`, `docs/pattern-rules.md` | T-02, T-03, T-04 |"
+              ],
+    "stack_profile":  {
+                          "test":  "npm run test:extension; npm run test:playground",
+                          "build":  "npm run build",
+                          "typecheck":  "npx tsc --noEmit",
+                          "lint":  "npm run lint"
+                      }
+}
