@@ -39,10 +39,40 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, supports SHA-256 repositories
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      # TruffleHog's Git reader rejects SHA-256 repositories. Re-encode the
+      # history locally, retaining both range endpoints and intermediate commits.
+      - name: Prepare compatible history for TruffleHog
+        id: history
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          scan="$RUNNER_TEMP/scan"
+          git init --quiet --object-format=sha1 --initial-branch=scan-head "$scan"
+          git branch scan-head "$HEAD_SHA"
+          refs=(refs/heads/scan-head)
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            git branch scan-base "$BASE_SHA"
+            refs+=(refs/heads/scan-base)
+          fi
+          git fast-export --signed-commits=strip "${refs[@]}" |
+            git -C "$scan" fast-import --quiet
+          git -C "$scan" reset --hard --quiet scan-head
+          echo "head=$(git -C "$scan" rev-parse scan-head)" >> "$GITHUB_OUTPUT"
+          if git -C "$scan" show-ref --verify --quiet refs/heads/scan-base; then
+            echo "base=$(git -C "$scan" rev-parse scan-base)" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Run TruffleHog OSS
         uses: trufflesecurity/trufflehog@main
         with:
+          path: ${{ runner.temp }}/scan
+          base: ${{ steps.history.outputs.base }}
+          head: ${{ steps.history.outputs.head }}
           extra_args: --only-verified
 
   validate-schemas:
