@@ -6,6 +6,41 @@ Light Patterns is a crowdsourced catalog of practical methods for moving away fr
 
 When someone finds a reliable method, others should be able to find it, reuse it, and improve it instead of starting from scratch. Sharing what works reduces duplicated effort and unnecessary AI compute.
 
+## Foundational principles
+
+The [browser companion](factory/knowledge/ROADMAP.md) brings Light Patterns to the page where you make a choice. These principles guide both the extension and the catalog.
+
+1. **Restore agency.** Give competing choices equal visual weight. Make it as easy to decline as to accept.
+2. **Preserve functionality.** Keep the site's controls and consequences intact. Never silently accept, reject, purchase, or cancel on someone's behalf.
+3. **Be transparent.** Explain what changed and why. Let people switch back to the original page in one step.
+4. **Respect privacy.** Match patterns locally. Never collect browsing history or send page contents to a server.
+5. **Fail gracefully.** If a page changes or a match is uncertain, leave the original interface intact.
+6. **Share discoveries.** Make it easy to report a new pattern or a broken rule. Let contributors review exactly what they share before submitting it.
+
+## Try the browser companion
+
+This is an unpacked Manifest V3 pilot for desktop Chromium. From the repository root with Node.js 22.13+ and npm, run
+
+```sh
+npm ci
+npx playwright install chromium --no-shell
+npm run build:extension
+npm run dev
+```
+
+The build uses Playwright's Chromium to check selectors. The web app serves the guide links at `http://localhost:3000` by default. For a hosted build, set `PWA_ORIGIN` to the app's HTTPS origin without a trailing slash and `NODE_ENV` to `production` before building.
+
+1. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select **build/extension**. Pin Light Patterns for easy access.
+2. Visit the [Cloudflare homepage](https://www.cloudflare.com/) in a fresh profile. If the English cookie banner shows **Reject All** and **Accept Cookies**, click Light Patterns. Both original buttons should now have equal visual weight. No consent is submitted.
+3. Click **Undo changes** in the popup to restore the original styles. You can reopen the popup to undo later. Reloading also clears the change.
+4. On `www.spotify.com`, `accounts.spotify.com`, `open.spotify.com` or `music.youtube.com`, click the extension for relevant catalog guides. Check each guide's verification status before relying on it.
+
+The extension uses **activeTab** to access the current tab when invoked and **scripting** to check the reviewed top-level page and apply reversible styling. It stores no browsing history. Other pages, embedded banners, different languages, previously dismissed banners and regional variants may show no match. Only the [reviewed Cloudflare layout](extension/evidence/cloudflare-home-en.md) has a styling rule.
+
+**Report a pattern** opens a blank GitHub issue. Describe the choices and public page without personal data, review your report, then submit it yourself.
+
+Run `npm run test:extension` for offline fixtures and contract checks. To refresh the live evidence, run `npx tsx extension/tests/live.ts` after building. It visits the public homepage, captures only the button group, and tests undo without choosing either consent option.
+
 ## What belongs here
 
 A *pattern* is a reusable, documented method for a specific service or migration. It might be a manual walkthrough, an official export/import workflow, an API-based approach, or a script. Patterns can cover a single step or a complete migration:
@@ -20,9 +55,7 @@ An export is not always a backup of everything: attachments, history, or relatio
 
 ## Use a pattern
 
-This repository is starting with documentation. There is currently no application or command-line tool to install, and no service-specific patterns are published here yet.
-
-When patterns are available:
+The web app includes a catalog with Spotify and YouTube Music guides. Some guides are untested.
 
 1. Search for the source service and, if relevant, the destination service and task (export, cancel, or import).
 2. Check when the method was last verified, whether it applies to your account type or region, and what is known to be unsupported.

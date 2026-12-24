@@ -1,0 +1,25 @@
+{
+    "waves":  [
+                  {
+                      "paths":  "extension/build, extension/shared, package files, tsconfig.json",
+                      "ac":  "8",
+                      "wave":  1
+                  },
+                  {
+                      "paths":  "extension/content, extension/rules, extension/evidence, extension/popup, manifest.json, services.json",
+                      "ac":  "1-7",
+                      "wave":  2
+                  },
+                  {
+                      "paths":  "extension/tests, README.md, .github/workflows",
+                      "ac":  "1-9",
+                      "wave":  3
+                  }
+              ],
+    "stack_profile":  {
+                          "test":  "npm run test:extension",
+                          "build":  "npm run build",
+                          "typecheck":  "npx tsc --noEmit",
+                          "lint":  "npm run lint"
+                      }
+}
