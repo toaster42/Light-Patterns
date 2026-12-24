@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Light Patterns",
+  "version": "0.1.0",
+  "description": "Give cookie choices equal weight and find guides to leave a service.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html", "default_title": "Light Patterns" }
+}

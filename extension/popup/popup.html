@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Light Patterns</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; width: 340px; background: #f8f7ef; color: #123b37; font: 14px/1.5 system-ui }
+  header, footer { display: flex; align-items: center; gap: 10px; padding: 16px 20px }
+  header { background: #103f3b; color: white; font-size: 16px; font-weight: 650 }
+  main, section { padding: 20px }
+  h2 { margin: 0; font: bold 23px Georgia, serif; letter-spacing: -.5px }
+  p { margin: 8px 0 0 }
+  button { margin-top: 16px; padding: 10px; width: 100%; background: #075952; color: white;
+    font: inherit; font-weight: 650; cursor: pointer; border: none; border-radius: 7px }
+  section, footer { border-top: 1px solid #d4dad0 }
+  section { padding-top: 14px }
+  h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px }
+  a { color: #075952; text-underline-offset: 3px }
+  section a { display: block; margin-top: 12px; font-weight: 600 }
+  small { display: block; color: #624413; font-weight: 500 }
+  footer { justify-content: space-between; font-size: 12px }
+  :focus-visible { outline: 3px solid #a04714; outline-offset: 3px }
+</style>
+<header>
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" stroke="#f7db80" stroke-width="2.5">
+    <circle cx="13" cy="13" r="5" fill="#f7db80"/>
+    <path d="M13 0v4m0 18v4M0 13h4m18 0h4M4 4l3 3m12 12 3 3M4 22l3-3M19 7l3-3"/>
+  </svg> Light Patterns
+</header>
+<main aria-live="polite">
+  <h2>Checking this page…</h2>
+  <p></p>
+  <button hidden>Undo changes</button>
+</main>
+<section hidden><h3>Service guides</h3></section>
+<footer>Checked locally <a rel="noreferrer" target="_blank" href="https://github.com/toaster42/Light-Patterns/issues/new">Report a pattern ↗</a></footer>
+<script src="popup.js"></script>
+</html>

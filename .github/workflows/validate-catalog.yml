@@ -3,6 +3,10 @@ name: Validate Catalog
 on:
   pull_request:
     paths:
+      - "extension/**"
+      - "package*.json"
+      - "src/lib/catalog.ts"
+      - "tsconfig.json"
       - "patterns/**"
       - "migrations/**"
       - "transforms/**"
@@ -12,6 +16,10 @@ on:
   push:
     branches: [main]
     paths:
+      - "extension/**"
+      - "package*.json"
+      - "src/lib/catalog.ts"
+      - "tsconfig.json"
       - "patterns/**"
       - "migrations/**"
       - "transforms/**"
@@ -53,6 +61,12 @@ jobs:
 
       - name: Run catalog validator
         run: npx tsx scripts/validate-catalog.ts
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium --no-shell
+
+      - name: Verify browser companion
+        run: npm run test:extension
 
   check-links:
     name: Check Documentation Links

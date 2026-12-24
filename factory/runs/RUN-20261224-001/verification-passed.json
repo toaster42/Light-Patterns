@@ -1,0 +1,96 @@
+{
+    "runId":  "RUN-20261224-001",
+    "specPath":  "factory/specs/SPEC-001-browser-companion.md",
+    "verifiedAtUtc":  "2026-12-24T21:09:53.9820011Z",
+    "commands":  [
+                     {
+                         "name":  "install",
+                         "command":  "npm ci --no-audit --no-fund --loglevel=error",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "validate",
+                         "command":  "npm run validate",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "build",
+                         "command":  "npm run build",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "lint",
+                         "command":  "npm run lint",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "typecheck",
+                         "command":  "npx tsc --noEmit",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "extensionTypes",
+                         "command":  "node_modules/.bin/tsc -p extension",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "test",
+                         "command":  "npm run test:extension",
+                         "exitCode":  0
+                     },
+                     {
+                         "name":  "live",
+                         "command":  "node_modules/.bin/tsx extension/tests/live.ts",
+                         "exitCode":  0
+                     }
+                 ],
+    "acceptanceCriteria":  [
+                               {
+                                   "id":  "AC-1",
+                                   "status":  "pass",
+                                   "evidence":  "Two fixture tabs, manual toolbar invocation, reopening and reload verified in Chromium."
+                               },
+                               {
+                                   "id":  "AC-2",
+                                   "status":  "pass",
+                                   "evidence":  "Live Cloudflare English homepage in US. Compared screenshots and computed fills with no consent action."
+                               },
+                               {
+                                   "id":  "AC-3",
+                                   "status":  "pass",
+                                   "evidence":  "Equal computed styles, dark teal on white (reversed text), 200% CSS zoom, keyboard focus, names, handlers and tab order checked."
+                               },
+                               {
+                                   "id":  "AC-4",
+                                   "status":  "pass",
+                                   "evidence":  "Two undo cycles preserved input, page edits and original DOM. Live check waited for transitions."
+                               },
+                               {
+                                   "id":  "AC-5",
+                                   "status":  "pass",
+                                   "evidence":  "Missing, cloned, hidden, disabled, changed names, opacity, lookalike host, restricted tab and history navigation tested."
+                               },
+                               {
+                                   "id":  "AC-6",
+                                   "status":  "pass",
+                                   "evidence":  "Three Spotify links matched catalog metadata and served expected headings with HTTP 200 from the production PWA."
+                               },
+                               {
+                                   "id":  "AC-7",
+                                   "status":  "pass",
+                                   "evidence":  "Permissions and runtime requests checked on fixtures. Report URL is a blank GitHub issue. No page data included."
+                               },
+                               {
+                                   "id":  "AC-8",
+                                   "status":  "pass",
+                                   "evidence":  "Contract tests cover malformed selectors, review, duplicates, custom payloads, origin and missing services. Bundle inventory checked."
+                               },
+                               {
+                                   "id":  "AC-9",
+                                   "status":  "pass",
+                                   "evidence":  "Clean directory npm install from lockfile and extension tests. README reviewed for setup, six principles, coverage, undo and reporting."
+                               }
+                           ],
+    "reviewerApproved":  true,
+    "qaApproved":  true
+}

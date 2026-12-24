@@ -1,0 +1,8 @@
+{
+    "runId":  "RUN-20261224-001",
+    "specPath":  "factory/specs/SPEC-001-browser-companion.md",
+    "specSha256":  "02e82ab55abb5ac7a37f267262ed9bdba396f74659b34c26b2df0f401f6cc711",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-24T20:53:09Z",
+    "approvedBy":  "user"
+}

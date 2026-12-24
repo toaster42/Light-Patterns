@@ -1,0 +1,12 @@
+[{
+  "id": "cloudflare-home-en",
+  "host": "www.cloudflare.com",
+  "path": "/",
+  "locale": "en",
+  "banner": "#onetrust-button-group",
+  "accept": { "selector": "#onetrust-accept-btn-handler", "name": "Accept Cookies" },
+  "reject": { "selector": "#onetrust-reject-all-handler", "name": "Reject All" },
+  "preset": "equal-choice",
+  "explanation": "The banner highlighted Accept Cookies. Both choices now have the same weight. No choice has been made.",
+  "review": { "date": "2026-12-24", "reviewer": "Codex (Chromium)", "evidence": "cloudflare-home-en.md" }
+}]
