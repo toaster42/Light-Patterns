@@ -20,6 +20,9 @@
 # production
 /build
 public/pagefind/
+public/sw.js
+public/sw.js.map
+public/offline-inventory.json
 
 # misc
 .DS_Store

@@ -17,6 +17,22 @@ The [browser companion](factory/knowledge/ROADMAP.md) brings Light Patterns to t
 5. **Fail gracefully.** If a page changes or a match is uncertain, leave the original interface intact.
 6. **Share discoveries.** Make it easy to report a new pattern or a broken rule. Let contributors review exactly what they share before submitting it.
 
+## Save the catalog offline
+
+Open the homepage in a secure browser and wait for **Ready offline** before disconnecting. Even guides you have never opened, catalog search and the pattern playground work offline. Account changes and external sites still need internet access. **Last synced** shows when your browser saved this copy. Check each guide's review date and status separately.
+
+Choose **Install app** for installation options or continue in your browser. On iPhone or iPad, open Safari and choose **Share → Add to Home Screen**. After installing, open the standalone app online once and check its own offline status.
+
+To try the production app locally with Node.js 22.13+ and npm, run
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Visit [the local catalog](http://localhost:3000). Development mode skips offline sync. The [offline PWA guide](docs/offline-pwa.md) covers updates, storage, troubleshooting, production tests, Vercel deployment and rollback.
+
 ## Try the browser companion
 
 This is an unpacked Manifest V3 pilot for desktop Chromium. From the repository root with Node.js 22.13+ and npm, run
@@ -43,7 +59,7 @@ The extension uses **activeTab** and **scripting** to inspect the top-level page
 
 Open [the playground](http://localhost:3000/playground) with the web app running. Select one of ten [reviewed examples](extension/rules/live.json), compare filled and outlined choices, simulate already balanced buttons, or edit the labels and export a draft. The examples are synthetic. Importing JSON never authorizes live changes.
 
-See the [rule guide](docs/pattern-rules.md) to contribute. Run `npm run test:extension` for offline fixtures and `npm run build` followed by `npm run test:playground` for PWA tests. Separately, `npm run verify:live` visits the reviewed sites and saves fresh button crops and undo results under `build/live/` without making consent choices.
+See the [rule guide](docs/pattern-rules.md) to contribute. Run `npm run test:extension` for offline fixtures and `npm run build` followed by `npm run test:playground` for playground tests. For offline browser tests, install WebKit with `npx playwright install webkit` and run `npm run test:pwa` after the build. Separately, `npm run verify:live` visits the reviewed sites and saves fresh button crops and undo results under `build/live/` without making consent choices.
 
 ## What belongs here
 

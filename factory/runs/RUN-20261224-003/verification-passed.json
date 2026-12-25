@@ -1,0 +1,170 @@
+{
+  "runId": "RUN-20261224-003",
+  "specPath": "factory/specs/SPEC-003-offline-pwa.md",
+  "specSha256": "bf9d06e28d5ebc4992069e52fc05f6f05c91b4ad71d811596e3ad340482cc1a9",
+  "verifiedAtUtc": "2026-12-25T00:01:23Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "playground",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "hosted extension",
+      "command": "npm run build:extension",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Chromium Page.getInstallabilityErrors returned none. Installed, selected standalone and launched in isolated Chromium via CDP, matched standalone media query, then uninstalled. Manifest and PNG dimensions verified locally and on HTTPS. Physical iOS install untested."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "Both browser engines returned correct routes and review metadata for three requested queries. No matches, clear/refocus, keyboard activation, unavailable index with working browse verified."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Exactly four records and routes. Isolated replacement build generated a new starfruit record and removed the old guide from inventory and search."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Chromium and WebKit fresh offline pages, all guides, migration and playground including draft export/import. Separate persistent Chromium restart with local server stopped found and opened library export."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Interruption and quota simulations, same-page file eviction and successful repair, last sync vs review dates, internet notices passed."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Failed refresh kept catalog available, staged replacement reached two homepages, active checklist and draft retained. Clear preserved unrelated cache and re-enable reclaimed controller."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "Only inventory and marker stored. Request/storage checks excluded draft, query and checklist. Offline fallback and online 404 passed."
+    },
+    {
+      "id": "AC-8",
+      "status": "pass",
+      "evidence": "Eight search captures and four homepage captures at 360 and 1280 in both themes. Keyboard focus and accessible polite status regions verified. Actual spoken output and physical device installation not tested."
+    },
+    {
+      "id": "AC-9",
+      "status": "pass",
+      "evidence": "User-approved isolated QA project https://light-patterns-qa-20261224.vercel.app, dpl_2APVKMnh3gVxLqtAy47fwQSUkN6n, snapshot PHmVmmXUb0pYTQX1RRkbM. Manifest, icons, worker root scope and no-store refresh headers, 58 assets, cold offline search, direct guide reload and draft edit passed. Release-mode companion contained four unique QA links, all HTTP 200, no localhost. Main project unchanged."
+    },
+    {
+      "id": "AC-10",
+      "status": "pass",
+      "evidence": "Clean source copy with npm ci, build, lint, types, catalog, companion, playground and PWA suites. README and offline guide checked. Production deployment, stable-host companion rebuild and rollback smoke deferred until explicit approval."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "testName": "manifest, installability, headers and one index record per public guide",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=<group> tests/pwa/catalog.test.ts - Isolated wrong 512px icon at 192px URL, manifest test failed 512x512 vs 192x192",
+      "negativeCase": "Reject incorrectly sized install assets"
+    },
+    {
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=<group> tests/pwa/catalog.test.ts - Missing Pagefind module in isolated build, Chromium cold search timed out awaiting results status",
+      "negativeCase": "No results, unknown offline path and private queries"
+    },
+    {
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=<group> tests/pwa/catalog.test.ts - Missing Pagefind module in isolated build, WebKit cold search timed out awaiting results status",
+      "negativeCase": "Draft round trip and negative storage assertions"
+    },
+    {
+      "testName": "Retry restores an evicted file without reloading a previously ready homepage",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=<group> tests/pwa/catalog.test.ts - Before 2026-12-25T00:01:23Z guard removal the Retry restores test timed out after 15s awaiting ready at line 260",
+      "negativeCase": "Evict /playground and require error before retry"
+    },
+    {
+      "testName": "index failure leaves a working browse list",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=<group> tests/pwa/catalog.test.ts - Removed Search unavailable message in isolated build, index failure assertion timed out at 30s",
+      "negativeCase": "A broken index must leave browse usable"
+    },
+    {
+      "testName": "interruption, quota, retry and a staged replacement preserve active work",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npm run test:pwa - Before reused-worker repair, staged replacement test timed out at Save offline awaiting ready in 15s",
+      "negativeCase": "Quota, interrupted sync and failed staged activation must preserve previous usable work"
+    },
+    {
+      "testName": "interruption, quota, retry and a staged replacement preserve active work",
+      "file": "tests/pwa/origin.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npm run test:pwa - Before reused-worker repair, staged replacement test timed out at Save offline awaiting ready in 15s",
+      "negativeCase": "Quota, interrupted sync and failed staged activation must preserve previous usable work"
+    }
+  ]
+}

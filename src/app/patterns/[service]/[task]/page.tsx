@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/CatalogLink";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { getAllPatterns, getPatternById } from "@/lib/catalog";
@@ -31,6 +31,9 @@ export default async function PatternDetailPage({ params }: PageProps) {
         ← Back to catalog
       </Link>
 
+      <p data-pagefind-ignore className="mt-4 text-sm">
+        You can read saved instructions offline. Accessing your account or following external links requires internet.
+      </p>
       <header className="mt-6 border-b border-neutral-200 pb-6 dark:border-neutral-800">
         <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wide text-neutral-500">
           <span>{p.scope.service}</span>

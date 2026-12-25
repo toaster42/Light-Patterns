@@ -1,0 +1,11 @@
+.env*
+.next
+/build
+*.tsbuildinfo
+next-env.d.ts
+factory
+.github
+node_modules
+public/pagefind
+public/sw.js
+public/offline-inventory.json

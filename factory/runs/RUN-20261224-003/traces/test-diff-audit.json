@@ -1,0 +1,38 @@
+{
+  "newTestFiles": [
+    "tests/pwa/catalog.test.ts",
+    "tests/pwa/origin.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "manifest, installability, headers and one index record per public guide"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "Retry restores an evicted file without reloading a previously ready homepage"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "index failure leaves a working browse list"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "interruption, quota, retry and a staged replacement preserve active work"
+    }
+  ],
+  "inspectedTestFiles": [
+    "tests/pwa/catalog.test.ts",
+    "tests/pwa/origin.ts"
+  ],
+  "hardViolations": [],
+  "notes": "New production PWA suite and isolated origin helper. No existing tests removed, disabled, or relaxed."
+}
