@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/CatalogLink";
 import { notFound } from "next/navigation";
 import {
   getAllMigrations,
@@ -66,6 +66,9 @@ export default async function MigrationDetailPage({ params }: PageProps) {
         </p>
       </header>
 
+      <p data-pagefind-ignore className="mb-4 text-sm">
+        Account actions require internet. Checklist progress lasts only until you leave or reload this page.
+      </p>
       <MigrationRunner steps={resolvedSteps} />
     </main>
   );

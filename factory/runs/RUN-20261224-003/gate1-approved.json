@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261224-003",
+    "specPath":  "factory/specs/SPEC-003-offline-pwa.md",
+    "specSha256":  "bf9d06e28d5ebc4992069e52fc05f6f05c91b4ad71d811596e3ad340482cc1a9",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-24T23:37:56Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}

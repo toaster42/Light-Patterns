@@ -1,0 +1,166 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:pwa"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "Build inventory",
+          "owned_paths": [
+            "next.config.ts",
+            "src/app/next.config.ts",
+            "scripts/pwa",
+            "package.json",
+            "package-lock.json",
+            "tsconfig.json",
+            ".gitignore"
+          ],
+          "instructions": "Build versioned same-origin inventory after Pagefind and bundle worker separately",
+          "acceptance_criteria": [
+            "AC-3",
+            "AC-4",
+            "AC-9"
+          ],
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "Offline worker",
+          "owned_paths": [
+            "src/app/sw.ts",
+            "src/app/offline",
+            "src/lib/offline"
+          ],
+          "instructions": "Implement versioned atomic offline snapshot with status and recovery",
+          "acceptance_criteria": [
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7"
+          ],
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "Installation",
+          "owned_paths": [
+            "src/app/manifest.ts",
+            "src/app/manifest",
+            "src/app/layout.tsx",
+            "src/app/favicon.ico",
+            "public/icons",
+            "src/components/install"
+          ],
+          "instructions": "Manifest icons metadata and installation guidance",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-8"
+          ],
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-04",
+          "title": "Search",
+          "owned_paths": [
+            "src/components/search",
+            "src/lib/search",
+            "src/app/patterns",
+            "src/app/migrations"
+          ],
+          "instructions": "Accessible Pagefind search and metadata",
+          "acceptance_criteria": [
+            "AC-2",
+            "AC-3",
+            "AC-8"
+          ],
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-05",
+          "title": "Homepage",
+          "owned_paths": [
+            "src/app/page.tsx",
+            "src/components/offline",
+            "src/app/globals.css"
+          ],
+          "instructions": "Wire worker, install, search and offline controls",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8"
+          ],
+          "depends_on": [
+            "T-02",
+            "T-03",
+            "T-04"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "tasks": [
+        {
+          "id": "T-06",
+          "title": "QA and docs",
+          "owned_paths": [
+            "tests/pwa",
+            ".github/workflows/validate-catalog.yml",
+            "README.md",
+            "docs/offline-pwa.md",
+            "vercel.json"
+          ],
+          "instructions": "Production browser tests CI and docs. Parent handles preview.",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8",
+            "AC-9",
+            "AC-10"
+          ],
+          "depends_on": [
+            "T-05"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261224-003",
+  "spec_id": "SPEC-003",
+  "specSha256": "bf9d06e28d5ebc4992069e52fc05f6f05c91b4ad71d811596e3ad340482cc1a9",
+  "target_project": ".",
+  "base_head_ref": "b0435f241683f52062ddc802086055cb37a55be6a66d6b526a8caa108f7ea29e"
+}

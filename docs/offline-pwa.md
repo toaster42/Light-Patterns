@@ -1,0 +1,49 @@
+# Using Light Patterns offline
+
+## First visit and installation
+
+Open the homepage while online. Wait for **Ready offline** and a **Last synced** time. The browser saves the whole public catalog, search index, app assets and playground, including pages you haven't opened. You can use a regular tab or install the app.
+
+- In Chrome or Edge, choose **Install app**, or use the browser's install icon or menu. The browser decides when it can offer installation.
+- On an iPhone or iPad, use Safari's **Share → Add to Home Screen**. Enable **Open as Web App** if shown and tap **Add**. Launch the icon while online and wait for **Ready offline** there too. A standalone app may have separate storage.
+- If the browser cannot save offline data, keep using the catalog online. Installation is optional.
+
+Search runs locally. Try “Spotify cancellation”, “library export” or “YouTube Music migration”. Use the down arrow to focus a result, Enter to open it and Escape in the search box to clear the query. If search is unavailable, browse the links below it.
+
+## Storage, updates and recovery
+
+**Last synced** tells you when your browser saved the catalog. Each guide's review date and verification status describe the instructions themselves. A fresh download can still contain an untested guide. External websites, sign-in and account changes require internet access.
+
+Search text, checklist selections and imported draft files stay out of the offline cache. Checklists and draft edits last only in their tab. Export a draft before closing or reloading that tab. The app downloads public files from its own origin. It does not save third-party pages or add private query URLs to the snapshot.
+
+- Choose **Check for updates** online. When a complete replacement is available, **Reload to update** refreshes open catalog homepages. Existing checklist and playground tabs keep their work. Reload those tabs yourself when ready.
+- If sync fails, reconnect, check available storage and choose **Retry**. An interrupted download cannot replace a complete copy. If the browser evicts saved files, reopen online to restore the catalog.
+- **Clear offline data** removes this app's offline caches and registration. Select **Save offline** to opt in again. Clearing browser site data separately also removes your preference.
+
+## Reproduce the production checks
+
+From a clean checkout with Node.js 22.13+ and npm, run
+
+```sh
+npm ci
+npx playwright install --with-deps chromium webkit --no-shell
+npm run validate
+npm run lint
+npm run build
+npx tsc --noEmit
+npm run test:extension
+npm run test:playground
+npm run test:pwa
+```
+
+The npm build runs Next.js, Pagefind and the offline inventory and worker generator. Use `npm start` to test the result at [localhost](http://localhost:3000). Development mode skips sync. Use separate browser profiles or ports for development and production tests to avoid an old worker on the same origin.
+
+The browser suite starts its own production server. It exercises cold offline navigation, local search and drafts, storage errors and staged replacement on an isolated test origin. Review light and dark captures at 360 and 1280 pixels under `build/screens/`. WebKit automation does not verify installation on a physical iPhone or iPad. Check the installed icon, standalone launch, offline relaunch, visible keyboard focus and spoken status updates on target devices before claiming device coverage.
+
+## Preview, promotion and rollback
+
+1. Check project history before deploying. Vercel can send a project's first deployment to production. For a new project, use an isolated QA project with no public production domain. For an existing project, link it and run `vercel deploy --target=preview` from the candidate checkout. Use the authenticated preview URL if deployment protection is enabled. Never retry with `--prod` before Gate 2.
+2. On HTTPS check `/manifest.webmanifest`, all declared icons, root worker scope, and refresh headers on `/sw.js` and `/offline-inventory.json`. In a fresh profile open only the homepage, wait for **Ready offline**, disconnect, close the tab, reopen, search and reload a guide directly. Check the playground too.
+3. Build the unpacked companion for this preview. Set `NODE_ENV=production` and `PWA_ORIGIN` to the exact HTTPS origin without a trailing slash, then run `npm run build:extension`. Load `build/extension` in Chromium and check the Spotify and YouTube Music links against that origin. Keep preview builds out of releases.
+4. After explicit Gate 2 approval, record the current production deployment URL, if any. For a preview in that same project, run `vercel promote <preview-url>`. For a separate QA project, link the intended production project and deploy the same approved revision with `vercel deploy --prod`. Check the production domain in a fresh profile and an existing profile. Repeat the HTTPS and offline tests. Rebuild the companion with the production origin, inspect generated links for localhost and preview origins, and verify the production guide links before distribution.
+5. If verification fails, use `vercel rollback <previous-production-url>` for a known-good prior release and repeat the checks. On first launch without a prior deployment, pause distribution and fix forward. Returning readers can use **Check for updates** and **Reload to update** once the good version is available. Readers who remain offline retain their last completed snapshot.

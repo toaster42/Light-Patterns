@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/CatalogLink";
 import live from "../../../extension/rules/live.json";
 import { validateRules } from "../../../shared/pattern-engine/schema";
 import Playground from "./Playground";

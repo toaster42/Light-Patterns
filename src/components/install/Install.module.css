@@ -1,0 +1,54 @@
+.install,
+.dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #103f3b;
+  color: #fff;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.install:hover,
+.dialog button:hover {
+  background: #075952;
+}
+
+.install:focus-visible,
+.dialog button:focus-visible {
+  outline: 3px solid #b75013;
+  outline-offset: 3px;
+}
+
+.dialog {
+  margin: auto;
+  width: min(28rem, 92vw);
+  max-height: 90dvh;
+  padding: clamp(20px, 5vw, 32px);
+  border-radius: 18px;
+  background: #f8f7ef;
+  color: #103f3b;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+.dialog::backdrop { background: rgb(5 28 25 / 60%); }
+.dialog h2 { font: 1.7rem/1.16 Georgia, serif; }
+.dialog h3 { font-weight: 650; }
+.dialog p { margin: 4px 0 18px; }
+.dialog form { text-align: right; }
+
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .install { display: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .install,
+  .dialog button { background: #f7db80; color: #103f3b; }
+  .install:hover,
+  .dialog button:hover { background: #ffedb3; }
+  .dialog { background: #143632; color: #f8f7ef; }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/CatalogLink";
 import type { Migration } from "../../../schemas/migration.schema";
 
 export interface ResolvedStep {
@@ -134,9 +134,11 @@ export function MigrationRunner({ steps }: { steps: ResolvedStep[] }) {
                 gateUnlocked ? (
                   <Link
                     href={`/patterns/${step.pattern_ref}`}
+                    target="_blank"
+                    rel="noopener"
                     className="font-medium underline hover:text-neutral-700 dark:hover:text-neutral-200"
                   >
-                    Open pattern instructions →
+                    Open pattern instructions in a new tab ↗
                   </Link>
                 ) : (
                   <span className="text-neutral-400">

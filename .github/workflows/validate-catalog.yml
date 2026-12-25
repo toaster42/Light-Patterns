@@ -5,11 +5,14 @@ on:
     paths:
       - "extension/**"
       - "shared/pattern-engine/**"
-      - "src/app/playground/**"
-      - "src/app/page.tsx"
-      - "tests/playground/**"
+      - "src/**"
+      - "public/**"
+      - "tests/**"
       - "package*.json"
-      - "src/lib/catalog.ts"
+      - "scripts/pwa/**"
+      - "next.config.ts"
+      - "vercel.json"
+      - ".vercelignore"
       - "tsconfig.json"
       - "patterns/**"
       - "migrations/**"
@@ -22,11 +25,14 @@ on:
     paths:
       - "extension/**"
       - "shared/pattern-engine/**"
-      - "src/app/playground/**"
-      - "src/app/page.tsx"
-      - "tests/playground/**"
+      - "src/**"
+      - "public/**"
+      - "tests/**"
       - "package*.json"
-      - "src/lib/catalog.ts"
+      - "scripts/pwa/**"
+      - "next.config.ts"
+      - "vercel.json"
+      - ".vercelignore"
       - "tsconfig.json"
       - "patterns/**"
       - "migrations/**"
@@ -102,16 +108,17 @@ jobs:
       - name: Run catalog validator
         run: npx tsx scripts/validate-catalog.ts
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium --no-shell
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit --no-shell
 
       - name: Verify browser companion
         run: npm run test:extension
 
-      - name: Build and verify the playground
+      - name: Build and verify offline catalog and playground
         run: |
           npm run build
           npm run test:playground
+          npm run test:pwa
 
   check-links:
     name: Check Documentation Links

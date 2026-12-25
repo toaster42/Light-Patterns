@@ -1,72 +1,68 @@
-import Link from "next/link";
+import CatalogLink from "@/components/CatalogLink";
+import Install from "@/components/install/Install";
+import OfflineStatus from "@/components/offline/OfflineStatus";
+import Search from "@/components/search/Search";
 import { getAllMigrations, getAllPatterns } from "@/lib/catalog";
+
+function Review({ status, date }: { status: string; date: string }) {
+  return (
+    <span className="catalog-review">
+      <strong>{status}</strong>
+      <span>Review date <time dateTime={date}>{date}</time></span>
+    </span>
+  );
+}
 
 export default function HomePage() {
   const migrations = getAllMigrations();
   const patterns = getAllPatterns();
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <header className="mb-12">
-        <h1 className="text-3xl font-bold tracking-tight">Light Patterns</h1>
-        <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-          Crowdsourced methods to export your data, cancel subscriptions, and
-          move to a different service.
-        </p>
-        <Link className="mt-4 inline-block font-semibold underline underline-offset-4" href="/playground">Explore the pattern playground →</Link>
-      </header>
+    <main className="catalog">
+      <div className="catalog-wrap">
+        <header className="catalog-nav">
+          <span className="catalog-brand">Light Patterns</span>
+          <CatalogLink href="/playground">Pattern playground <span aria-hidden="true">↗</span></CatalogLink>
+          <Install />
+        </header>
 
-      <section className="mb-12">
-        <h2 className="mb-4 text-xl font-semibold">Migrations</h2>
-        <div className="grid gap-4">
+        <div className="catalog-intro">
+          <h1>Take your data with you.</h1>
+          <p>Find community guides to export your data, cancel subscriptions and switch services.</p>
+          <Search />
+        </div>
+        <OfflineStatus />
+
+        <section className="catalog-section" aria-labelledby="migration-heading">
+          <h2 id="migration-heading">Migrations</h2>
           {migrations.map((m) => (
-            <Link
-              key={m.slug}
-              href={`/migrations/${m.slug}`}
-              className="block rounded-lg border border-neutral-200 p-5 transition hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
-            >
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="font-medium">{m.title}</h3>
-                <span className="rounded bg-neutral-100 px-2 py-0.5 text-xs uppercase dark:bg-neutral-800">
-                  {m.status}
-                </span>
+            <CatalogLink key={m.slug} href={`/migrations/${m.slug}`} className="catalog-card catalog-migration">
+              <div>
+                <span className="catalog-kicker">{m.steps.length} steps</span>
+                <h3>{m.title}</h3>
+                <p>{m.summary}</p>
               </div>
-              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-                {m.summary}
-              </p>
-              <p className="mt-3 text-xs text-neutral-500">
-                {m.steps.length} steps · Verified {m.last_verified}
-              </p>
-            </Link>
+              <Review status={m.status} date={m.last_verified} />
+            </CatalogLink>
           ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="mb-4 text-xl font-semibold">Atomic Patterns</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {patterns.map(({ frontmatter: p }) => (
-            <Link
-              key={p.id}
-              href={`/patterns/${p.id}`}
-              className="block rounded-lg border border-neutral-200 p-5 transition hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">
-                  {p.scope.service} · {p.scope.task}
+        </section>
+        <section className="catalog-section" aria-labelledby="guides-heading">
+          <h2 id="guides-heading">Individual guides</h2>
+          <div className="catalog-grid">
+            {patterns.map(({ frontmatter: p }) => (
+              <CatalogLink key={p.id} href={`/patterns/${p.id}`} className="catalog-card">
+                <span className="catalog-kicker">
+                  {p.scope.service.replaceAll("-", " ")} · {p.scope.task}
                 </span>
-                <span className="rounded bg-neutral-100 px-2 py-0.5 text-xs dark:bg-neutral-800">
-                  {p.execution_tier}
-                </span>
-              </div>
-              <h3 className="mt-2 font-medium">{p.title}</h3>
-              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-                {p.summary}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <p className="catalog-method">Method · {p.execution_tier.replaceAll("_", " ")}</p>
+                <Review status={p.verification.status} date={p.verification.last_verified} />
+              </CatalogLink>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }
