@@ -2,6 +2,12 @@
 
 Start the app with `npm run dev` and open [the playground](http://localhost:3000/playground). Pick a provider, load a reviewed example, then edit the exact page, language and labels. Try both presets and the matching-fills checkbox. The playground renders local simulations and sends no requests to the entered host.
 
+## Report a banner or propose a correction
+
+Choose **Prepare a report** in the playground to describe a new or broken rule. The report starts without a draft. Select **Include current draft** to share the current simulation as a proposal. Inspect the preview, including the host, path, labels and any free text. Remove private details before copying. Discarding the report leaves your playground draft intact.
+
+After offline sync you can prepare a report without a connection. When online, search for duplicates, then paste into the public consent form and submit on GitHub. Edit the issue to correct details and follow the linked PR and release for updates. See the [contribution guide](../CONTRIBUTING.md) for examples. A report or simulation alone never approves a rule or changes a guide's verification status.
+
 ## What the terms mean
 
 **Unequal visual prominence** is the issue. In this release, reviewers compare the fills of two original buttons offering opposite consent decisions. A difference is a signal for review. It establishes neither intent nor a legal conclusion.

@@ -1,0 +1,165 @@
+{
+  "runId": "RUN-20261225-001",
+  "specPath": "factory/specs/SPEC-004-community-contributions.md",
+  "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+  "verifiedAtUtc": "2026-12-26T00:17:40Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci --no-audit --no-fund --loglevel=error",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "catalog",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "formatter",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "playground",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Catalog, playground and Chromium popup open the local report flow. The synthetic private tab remained unchanged and sent no tab information."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "The popup sent only the fixed root request with no referrer. Preview rejected private subject details, made no external requests and kept text out of web storage. Discard cleared the fields."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Validated opt-in draft round-trip, untrusted fields, 64 KiB limit, import failure preserving the prior draft, and draft-free plain-language reporting."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Offline preview, clipboard success and denial, manual selection, edit, cancel and intercepted GitHub handoff passed. No real issue posted."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Walked through synthetic new, needs information, duplicate, declined, under review and release examples in CONTRIBUTING.md. Parsed both forms and checked required plain text inputs and public warnings."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Checked matching, stale and missing evidence digests. Catalog status stayed untested. Reviewed the partial cancellation example, separate migration checklist and fixture undo checks."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "Reviewed 17 captures with Chromium and WebKit at 360 and 1280, light and dark, plus the popup. Keyboard focus return and error role checked. Permissions unchanged. Spoken assistive output not tested."
+    },
+    {
+      "id": "AC-8",
+      "status": "pass",
+      "evidence": "Validated internal links across README, CONTRIBUTING and both guides. Clean npm ci copy ran the build and all suites including the synthetic handoff. GitHub hosted rendering awaits default branch."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "testName": "reports require observations but no provider or review authority",
+      "file": "shared/contributions/report.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npx tsx --test shared/contributions/report.test.ts with naive formatter and blank links — Missing expected exception for whitespace-only observations",
+      "negativeCase": "Reject forged review metadata"
+    },
+    {
+      "testName": "reject private page details and keep pasted Markdown inert",
+      "file": "shared/contributions/report.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npx tsx --test shared/contributions/report.test.ts with naive formatter and blank links — Missing expected exception for private subject",
+      "negativeCase": "Reject query and fragment and fence embedded Markdown"
+    },
+    {
+      "testName": "consent proposals round-trip through the strict draft parser",
+      "file": "shared/contributions/report.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npx tsx --test shared/contributions/report.test.ts with naive formatter and blank links — Missing expected exception for unsupported draft version",
+      "negativeCase": "Reject oversize, selectors and authority fields"
+    },
+    {
+      "testName": "handoff links never include report data",
+      "file": "shared/contributions/report.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npx tsx --test shared/contributions/report.test.ts with naive formatter and blank links — Blank link failed duplicate-search URL assertion",
+      "negativeCase": "Prevent user data in handoff URLs"
+    },
+    {
+      "testName": "prepare a report opens a fixed PWA link without sharing the active page",
+      "file": "extension/tests/extension.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=\"prepare a report\" extension/tests/extension.test.ts before fix — Missing Prepare a report in old popup",
+      "negativeCase": "Check no referrer or opener from private tab"
+    },
+    {
+      "testName": "reports stay local until an explicit handoff and include drafts only by choice",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=\"reports stay local\" tests/pwa/catalog.test.ts before fix — Old app failed assertion that the companion entry opens a report",
+      "negativeCase": "Reject clipboard access and invalid draft without loss"
+    },
+    {
+      "testName": "interruption, quota, retry and a staged replacement preserve active work",
+      "file": "tests/pwa/catalog.test.ts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=\"interruption, quota\" tests/pwa/catalog.test.ts before fix — Old controller reload erased example.org/news, producing an empty subject",
+      "negativeCase": "Reject loss of open report after update in another tab"
+    }
+  ]
+}

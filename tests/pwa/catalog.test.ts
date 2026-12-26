@@ -4,6 +4,7 @@ import { mkdirSync } from "node:fs";
 import { chromium, webkit, type Browser, type Page } from "playwright";
 import { getAllMigrations, getAllPatterns } from "../../src/lib/catalog";
 import { newGuide, oldGuide, production, testOrigin } from "./origin";
+import { parseDraft } from "../../shared/pattern-engine/schema";
 
 const catalog = new Map<string, { status: string; last_verified: string }>([
   ...getAllPatterns().map(
@@ -258,9 +259,134 @@ test("Retry restores an evicted file without reloading a previously ready homepa
     await phase(page, "error");
     await page.getByText("Retry", { exact: true }).click();
     await phase(page, "ready");
-    assert.ok(await page.evaluate(async () => !!(await caches.match("/playground"))));
+    assert.ok(
+      await page.evaluate(async () => !!(await caches.match("/playground"))),
+    );
   } finally {
     await page.context().close();
+  }
+});
+
+test("reports stay local until an explicit handoff and include drafts only by choice", async () => {
+  const context = await browser.newContext();
+  context.setDefaultTimeout(8000);
+  const external: string[] = [];
+  await context.route("**/*", (route) => {
+    const url = route.request().url();
+    if (new URL(url).origin === app.origin) return route.continue();
+    external.push(url);
+    return route.fulfill({
+      contentType: "text/html",
+      body: "Synthetic issue form",
+    });
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(app.origin + "/#report");
+    await phase(page, "ready");
+    const dialog = page.getByRole("dialog");
+    const action = (name: string) => dialog.getByRole("button", { name });
+    const subject = dialog.getByLabel("Public page or guide");
+    const preview = dialog.getByLabel("Report preview");
+    const handoff = dialog.getByRole("link", { name: "Open GitHub form" });
+    const issues =
+      "https://github.com/toaster42/Light-Patterns/issues/new?template=";
+    const fill = async () => {
+      await subject.fill("example.org/news");
+      await dialog.getByLabel("Expected behavior").fill("Both options visible");
+      await dialog
+        .getByLabel("Observed behavior")
+        .fill("Only one option visible");
+      await dialog.getByLabel("Steps to reproduce").fill("Open the page");
+    };
+    assert.ok(await dialog.isVisible(), "the companion entry opens a report");
+    await context.setOffline(true);
+    await page.evaluate(`Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error("Denied")) },
+    })`);
+    await fill();
+    await subject.fill("example.org/?private=query#secret");
+    await action("Preview report").click();
+    await dialog
+      .getByRole("alert")
+      .filter({ hasText: /queries/ })
+      .waitFor();
+    await subject.fill("example.org/news");
+    await action("Preview report").click();
+    assert.doesNotMatch(await preview.inputValue(), /private|secret|Draft/);
+    assert.equal(await handoff.getAttribute("href"), issues + "consent.yml");
+    await action("Copy report").click();
+    await dialog.getByText(/Copy unavailable/).waitFor();
+    assert.ok(
+      await preview.evaluate(
+        (el: HTMLTextAreaElement) =>
+          el.selectionStart === 0 && el.selectionEnd === el.value.length,
+      ),
+    );
+    await action("Edit report").click();
+    await dialog.getByLabel("Report type").selectOption("catalog");
+    await subject.fill("Example Music cancellation, step 3");
+    await action("Preview report").click();
+    const text = await preview.inputValue();
+    assert.match(text, /Example Music cancellation, step 3/);
+    await page.evaluate(`Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async text => { window.testCopy = text; } },
+    })`);
+    await action("Copy report").click();
+    await dialog.getByText(/Copied\./).waitFor();
+    assert.equal(await page.evaluate("window.testCopy"), text);
+    assert.doesNotMatch(
+      await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])),
+      /Example Music cancellation|private=query/,
+    );
+    await context.setOffline(false);
+    assert.deepEqual(external, []);
+    const target = issues + "catalog.yml";
+    assert.equal(await handoff.getAttribute("href"), target);
+    const opened = context.waitForEvent("page");
+    await handoff.click();
+    const github = await opened;
+    await github.waitForURL(target);
+    await github.close();
+    assert.equal(await preview.inputValue(), text);
+    await page.keyboard.press("Escape");
+    await page
+      .locator("button:focus")
+      .filter({ hasText: "Prepare a report" })
+      .waitFor();
+    await page.keyboard.press("Enter");
+    assert.equal(await subject.inputValue(), "");
+    await action("Discard").click();
+    assert.deepEqual(external, [target]);
+
+    await page.goto(app.origin + "/playground", { waitUntil: "networkidle" });
+    const host = page.getByLabel("Exact host");
+    await host.fill("saved.example.org");
+    await page.locator("input[type=file]").setInputFiles({
+      name: "invalid.json",
+      mimeType: "application/json",
+      buffer: Buffer.from('{"review":"approved"}'),
+    });
+    await page.getByText(/Import failed/).waitFor();
+    assert.equal(await host.inputValue(), "saved.example.org");
+    await page.getByRole("button", { name: "Prepare a report" }).click();
+    await fill();
+    await action("Preview report").click();
+    assert.doesNotMatch(await preview.inputValue(), /saved\.example\.org/);
+    await action("Edit report").click();
+    await dialog.getByLabel("Include current draft").check();
+    await action("Preview report").click();
+    const proposal = await preview.inputValue();
+    const draft = parseDraft(
+      proposal.slice(proposal.indexOf("{"), proposal.lastIndexOf("}") + 1),
+    );
+    assert.equal(draft.host, "saved.example.org");
+    await action("Discard").click();
+    assert.equal(await host.inputValue(), draft.host);
+    assert.deepEqual(external, [target]);
+  } finally {
+    await context.close();
   }
 });
 
@@ -311,6 +437,9 @@ test(
       const other = await context.newPage();
       await other.goto(origin);
       await phase(other, "ready");
+      await other.getByRole("button", { name: "Prepare a report" }).click();
+      const subject = other.getByLabel("Public page or guide");
+      await subject.fill("example.org/news");
       mode.updated = true;
       mode.interrupt = true;
       await page.getByText("Check for updates").click();
@@ -346,6 +475,11 @@ test(
         "draft.example.org",
       );
       await checklist.getByText("Completed", { exact: true }).waitFor();
+      assert.equal(await subject.inputValue({ timeout: 3000 }), "example.org/news");
+      await Promise.all([
+        other.waitForEvent("load", { timeout: 10000 }),
+        other.getByRole("button", { name: "Discard" }).click(),
+      ]);
       for (const tab of [page, other]) {
         await phase(tab, "ready");
         assert.equal(
@@ -367,7 +501,9 @@ test(
       await phase(page, "cleared");
       await page.getByText("Save offline").click();
       await phase(page, "ready");
-      assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller));
+      assert.ok(
+        await page.evaluate(() => !!navigator.serviceWorker.controller),
+      );
     } finally {
       await context.close();
       server.close();

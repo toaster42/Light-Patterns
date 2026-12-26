@@ -5,6 +5,9 @@ import {
 } from "../../shared/pattern-engine/model";
 import type { Catalog } from "../shared/types";
 declare const GUIDES: Catalog;
+declare const REPORT_URL: string;
+
+document.querySelector<HTMLAnchorElement>("#prepare")!.href = REPORT_URL;
 
 const title = document.querySelector("h2")!;
 const detail = document.querySelector("p")!;

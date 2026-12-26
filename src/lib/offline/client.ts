@@ -56,7 +56,10 @@ function controllerChanged() {
   const previous = controller;
   controller = navigator.serviceWorker.controller;
   if (!stopped && previous && controller && previous !== controller) {
-    location.reload();
+    // Another tab may apply an update while this one holds an unsent report.
+    const dialog = document.querySelector("dialog[open]");
+    if (dialog) dialog.addEventListener("close", () => location.reload(), { once: true });
+    else location.reload();
     return;
   }
   check();

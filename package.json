@@ -10,6 +10,7 @@
     "build": "next build",
     "postbuild": "tsx scripts/pwa/pages.ts && pagefind --site .next/catalog-pages --output-path public/pagefind && tsx scripts/pwa/build.ts",
     "test:pwa": "tsx --test tests/pwa/*.test.ts",
+    "test:contributions": "tsx --test shared/contributions/*.test.ts",
     "start": "next start",
     "lint": "eslint",
     "validate": "tsx scripts/validate-catalog.ts",

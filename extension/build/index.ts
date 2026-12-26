@@ -8,11 +8,8 @@ import services from "../services.json";
 async function main() {
   const rules = validateRules(live);
   rules.forEach((rule) => checkEvidence(rule));
-  const guides = catalog(
-    services,
-    process.env.PWA_ORIGIN ?? "http://localhost:3000",
-    process.env.NODE_ENV === "production",
-  );
+  const origin = process.env.PWA_ORIGIN ?? "http://localhost:3000";
+  const guides = catalog(services, origin, process.env.NODE_ENV === "production");
   const out = "build/extension/";
   mkdirSync(out, { recursive: true });
   copyFileSync("extension/manifest.json", out + "manifest.json");
@@ -22,7 +19,10 @@ async function main() {
     outfile: out + "popup.js",
     bundle: true,
     target: "chrome120",
-    define: { GUIDES: JSON.stringify(guides) },
+    define: {
+      GUIDES: JSON.stringify(guides),
+      REPORT_URL: JSON.stringify(origin + "/#report"),
+    },
   });
   await build({
     entryPoints: ["extension/content/apply.ts"],

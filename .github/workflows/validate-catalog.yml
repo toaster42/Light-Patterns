@@ -5,6 +5,10 @@ on:
     paths:
       - "extension/**"
       - "shared/pattern-engine/**"
+      - "shared/contributions/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
+      - "CONTRIBUTING.md"
       - "src/**"
       - "public/**"
       - "tests/**"
@@ -25,6 +29,10 @@ on:
     paths:
       - "extension/**"
       - "shared/pattern-engine/**"
+      - "shared/contributions/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/pull_request_template.md"
+      - "CONTRIBUTING.md"
       - "src/**"
       - "public/**"
       - "tests/**"
@@ -107,6 +115,9 @@ jobs:
 
       - name: Run catalog validator
         run: npx tsx scripts/validate-catalog.ts
+
+      - name: Verify local report formatting
+        run: npm run test:contributions
 
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit --no-shell
