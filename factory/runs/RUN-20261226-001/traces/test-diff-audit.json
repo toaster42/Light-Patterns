@@ -1,0 +1,34 @@
+{
+  "newTestFiles": [
+    "tests/playground/wording.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/playground/wording.test.ts",
+    "tests/playground/studio.test.ts",
+    "tests/pwa/catalog.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/playground/wording.test.ts",
+      "testName": "neutral wording preserves the offer and undo restores each exact pair"
+    },
+    {
+      "file": "tests/playground/wording.test.ts",
+      "testName": "switching resets the comparison and factual wording cannot be rewritten"
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Two unit tests and additional assertions within existing Chromium and WebKit coverage."
+}

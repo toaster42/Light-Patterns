@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useReducer, useState } from "react";
+import { examples, initialWording, visibleLabels, wordingReducer } from "./wording";
 import ReportDialog from "@/components/contributions/ReportDialog";
 import {
   providers,
@@ -40,6 +41,90 @@ function sample(r: Rule): Draft {
 }
 
 export default function Playground({ rules }: { rules: Rule[] }) {
+  const [wording, setWording] = useState(false);
+  return (
+    <>
+      <div className={styles.activities} role="group" aria-label="Activity">
+        <button aria-pressed={!wording} onClick={() => setWording(false)}>
+          Cookie choices
+        </button>
+        <button aria-pressed={wording} onClick={() => setWording(true)}>
+          Neutral wording
+        </button>
+      </div>
+      <div hidden={wording}>
+        <CookieChoices rules={rules} />
+      </div>
+      {wording && <Wording />}
+    </>
+  );
+}
+
+function Wording() {
+  const [state, dispatch] = useReducer(wordingReducer, initialWording);
+  const { example, isNeutral } = state;
+  const labels = visibleLabels(state);
+  const factual = example.kind === "factual";
+
+  return (
+    <section className={styles.layout} aria-label="Wording simulation">
+      <div className={styles.editor}>
+        <h2>Sample prompts</h2>
+        <p>Look for the difference between describing a choice and judging it.</p>
+        <div className={styles.samples} role="group" aria-label="Examples">
+          {examples.map((item, index) => (
+            <button
+              key={item.id}
+              aria-pressed={example.id === item.id}
+              onClick={() => dispatch({ type: "select", example: item })}
+            >
+              <span aria-hidden="true">0{index + 1}</span>
+              {item.title}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={styles.preview}>
+        <div className={styles.line}>
+          <strong role="status">{factual ? "No change needed" : isNeutral ? "Neutral wording shown" : "Original wording"}</strong>
+          {!factual && (
+            <button className={styles.rewrite} onClick={() => dispatch({ type: "toggle" })}>
+              {isNeutral ? "Undo" : "Show neutral wording"}
+            </button>
+          )}
+        </div>
+        <article className={styles.prompt}>
+          <svg aria-hidden="true" width="94" height="58" viewBox="0 0 94 58" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+            <path fill="#f9e6a2" d="M49 22h28a9 9 0 0 1 9 9v7a9 9 0 0 1-9 9h-3l2 8-12-8H49a9 9 0 0 1-9-9v-7a9 9 0 0 1 9-9Z"/>
+            <path fill="#e2eee7" d="M18 6h31a11 11 0 0 1 11 11v6a11 11 0 0 1-11 11H31L17 44l2-10a11 11 0 0 1-12-11v-6A11 11 0 0 1 18 6Z"/>
+            <path d="M21 17h25M21 23h16M68 13l4-7m2 10 8-4"/>
+          </svg>
+          <h2>{example.prompt}</h2>
+          <div className={styles.labels}>
+            <button type="button" disabled>{labels.accept}</button>
+            <button type="button" disabled>{labels.decline}</button>
+          </div>
+          <small>Simulation only · These buttons are inactive</small>
+        </article>
+        <aside>
+          <strong>{factual ? "A factual trade-off" : "Spot the pressure"}</strong>
+          <p>{example.explanation}</p>
+          {isNeutral && (
+            <>
+              <strong>Original wording</strong>
+              <ul aria-label="Original wording" className={styles.originals}>
+                <li>{example.original.accept}</li>
+                <li>{example.original.decline}</li>
+              </ul>
+            </>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function CookieChoices({ rules }: { rules: Rule[] }) {
   const [draft, setDraft] = useState(() => sample(rules[0]));
   const [balanced, setBalanced] = useState(false);
   const [message, setMessage] = useState("");

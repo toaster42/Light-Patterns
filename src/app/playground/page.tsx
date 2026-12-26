@@ -12,12 +12,12 @@ export default function Page() {
       <div className={styles.wrap}>
         <nav>
           <Link href="/">← Light Patterns</Link>
-          <span>Consent patterns / 01</span>
+          <span>Local simulations</span>
         </nav>
         <h1>Pattern playground</h1>
         <p>
-          Compare cookie choices and draft a rule locally. This simulation never
-          visits the site or submits consent.
+          Balance cookie buttons or explore how wording shapes a choice.
+          These examples stay on your device and never act on a live site.
         </p>
         <Playground rules={validateRules(live)} />
       </div>

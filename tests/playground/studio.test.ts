@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { parseDraft } from "../../shared/pattern-engine/schema";
 
 test("draft import rejects unsafe data", () => {
@@ -96,16 +96,119 @@ test(
           fullPage: true,
         });
       }
+      const button = (name: string) =>
+        page.getByRole("button", { name, exact: true });
+      const host = page.getByLabel("Exact host");
+      await host.fill("example.org");
       await page.getByRole("checkbox").check();
+      const reviewed = page.getByRole("heading", { name: /Reviewed examples/ });
+      const count = await reviewed.innerText();
+      const simulation = page.getByRole("region", {
+        name: "Wording simulation",
+      });
+      const status = simulation.getByRole("status");
+      const choices = simulation.locator("button:disabled");
+      async function activate(name: string) {
+        const control = button(name);
+        await control.focus();
+        await page.keyboard.press("Enter");
+        assert.ok(await page.locator("button:focus-visible").count());
+      }
+      async function checkPair(labels: readonly string[]) {
+        assert.deepEqual(await choices.allTextContents(), labels);
+        for (const label of labels) assert.ok(await button(label).isDisabled());
+        const [left, right] = await choices.evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const css = getComputedStyle(node);
+            return [
+              css.color,
+              css.backgroundColor,
+              css.fontWeight,
+              node.clientWidth,
+            ];
+          }),
+        );
+        assert.deepEqual(left, right);
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+      }
+      assert.equal(
+        await button("Cookie choices").getAttribute("aria-pressed"),
+        "true",
+      );
+      await button("Cookie choices").focus();
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await button("Neutral wording").evaluate(
+          (el) => el === document.activeElement,
+        ),
+      );
+      await page.keyboard.press("Enter");
+      assert.equal(await host.isVisible(), false);
+      for (const [width, title, original, neutral] of [
+        [
+          1280,
+          "Weekly newsletter",
+          ["Send me weekly tips", "No, I prefer to stay uninformed"],
+          ["Subscribe to weekly tips", "No thanks"],
+        ],
+        [
+          320,
+          "One-time promotion",
+          ["Yes, I love saving", "No, I like paying more"],
+          ["Apply 10% off this order", "Continue without 10% off"],
+        ],
+      ] as const) {
+        await page.setViewportSize({ width, height: 900 });
+        await activate(title);
+        for (let i = 0; i < 2; i++) {
+          await checkPair(original);
+          await activate("Show neutral wording");
+          await checkPair(neutral);
+          assert.match(await status.innerText(), /neutral wording shown/i);
+          assert.deepEqual(
+            await simulation.getByRole("listitem").allTextContents(),
+            original,
+          );
+          assert.ok(
+            await button("Undo").evaluate(
+              (el) => el === document.activeElement,
+            ),
+          );
+          await activate("Undo");
+          assert.match(await status.innerText(), /original wording/i);
+          await checkPair(original);
+        }
+        await activate("Show neutral wording");
+      }
+      await activate("Factual consequence");
+      await checkPair(["Apply 10% off this order", "Continue without 10% off"]);
+      assert.match(await status.innerText(), /no change needed/i);
+      assert.equal(await button("Undo").count(), 0);
+      assert.equal(await button("Show neutral wording").count(), 0);
+      await activate("Cookie choices");
+      assert.equal(await reviewed.innerText(), count);
+      assert.equal(await host.inputValue(), "example.org");
+      assert.ok(await page.getByRole("checkbox").isChecked());
+      assert.equal(
+        await button("outlined").getAttribute("aria-pressed"),
+        "true",
+      );
       assert.equal(
         await page.locator("aside").getAttribute("data-decision"),
         "balanced",
       );
       await page.getByRole("checkbox").uncheck();
-      await page.getByLabel("Exact host").fill("example.org");
       const pending = page.waitForEvent("download");
       await page.getByText("Export JSON").click();
       const file = await (await pending).path();
+      const draft = parseDraft(readFileSync(file, "utf8"));
+      assert.equal(draft.host, "example.org");
+      assert.equal(draft.preset, "outlined");
+      assert.equal(draft.provider, "cookiebot");
       await page.reload({ waitUntil: "networkidle" });
       const upload = page.locator("input[type=file]");
       await upload.setInputFiles(file);
