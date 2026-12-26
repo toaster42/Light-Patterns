@@ -10,7 +10,9 @@ Open the homepage while online. Wait for **Ready offline** and a **Last synced**
 
 Search runs locally. Try “Spotify cancellation”, “library export” or “YouTube Music migration”. Use the down arrow to focus a result, Enter to open it and Escape in the search box to clear the query. If search is unavailable, browse the links below it.
 
-After **Ready offline**, disconnect and open the playground from the homepage. Select **Neutral wording** to try all three samples, even if you never opened the playground online. **Show neutral wording** and **Undo** work offline for the newsletter and promotion. Choosing a sample resets its labels. Switching back to **Cookie choices** preserves your draft. Reloading the page resets both activities, so export any draft you want to keep first.
+After **Ready offline**, disconnect and open the playground from the homepage. Select **Neutral wording** to try all three samples, even if you never opened the playground online. **Show neutral wording** and **Undo** work offline for the newsletter and promotion. Choosing a sample resets its labels.
+
+Select **Cancellation** to [compare both paths](pattern-rules.md#compare-cancellation-paths) offline. **Reset** returns to the current plan overview. Switching versions starts the new path at its overview. Leaving the activity clears the simulated outcome. Returning to **Cookie choices** preserves your draft, but reloading resets all three activities. Export any draft you want to keep before reloading.
 
 ## Prepare a report offline
 

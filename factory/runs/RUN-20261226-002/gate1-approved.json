@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261226-002",
+    "specPath":  "factory/specs/SPEC-007-cancellation-transparency.md",
+    "specSha256":  "9a38936def274abbe46b83bd7f221e30c2462ce0276847195bf862eb36cc4471",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-26T04:35:38Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}

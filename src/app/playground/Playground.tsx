@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducer, useState } from "react";
+import Cancellation from "./Cancellation";
 import { examples, initialWording, visibleLabels, wordingReducer } from "./wording";
 import ReportDialog from "@/components/contributions/ReportDialog";
 import {
@@ -40,22 +41,24 @@ function sample(r: Rule): Draft {
   };
 }
 
+const activities = ["Cookie choices", "Neutral wording", "Cancellation"] as const;
+
 export default function Playground({ rules }: { rules: Rule[] }) {
-  const [wording, setWording] = useState(false);
+  const [activity, setActivity] = useState<(typeof activities)[number]>("Cookie choices");
   return (
     <>
       <div className={styles.activities} role="group" aria-label="Activity">
-        <button aria-pressed={!wording} onClick={() => setWording(false)}>
-          Cookie choices
-        </button>
-        <button aria-pressed={wording} onClick={() => setWording(true)}>
-          Neutral wording
-        </button>
+        {activities.map((name) => (
+          <button key={name} aria-pressed={activity === name} onClick={() => setActivity(name)}>
+            {name}
+          </button>
+        ))}
       </div>
-      <div hidden={wording}>
+      <div hidden={activity !== "Cookie choices"}>
         <CookieChoices rules={rules} />
       </div>
-      {wording && <Wording />}
+      {activity === "Neutral wording" && <Wording />}
+      {activity === "Cancellation" && <Cancellation />}
     </>
   );
 }

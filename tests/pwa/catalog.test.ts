@@ -181,6 +181,15 @@ for (const engine of [chromium, webkit]) {
         await match.focus();
         await page.keyboard.press("Enter");
         await page.waitForURL(app.origin + oldGuide);
+        await page.getByText("Last reviewed:", { exact: true }).waitFor();
+        assert.equal(catalog.get(oldGuide)?.status, "untested");
+        const guide = await page.locator("main").innerText();
+        assert.match(guide, /untested/i);
+        assert.match(guide, /zero-priced trial/i);
+        assert.match(guide, /partner billing/i);
+        assert.match(guide, /Manage your plan/);
+        assert.match(guide, /Cancel subscription/);
+        assert.doesNotMatch(guide, /Last verified:/i);
         for (const path of [...catalog.keys(), "/playground"]) {
           const response = await page.goto(app.origin + path);
           assert.equal(response?.status(), 200);
@@ -209,9 +218,35 @@ for (const engine of [chromium, webkit]) {
         await button("One-time promotion").click();
         await button("Show neutral wording").click();
         assert.ok(await button("Apply 10% off this order").isDisabled());
+        await button("Cancellation").click();
+        for (const version of ["Buried", "Clear"]) {
+          await button(version).click();
+          await button("Cancel subscription").click();
+          if (version === "Buried")
+            await button("Continue cancellation").click();
+          await button("Confirm simulated cancellation").click();
+          assert.ok(
+            await page
+              .getByRole("heading", { name: "Subscription canceled" })
+              .isVisible(),
+          );
+          await button("Reset").click();
+          assert.ok(
+            await page
+              .getByRole("heading", { name: "Plan overview" })
+              .isVisible(),
+          );
+        }
+        await button("Cancel subscription").click();
         assert.equal(await storage(), beforeStorage);
         assert.deepEqual(requests.slice(beforeRequests), []);
         await page.reload({ waitUntil: "networkidle" });
+        await button("Cancellation").click();
+        assert.ok(
+          await page
+            .getByRole("heading", { name: "Plan overview" })
+            .isVisible(),
+        );
         await button("Neutral wording").click();
         assert.ok(await button("Send me weekly tips").isDisabled());
         await button("Cookie choices").click();

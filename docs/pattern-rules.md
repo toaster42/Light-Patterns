@@ -8,6 +8,17 @@ In the playground, choose **Neutral wording** and **Weekly newsletter**. Select 
 
 Try **Factual consequence** next. “Continue without 10% off” describes a real cost difference, so the playground leaves it alone. The sample buttons are inactive. These examples cannot become consent rules or change a live site. Return to **Cookie choices** to resume your draft.
 
+## Compare cancellation paths
+
+Choose **Cancellation** in the playground. Try either version first.
+
+- **Buried** takes three steps. Find **Cancel subscription** below **Keep subscription**, choose **Continue cancellation** to pass the offer, then review the terms and select **Confirm simulated cancellation**.
+- **Clear** takes two steps. **Cancel subscription** has the same prominence as **Keep subscription** and leads straight to the same review. Check when paid access ends before confirming.
+
+The counts describe the direct path from the overview through confirmation. Switching versions, scrolling, **Back** and **Reset** do not count. Try **Back** to reconsider or **Keep subscription** to see the renewal outcome. **Reset** restarts the selected version.
+
+The exercise uses a fictional plan. The separate [Spotify cancellation guide](../patterns/spotify/cancel-subscription.md) is based on public documentation and remains **untested** on a live account.
+
 ## Report a banner or propose a correction
 
 Choose **Prepare a report** in the playground to describe a new or broken rule. The report starts without a draft. Select **Include current draft** to share the current simulation as a proposal. Inspect the preview, including the host, path, labels and any free text. Remove private details before copying. Discarding the report leaves your playground draft intact.

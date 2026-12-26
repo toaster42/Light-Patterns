@@ -1,0 +1,6 @@
+{
+  "runId": "RUN-20261226-002",
+  "approvedBy": "user",
+  "approvedAtUtc": "2026-12-26T04:45:16.835920+00:00",
+  "deliveryAction": "Push feature/cancellation-transparency and open a pull request against main. No merge, deployment, store submission or account actions."
+}

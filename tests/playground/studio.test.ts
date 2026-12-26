@@ -189,6 +189,120 @@ test(
       assert.match(await status.innerText(), /no change needed/i);
       assert.equal(await button("Undo").count(), 0);
       assert.equal(await button("Show neutral wording").count(), 0);
+      await button("Neutral wording").focus();
+      await page.keyboard.press("Tab");
+      assert.ok(
+        await button("Cancellation").evaluate(
+          (el) => el === document.activeElement,
+        ),
+      );
+      await page.keyboard.press("Enter");
+      const flow = page.getByRole("region", {
+        name: "Cancellation simulation",
+      });
+      const heading = flow.getByRole("status").getByRole("heading");
+      const keep = "Keep subscription";
+      const cancel = "Cancel subscription";
+      const confirm = "Confirm simulated cancellation";
+      const overview = "Plan overview";
+      const review = "Review cancellation";
+      const offer = "Before you go";
+      assert.equal(await heading.innerText(), overview);
+      assert.match(await flow.getByRole("status").innerText(), /June 30.*\$8/);
+      assert.equal(await flow.locator("a, input, form").count(), 0);
+
+      async function move(action: string, expected: string) {
+        await button(action).press("Enter");
+        assert.equal(await heading.innerText(), expected);
+        assert.ok(
+          await heading.evaluate((el) => el === document.activeElement),
+        );
+        assert.match(await flow.innerText(), /simulation only/i);
+        assert.equal(
+          await button(confirm).count(),
+          expected === review ? 1 : 0,
+        );
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+      }
+      for (const [version, width, route] of [
+        [
+          "Clear",
+          1280,
+          [
+            [cancel, review],
+            [confirm, "Subscription canceled"],
+          ],
+        ],
+        [
+          "Buried",
+          320,
+          [
+            [cancel, offer],
+            ["Continue cancellation", review],
+            [confirm, "Subscription canceled"],
+          ],
+        ],
+      ] as const) {
+        await page.setViewportSize({ width, height: 900 });
+        await activate(version);
+        assert.equal(
+          await button(version).getAttribute("aria-pressed"),
+          "true",
+        );
+        if (version === "Clear") {
+          const style = (name: string) =>
+            button(name).evaluate((el) => {
+              const css = getComputedStyle(el);
+              return [
+                css.backgroundColor,
+                css.color,
+                css.font,
+                el.clientWidth,
+                el.clientHeight,
+              ];
+            });
+          assert.deepEqual(await style(keep), await style(cancel));
+        }
+        for (const [action, expected] of route) {
+          await move(action, expected);
+          if (expected === review) {
+            const terms = await flow.getByRole("status").innerText();
+            assert.match(terms, /\$8.*renewal/i);
+            assert.match(terms, /access ends on June 30/i);
+            assert.match(terms, /keep your account/i);
+          }
+        }
+        assert.match(
+          await button(version).innerText(),
+          new RegExp(route.length + " steps"),
+        );
+        const path = flow.getByRole("list", { name: version + " path" });
+        assert.deepEqual(
+          await path.getByRole("listitem").allTextContents(),
+          route.map(([action]) => action),
+        );
+        await move("Reset", overview);
+        await move(cancel, version === "Clear" ? review : offer);
+        await move("Back", overview);
+        await move(keep, "Subscription kept");
+        await move("Reset", overview);
+      }
+      await move(cancel, offer);
+      await move(keep, "Subscription kept");
+      await move("Reset", overview);
+      await move(cancel, offer);
+      await move("Clear", overview);
+      await move(cancel, review);
+      await move(keep, "Subscription kept");
+      await activate("Neutral wording");
+      await checkPair([
+        "Send me weekly tips",
+        "No, I prefer to stay uninformed",
+      ]);
       await activate("Cookie choices");
       assert.equal(await reviewed.innerText(), count);
       assert.equal(await host.inputValue(), "example.org");

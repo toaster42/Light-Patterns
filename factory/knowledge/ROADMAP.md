@@ -15,6 +15,7 @@ The [foundational principles](../../README.md#foundational-principles) apply to 
 | v0.1.0 | [SPEC-004](../specs/SPEC-004-community-contributions.md) | Private report preparation, public GitHub submissions and separate review checklists |
 | v0.1.0 | [SPEC-005](../specs/SPEC-005-extension-distribution.md) | Chrome package and listing materials, Edge smoke test and Firefox assessment |
 | v0.1.0 | [SPEC-006](../specs/SPEC-006-neutral-wording.md) | Offline comparisons of newsletter and promotional wording with undo and a factual counterexample |
+| v0.1.0 | [SPEC-007](../specs/SPEC-007-cancellation-transparency.md) | Offline cancellation walkthroughs and a documentation-only review of the US Spotify guide |
 
 ## Minor Patches (In Flight / Out-of-Roadmap)
 
@@ -26,7 +27,7 @@ None recorded.
 
 ## Next
 
-- Evaluate buried cancellation actions, preselected extras and artificial urgency.
+- Evaluate preselected extras and artificial urgency.
 
 ## Risks / Dependencies
 

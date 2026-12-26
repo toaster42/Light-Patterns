@@ -1,0 +1,159 @@
+{
+  "runId": "RUN-20261226-002",
+  "specPath": "factory/specs/SPEC-007-cancellation-transparency.md",
+  "specSha256": "9a38936def274abbe46b83bd7f221e30c2462ce0276847195bf862eb36cc4471",
+  "verifiedAtUtc": "2026-12-26T04:43:55Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "distribution",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "package",
+      "command": "npm run package:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "The production playground defaults to Cookie choices. Keyboard navigation reached Cancellation. Both path selectors work before the first simulated action. The exercise contains no form, external link or input."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "Chromium exercised two forward actions in Clear and three in Buried. The extra retention screen is the only difference in step count. Equal prominence verified using dimensions, colors and typography."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Unit tests reject a premature confirmation and disallow an offer on Clear. Browser checks verify renewal, access and account terms, explicit confirmation, keep and back navigation."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Reducer tests covered reset and switching from every screen. Production tests retained the cookie draft, reviewed count and export, and verified neutral wording reset and undo."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Compared US Spotify cancellation, billing confirmation and refund sources against the manual guide. Differentiated paid and trial access, manager and member roles, and provider billing. No signed-in access or account action."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Catalog validation passed. Search, guide and offline checks show untested and the reviewed date. In-memory component checks covered all four status branches. The ID, manual tier, schema and route are unchanged."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "Chromium and WebKit cold offline walkthroughs passed after homepage sync, including reset, reload, storage and network assertions. Chrome keyboard and focus checks passed. Eighteen screenshots cover six states at desktop, 320 px and native 200% zoom."
+    },
+    {
+      "id": "AC-8",
+      "status": "pass",
+      "evidence": "Compared README, both public guides and the playground introduction to the production exercise. All regression suites passed. No extension source changes. Chrome ZIP SHA-256 remains 84ad6b6104c69e8165ce68f58dfa68545d9cb69b47bca838086a8091d82f3797."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "file": "tests/playground/cancellation.test.ts",
+      "testName": "only the buried path adds an offer before explicit confirmation",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/cancellation.test.ts failed, stub returned overview instead of review",
+      "negativeCase": "Disallow confirmation from overview or offer and reject offers on clear path."
+    },
+    {
+      "file": "tests/playground/cancellation.test.ts",
+      "testName": "keep, reset and switching cannot carry a cancellation into another path",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/cancellation.test.ts failed, stub returned overview instead of kept",
+      "negativeCase": "Terminal states cannot be flipped by pressing another action."
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts against prior production build. Timeout after 3000ms waiting for Cancellation button",
+      "negativeCase": "Switching versions must not carry across outcomes or modify a consent draft."
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts against prior production build. Stale search review date 2026-12-11 vs expected 2026-12-25.",
+      "negativeCase": "Offline exercise must not require prior visits or persist the outcome."
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts against prior production build. Stale search review date 2026-12-11 vs expected 2026-12-25.",
+      "negativeCase": "Offline exercise must not require prior visits or persist the outcome."
+    }
+  ]
+}
