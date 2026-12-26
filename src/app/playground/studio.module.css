@@ -200,8 +200,8 @@
 }
 .activities {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 360px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 540px;
   padding: 4px;
   margin-top: 24px;
   background: #fff;
@@ -285,4 +285,94 @@
   list-style: disc;
   padding-left: 20px;
   margin-top: 4px;
+}
+.routes {
+  display: grid;
+  gap: 20px;
+  margin-top: 22px;
+  font-size: 14px;
+}
+.routes button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccd6cb;
+  text-decoration: none;
+}
+.routes button[aria-pressed="true"] {
+  background: #fff4ce;
+  border-color: #aa7923;
+}
+.routes button:hover {
+  border-color: #075952;
+}
+.routes span {
+  font: italic 17px Georgia, serif;
+}
+.routes ol {
+  margin: 10px 0 0 24px;
+  padding-left: 18px;
+  list-style: decimal;
+  color: #425c56;
+  line-height: 1.85;
+}
+.routes li[aria-current] {
+  color: #075952;
+  font-weight: 700;
+}
+.plan {
+  margin-top: 20px;
+  text-align: center;
+}
+.plan p {
+  max-width: 42ch;
+  margin: 12px auto;
+  text-wrap: pretty;
+}
+.plan small {
+  display: block;
+  margin-top: 16px;
+  color: #46615c;
+}
+.options,
+.buried {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 10px;
+}
+.options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-auto-rows: 1fr;
+}
+.options button,
+.buried button:first-child {
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  background: #103f3b;
+}
+.options button:hover,
+.buried button:first-child:hover {
+  background: #075952;
+}
+.reset,
+.buried button:last-child {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+.buried button:last-child {
+  justify-self: center;
+  font-weight: 400;
+  color: #425c56;
+}
+@media (max-width: 440px) {
+  .activities {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+  }
 }

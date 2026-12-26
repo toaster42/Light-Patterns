@@ -145,7 +145,10 @@ export default async function PatternDetailPage({ params }: PageProps) {
       {/* Verification & Official Docs */}
       <footer className="mt-10 border-t border-neutral-200 pt-6 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-400">
         <p>
-          <strong>Last verified:</strong> {p.verification.last_verified} (
+          <strong>
+            {p.verification.status === "untested" ? "Last reviewed:" : "Last verified:"}
+          </strong>{" "}
+          {p.verification.last_verified} (
           {p.verification.tested_by.replaceAll("_", " ")})
         </p>
         <p className="mt-1">{p.verification.what_was_tested}</p>

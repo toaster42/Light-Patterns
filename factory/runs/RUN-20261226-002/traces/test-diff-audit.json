@@ -1,0 +1,34 @@
+{
+  "newTestFiles": [
+    "tests/playground/cancellation.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/playground/cancellation.test.ts",
+    "tests/playground/studio.test.ts",
+    "tests/pwa/catalog.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/playground/cancellation.test.ts",
+      "testName": "only the buried path adds an offer before explicit confirmation"
+    },
+    {
+      "file": "tests/playground/cancellation.test.ts",
+      "testName": "keep, reset and switching cannot carry a cancellation into another path"
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Two unit tests and additional assertions within existing Chromium and WebKit scenarios."
+}
