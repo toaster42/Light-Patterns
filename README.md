@@ -35,7 +35,9 @@ Visit [the local catalog](http://localhost:3000). Development mode skips offline
 
 ## Try the browser companion
 
-This is an unpacked Manifest V3 pilot for desktop Chromium. From the repository root with Node.js 22.13+ and npm, run
+The **unpacked pilot** for desktop Chromium includes service guide shortcuts. The **Chrome store edition** focuses on comparing cookie choices, undo and voluntary reporting. Guides remain available in the web app. The [distribution guide](docs/extension-distribution.md) covers `npm run package:extension`, [browser tests](docs/browser-compatibility.md), [privacy](docs/extension-privacy.md) and manual submission. Preparing a ZIP does not publish the extension.
+
+To try the pilot, run these commands from the repository root with Node.js 22.13+ and npm.
 
 ```sh
 npm ci

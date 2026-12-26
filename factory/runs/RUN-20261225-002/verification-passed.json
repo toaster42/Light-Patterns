@@ -1,0 +1,162 @@
+{
+  "runId": "RUN-20261225-002",
+  "specPath": "factory/specs/SPEC-005-extension-distribution.md",
+  "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+  "verifiedAtUtc": "2026-12-26T02:04:41Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci --no-audit --no-fund --loglevel=error",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "package",
+      "command": "npm run package:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "chromium",
+      "command": "node --import tsx --test extension/tests/engine.test.ts",
+      "exitCode": 0
+    },
+    {
+      "name": "browsers",
+      "command": "npx tsx extension/tests/distribution/smoke.ts",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "playground",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "pwa",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "evidence": "Both build orders exercised in the clean copy. The guide catalog stays in the pilot. The extracted extension on a private Spotify fixture offered no guide. Catalog and offline PWA tests passed.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-2",
+      "evidence": "Two builds and a clean copy reproduced 84ad6b6104c69e8165ce68f58dfa68545d9cb69b47bca838086a8091d82f3797. Python zipfile compared all eight paths, timestamps and bytes to staging and extraction. Checked four icon sizes. Corrupt archive inputs, missing review evidence and a preview origin were rejected.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-3",
+      "evidence": "Chrome 159.0.8154.113 exercised reviewed, ambiguous, equal-fill, unreviewed and restricted fixtures, keyboard focus, native 200% zoom, preserved handlers and undo. The extracted content script passed all four Chromium engine tests.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-4",
+      "evidence": "Manifest limited to activeTab and scripting. Inspected popup and content code. Interception showed zero requests on inspection and undo, no consent events and only fixed destinations with no opener or referrer on explicit reporting from a private URL.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-5",
+      "evidence": "Reviewed English fields, permissions, privacy, support and reviewer steps. Inspected four icons and two 1280 by 800 sample captures with genuine packaged popup states. Support returned HTTP 200. Verify the policy on main after merge.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-6",
+      "evidence": "Edge 159.0.4402.78 loaded the identical extracted package in a fresh profile. Toolbar activation, rebalancing, undo, unreviewed no-op and reporting passed on Windows.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-7",
+      "evidence": "Reviewed docs/browser-compatibility.md for manifest, API, testing, signing and privacy requirements with Mozilla links. Firefox was assessed by documentation only.",
+      "status": "pass"
+    },
+    {
+      "id": "AC-8",
+      "evidence": "Clean source copy with npm ci, production build, validation, all suites and package inspection. Recovery built 0.1.1 in a temporary copy, verified all non-manifest files unchanged, then reproduced 0.1.0. Hand off only after public links and version are rechecked. No upload.",
+      "status": "pass"
+    }
+  ],
+  "testOracles": [
+    {
+      "file": "extension/tests/contracts.test.ts",
+      "testName": "store staging isolates consent tools from pilot guides",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern=\"store staging\" extension/tests/contracts.test.ts failed with missing stage/manifest.json before edition isolation.",
+      "negativeCase": "Refuses preview PWA_ORIGIN and guide content."
+    },
+    {
+      "file": "tests/distribution/archive.test.ts",
+      "testName": "Chrome ZIP has portable root entries, normalized dates and identical payloads",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npm run test:distribution failed on unsorted paths and Windows backslashes from naive zipSync.",
+      "negativeCase": "Require ordered slash-separated entries and fixed times."
+    },
+    {
+      "file": "tests/distribution/archive.test.ts",
+      "testName": "reject stale, incomplete, privileged, misversioned and misdirected store builds",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npm run test:distribution accepted popup.js.map before validation and failed the rejection assertion.",
+      "negativeCase": "Inject stale map, missing icon, extra authority, wrong version and invalid destinations."
+    },
+    {
+      "file": "extension/tests/distribution/smoke.ts",
+      "testName": "verify",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "npx tsx extension/tests/distribution/smoke.ts using build/extension as the load path failed doesNotMatch on SERVICE GUIDES and Spotify in Chrome 159.",
+      "negativeCase": "Detect guide leakage on a service fixture."
+    }
+  ],
+  "environment": "Windows 10.0.26300, Node v26.15.0, npm 11.21.3. Base b1b5eed9326a3bc8f385c3704076fbdb9da5770807ae4f415eb502cd4bd495d8 plus worktree changes. Clean isolated source copy with installed Playwright browsers.",
+  "reviewerApproved": true,
+  "qaApproved": true
+}

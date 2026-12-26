@@ -1,0 +1,33 @@
+{
+  "newTestFiles": [
+    "tests/distribution/archive.test.ts",
+    "extension/tests/distribution/smoke.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/distribution/archive.test.ts",
+    "extension/tests/contracts.test.ts",
+    "extension/tests/distribution/smoke.ts",
+    "extension/tests/distribution/fixture.ts",
+    "extension/tests/browser.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "extension/tests/contracts.test.ts",
+      "testName": "store staging isolates consent tools from pilot guides"
+    },
+    {
+      "file": "tests/distribution/archive.test.ts",
+      "testName": "Chrome ZIP has portable root entries, normalized dates and identical payloads"
+    },
+    {
+      "file": "tests/distribution/archive.test.ts",
+      "testName": "reject stale, incomplete, privileged, misversioned and misdirected store builds"
+    },
+    {
+      "file": "extension/tests/distribution/smoke.ts",
+      "testName": "verify"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Kept existing assertions. Added isolated edition contract, archive corruption tests and real browser smoke script. Reviewed CDP popup capture and demonstration fixture."
+}

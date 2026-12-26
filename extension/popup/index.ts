@@ -4,7 +4,7 @@ import {
   type Provider,
 } from "../../shared/pattern-engine/model";
 import type { Catalog } from "../shared/types";
-declare const GUIDES: Catalog;
+declare const GUIDES: Catalog | null;
 declare const REPORT_URL: string;
 
 document.querySelector<HTMLAnchorElement>("#prepare")!.href = REPORT_URL;
@@ -12,7 +12,6 @@ document.querySelector<HTMLAnchorElement>("#prepare")!.href = REPORT_URL;
 const title = document.querySelector("h2")!;
 const detail = document.querySelector("p")!;
 const undo = document.querySelector("button")!;
-const list = document.querySelector("section")!;
 
 function status(heading: string, message: string, active = false) {
   title.textContent = heading;
@@ -24,18 +23,26 @@ async function run() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url?.startsWith("https://")) throw Error();
   const tabId = tab.id;
-  const url = new URL(tab.url);
-  for (const guide of GUIDES[url.hostname] ?? []) {
-    const link = document.createElement("a");
-    link.href = guide.url;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.textContent = guide.title;
-    const badge = document.createElement("small");
-    badge.textContent = guide.status;
-    link.append(badge);
-    list.append(link);
-    list.hidden = false;
+  if (GUIDES) {
+    const guides = GUIDES[new URL(tab.url).hostname] ?? [];
+    if (guides.length) {
+      const list = document.createElement("section");
+      const heading = document.createElement("h3");
+      heading.textContent = "Service guides";
+      list.append(heading);
+      for (const guide of guides) {
+        const link = document.createElement("a");
+        link.href = guide.url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        link.textContent = guide.title;
+        const badge = document.createElement("small");
+        badge.textContent = guide.status;
+        link.append(badge);
+        list.append(link);
+      }
+      document.querySelector("footer")!.before(list);
+    }
   }
 
   const [frame] = await chrome.scripting.executeScript({

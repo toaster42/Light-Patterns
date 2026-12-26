@@ -5,6 +5,8 @@
   "scripts": {
     "build:extension": "tsc -p extension && tsx extension/build/index.ts",
     "test:extension": "npm run build:extension && tsx --test extension/tests/*.test.ts",
+    "package:extension": "tsx extension/build/index.ts --store && tsx scripts/extension/package.ts",
+    "test:distribution": "tsx extension/build/index.ts --store && tsx --test tests/distribution/*.test.ts",
     "dev": "next dev --turbopack",
     "prebuild": "node -e \"require('node:fs').rmSync('public/pagefind', {recursive:true,force:true})\"",
     "build": "next build",
@@ -38,6 +40,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "fflate": "0.8.4",
     "pagefind": "^1.6.0",
     "playwright": "^1.66.1",
     "tailwindcss": "4.3.3",
