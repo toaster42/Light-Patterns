@@ -1,0 +1,321 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:distribution"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "Edition isolation and icons",
+          "owned_paths": [
+            "extension/manifest.json",
+            "extension/icons",
+            "extension/build",
+            "extension/popup",
+            "extension/tests/contracts.test.ts"
+          ],
+          "instructions": "Edition isolation and icons per approved SPEC-005",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-4"
+          ],
+          "context": {
+            "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+            "exclusions": [
+              "No uploads, publication, credentials, added permissions or live rule changes"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              },
+              {
+                "path": "extension/rules/live.json",
+                "sha256": "57e6374339dc8195bb1cc77245151149fccf8b0bfdca3722ce7442e69fe350af"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "3b012686566bd6379035eb18324225267950387a12523dcc77b75ab6d49de4e5"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-005-extension-distribution.md",
+                "sha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "Packaging",
+          "owned_paths": [
+            "scripts/extension",
+            "package.json",
+            "package-lock.json",
+            "tests/distribution"
+          ],
+          "instructions": "Packaging per approved SPEC-005",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-4",
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+            "exclusions": [
+              "No uploads, publication, credentials, added permissions or live rule changes"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              },
+              {
+                "path": "extension/rules/live.json",
+                "sha256": "57e6374339dc8195bb1cc77245151149fccf8b0bfdca3722ce7442e69fe350af"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "3b012686566bd6379035eb18324225267950387a12523dcc77b75ab6d49de4e5"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-005-extension-distribution.md",
+                "sha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "Privacy and listing",
+          "owned_paths": [
+            "extension/store",
+            "docs/extension-privacy.md"
+          ],
+          "instructions": "Privacy and listing per approved SPEC-005",
+          "acceptance_criteria": [
+            "AC-4",
+            "AC-5"
+          ],
+          "context": {
+            "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+            "exclusions": [
+              "No uploads, publication, credentials, added permissions or live rule changes"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              },
+              {
+                "path": "extension/rules/live.json",
+                "sha256": "57e6374339dc8195bb1cc77245151149fccf8b0bfdca3722ce7442e69fe350af"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "3b012686566bd6379035eb18324225267950387a12523dcc77b75ab6d49de4e5"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-005-extension-distribution.md",
+                "sha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-04",
+          "title": "Browser tests, listing captures and assessment",
+          "owned_paths": [
+            "extension/tests/browser.ts",
+            "extension/tests/distribution",
+            "docs/browser-compatibility.md",
+            "extension/listing-assets"
+          ],
+          "instructions": "Browser tests, listing captures and assessment per approved SPEC-005",
+          "acceptance_criteria": [
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+            "exclusions": [
+              "No uploads, publication, credentials, added permissions or live rule changes"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              },
+              {
+                "path": "extension/rules/live.json",
+                "sha256": "57e6374339dc8195bb1cc77245151149fccf8b0bfdca3722ce7442e69fe350af"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "3b012686566bd6379035eb18324225267950387a12523dcc77b75ab6d49de4e5"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-005-extension-distribution.md",
+                "sha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "tasks": [
+        {
+          "id": "T-05",
+          "title": "CI and instructions",
+          "owned_paths": [
+            ".github/workflows/validate-catalog.yml",
+            "README.md",
+            "docs/pattern-rules.md",
+            "docs/extension-distribution.md"
+          ],
+          "instructions": "CI and instructions per approved SPEC-005",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+            "exclusions": [
+              "No uploads, publication, credentials, added permissions or live rule changes"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              },
+              {
+                "path": "extension/rules/live.json",
+                "sha256": "57e6374339dc8195bb1cc77245151149fccf8b0bfdca3722ce7442e69fe350af"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "3b012686566bd6379035eb18324225267950387a12523dcc77b75ab6d49de4e5"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-005-extension-distribution.md",
+                "sha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261225-002",
+  "spec_id": "SPEC-005",
+  "specSha256": "05be0ec7e6741975ca0edd6c688231d5df61e8272894384b3bbe940fee23c93d",
+  "target_project": ".",
+  "base_head_ref": "b1b5eed9326a3bc8f385c3704076fbdb9da5770807ae4f415eb502cd4bd495d8"
+}

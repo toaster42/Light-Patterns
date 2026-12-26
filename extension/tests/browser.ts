@@ -1,13 +1,13 @@
 import { chromium, type Page } from "playwright";
 import { resolve } from "node:path";
 
-export async function launch() {
+export async function launch(channel = "chromium", folder = "build/extension") {
   const context = await chromium.launchPersistentContext("", {
-    channel: "chromium", ignoreDefaultArgs: ["--disable-extensions"],
+    channel, ignoreDefaultArgs: ["--disable-extensions"],
     args: ["--enable-unsafe-extension-debugging"]
   });
   const cdp = await context.browser()!.newBrowserCDPSession();
-  const { id } = await cdp.send("Extensions.loadUnpacked", { path: resolve("build/extension") });
+  const { id } = await cdp.send("Extensions.loadUnpacked", { path: resolve(folder) });
   context.setDefaultTimeout(6000);
   async function activate(page: Page) {
     await page.bringToFront();
@@ -29,7 +29,7 @@ export async function launch() {
       if (!attached) continue;
       const { sessionId } = attached;
       let counter = 0;
-      async function evaluate(expression: string): Promise<string> {
+      async function command(method: string, params: object): Promise<string> {
         const request = ++counter;
         return new Promise((resolve, reject) => {
           const timeout = setTimeout(() => reject(Error("Popup timed out")), 4000);
@@ -39,17 +39,19 @@ export async function launch() {
             cdp.off("Target.receivedMessageFromTarget", receive);
             clearTimeout(timeout);
             if (data.result?.exceptionDetails) reject(Error(data.result.exceptionDetails.text));
-            else resolve(data.result.result.value);
+            else resolve(method === "Page.captureScreenshot" ? data.result.data : data.result.result.value);
           }
           cdp.on("Target.receivedMessageFromTarget", receive);
-          const message = JSON.stringify({ id: request, method: "Runtime.evaluate", params: { expression } });
+          const message = JSON.stringify({ id: request, method, params });
           cdp.send("Target.sendMessageToTarget", { sessionId, message }).catch(reject);
         });
       }
+      const evaluate = (expression: string) => command("Runtime.evaluate", { expression });
+      const screenshot = () => command("Page.captureScreenshot", { format: "png" });
       for (let attempt = 0; attempt < 50; attempt++) {
         const text = await evaluate("document.body?.innerText");
         if (text && !text.includes("Checking this page")) return {
-          text, evaluate, close: async () => {
+          text, evaluate, screenshot, close: async () => {
             await cdp.send("Target.closeTarget", { targetId: popup.targetId });
             for (let i = 0; i < 50; i++) {
               const { targetInfos } = await cdp.send("Target.getTargets");

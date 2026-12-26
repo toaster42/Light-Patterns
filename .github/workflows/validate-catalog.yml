@@ -13,6 +13,7 @@ on:
       - "public/**"
       - "tests/**"
       - "package*.json"
+      - "scripts/extension/**"
       - "scripts/pwa/**"
       - "next.config.ts"
       - "vercel.json"
@@ -37,6 +38,7 @@ on:
       - "public/**"
       - "tests/**"
       - "package*.json"
+      - "scripts/extension/**"
       - "scripts/pwa/**"
       - "next.config.ts"
       - "vercel.json"
@@ -124,6 +126,16 @@ jobs:
 
       - name: Verify browser companion
         run: npm run test:extension
+
+      - name: Verify reproducible Chrome package
+        run: |
+          npm run test:distribution
+          npm run package:extension
+          (cd build/store && sha256sum -c *.zip.sha256 && cp *.zip.sha256 "$RUNNER_TEMP/first.sha256")
+          npm run package:extension
+          cd build/store
+          sha256sum -c "$RUNNER_TEMP/first.sha256"
+          cmp "$RUNNER_TEMP/first.sha256" *.zip.sha256
 
       - name: Build and verify offline catalog and playground
         run: |

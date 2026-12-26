@@ -13,6 +13,7 @@ The [foundational principles](../../README.md#foundational-principles) apply to 
 | v0.1.0 | [SPEC-002](../specs/SPEC-002-pattern-engine.md) | Shared pattern engine, ten reviewed sites across three providers and a local draft playground |
 | v0.1.0 | [SPEC-003](../specs/SPEC-003-offline-pwa.md) | Installable PWA with offline catalog, search, playground and recovery controls |
 | v0.1.0 | [SPEC-004](../specs/SPEC-004-community-contributions.md) | Private report preparation, public GitHub submissions and separate review checklists |
+| v0.1.0 | [SPEC-005](../specs/SPEC-005-extension-distribution.md) | Chrome package and listing materials, Edge smoke test and Firefox assessment |
 
 ## Minor Patches (In Flight / Out-of-Roadmap)
 
@@ -20,7 +21,7 @@ None recorded.
 
 ## Now
 
-- Prepare extension distribution and evaluate other browser families.
+Verify public support and privacy links after merge. The maintainer handles Chrome Web Store submission.
 
 ## Next
 

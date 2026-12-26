@@ -44,8 +44,14 @@ Use a lowercase hostname without a scheme, an exact pathname and the document la
 
 To retry just one reviewed public page, pass its rule ID, for example `npm run verify:live -- eucsyd-dk`. A single-site check covers only that variant.
 
+## Check both extension editions
+
+The unpacked pilot and Chrome store edition share the same reviewed rules, evidence checks and undo behavior. Both explain recognized but unreviewed variants and offer voluntary reporting. Only the pilot includes service guide shortcuts. The PWA retains its guides and playground.
+
+Run `npm run test:distribution` and `npm run package:extension` after changing a rule. Follow the [distribution guide](extension-distribution.md) to test the extracted ZIP before handoff. A merged rule reaches installed copies only through an extension update.
+
 ## Retire a rule
 
-Set its `review.status` to `retired` in the live catalog and rebuild both clients. Confirm it disappears from the playground and that the toolbar offers only recognition and reporting for that variant. Retain historical evidence. If coverage falls below ten sites, the release coverage check flags the shortfall. Never keep a broken rule active to satisfy that count.
+Set its `review.status` to `retired` in the live catalog and rebuild the PWA and both extension editions. Confirm it disappears from the playground and that the toolbar offers only recognition and reporting for that variant. Retain historical evidence. If coverage falls below ten sites, the release coverage check flags the shortfall. Never keep a broken rule active to satisfy that count.
 
 Only top-level HTTPS pages are eligible. A provider may change markup, show different buttons by region, remember a prior choice or load in a frame. Missing or conflicting controls must leave the page unchanged. Service guide verification remains independent of banner reviews.
