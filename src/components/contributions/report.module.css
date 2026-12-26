@@ -1,0 +1,126 @@
+.trigger,
+.dialog button,
+.dialog a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dialog {
+  --ink: #103f3b;
+  --field: #fffefa;
+  --edge: #79928b;
+  --paper: #f7f6ef;
+  --alert: #9b3414;
+  width: min(660px, 94vw);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 14px clamp(16px, 4vw, 32px) 28px;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, sans-serif;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: #061f20a8;
+}
+dialog.dialog h2 {
+  font: normal clamp(28px, 5vw, 36px)/1.15 Georgia, serif;
+  letter-spacing: -0.035em;
+}
+dialog.dialog p {
+  margin: 10px 0 0;
+  color: inherit;
+}
+.dialog :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 8px 0 18px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.dialog label {
+  display: block;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dialog :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  margin-top: 4px;
+  background: var(--field);
+  font: 16px/1.4 system-ui, sans-serif;
+  resize: vertical;
+}
+.dialog textarea[readonly] {
+  font: 14px/1.5 monospace;
+  margin-bottom: 16px;
+}
+.dialog > label {
+  margin-top: 16px;
+}
+.dialog .include {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.include input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+.dialog .primary {
+  padding: 10px 18px;
+  border-radius: 24px;
+  color: var(--paper);
+  background: var(--ink);
+  text-decoration: none;
+}
+.error:not(:empty) {
+  color: var(--alert);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  .dialog {
+    color-scheme: dark;
+    --ink: #f7f6ef;
+    --field: #192e2b;
+    --paper: #0f2322;
+    --alert: #ffb391;
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:pwa"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "Local report formatter and unit tests",
+          "owned_paths": [
+            "shared/contributions"
+          ],
+          "instructions": "Local report formatter and unit tests per approved SPEC-004",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4"
+          ],
+          "context": {
+            "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+            "exclusions": [
+              "No real submissions, external publication, secrets or permission expansion"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "e99092bf8375558044406d21675cd2955837c9370754695da21d7bc4244eac60"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "f051c8e49c211572e3ba7d3753cb299ca2bb6f058626b0ad62879028551aa297"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-004-community-contributions.md",
+                "sha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536"
+              }
+            ],
+            "lessons": []
+          },
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "PWA and playground reporting UI",
+          "owned_paths": [
+            "src/components/contributions",
+            "src/app/page.tsx",
+            "src/app/playground"
+          ],
+          "instructions": "PWA and playground reporting UI per approved SPEC-004",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+            "exclusions": [
+              "No real submissions, external publication, secrets or permission expansion"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "e99092bf8375558044406d21675cd2955837c9370754695da21d7bc4244eac60"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "f051c8e49c211572e3ba7d3753cb299ca2bb6f058626b0ad62879028551aa297"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-004-community-contributions.md",
+                "sha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536"
+              }
+            ],
+            "lessons": []
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "Companion entry and tests",
+          "owned_paths": [
+            "extension/popup",
+            "extension/build/index.ts",
+            "extension/tests"
+          ],
+          "instructions": "Companion entry and tests per approved SPEC-004",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+            "exclusions": [
+              "No real submissions, external publication, secrets or permission expansion"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "e99092bf8375558044406d21675cd2955837c9370754695da21d7bc4244eac60"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "f051c8e49c211572e3ba7d3753cb299ca2bb6f058626b0ad62879028551aa297"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-004-community-contributions.md",
+                "sha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536"
+              }
+            ],
+            "lessons": []
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-04",
+          "title": "Issue forms and review workflow",
+          "owned_paths": [
+            ".github/ISSUE_TEMPLATE",
+            ".github/pull_request_template.md",
+            "CONTRIBUTING.md"
+          ],
+          "instructions": "Issue forms and review workflow per approved SPEC-004",
+          "acceptance_criteria": [
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+            "exclusions": [
+              "No real submissions, external publication, secrets or permission expansion"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "e99092bf8375558044406d21675cd2955837c9370754695da21d7bc4244eac60"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "f051c8e49c211572e3ba7d3753cb299ca2bb6f058626b0ad62879028551aa297"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-004-community-contributions.md",
+                "sha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536"
+              }
+            ],
+            "lessons": []
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-05",
+          "title": "Browser integration tests and public documentation",
+          "owned_paths": [
+            "tests/pwa",
+            "tests/playground",
+            "package.json",
+            ".github/workflows/validate-catalog.yml",
+            "README.md",
+            "docs/pattern-rules.md",
+            "docs/offline-pwa.md"
+          ],
+          "instructions": "Browser integration tests and public documentation per approved SPEC-004",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+            "exclusions": [
+              "No real submissions, external publication, secrets or permission expansion"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "e99092bf8375558044406d21675cd2955837c9370754695da21d7bc4244eac60"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "f051c8e49c211572e3ba7d3753cb299ca2bb6f058626b0ad62879028551aa297"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-004-community-contributions.md",
+                "sha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536"
+              }
+            ],
+            "lessons": []
+          },
+          "depends_on": [
+            "T-02",
+            "T-03",
+            "T-04"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261225-001",
+  "spec_id": "SPEC-004",
+  "specSha256": "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+  "target_project": ".",
+  "base_head_ref": "a86da63a74ea4b6b2e7a5ba9c626aa3e6c127a08b22e1187afc921e631d8dd51"
+}

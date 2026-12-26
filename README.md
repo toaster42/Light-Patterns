@@ -53,7 +53,7 @@ The build validates the rule catalog, fixtures and review records. The web app s
 
 The extension uses **activeTab** and **scripting** to inspect the top-level page only when invoked. It stores no browsing history. It recognizes OneTrust, Cookiebot and CookieYes. Unreviewed variants receive an explanation and a reporting option. Styling requires an exact reviewed page, language and control pair. Already matching fills, embedded banners and ambiguous controls stay unchanged.
 
-**Report a pattern** opens a blank GitHub issue. Describe the choices and public page without personal data, review your report, then submit it yourself.
+**Prepare a report** opens the catalog without sending details of the current tab. You can also open a blank GitHub issue directly from the popup.
 
 ## Pattern playground
 
@@ -83,6 +83,10 @@ The web app includes a catalog with Spotify and YouTube Music guides. Some guide
 4. If a pattern is outdated or you discover a better approach, report it or update the existing pattern rather than creating a duplicate.
 
 ## Contribute a pattern
+
+Choose [Prepare a report](https://light-patterns.vercel.app/#report) for a consent banner, guide or migration. You can prepare a report offline after the first sync. Review the text locally and remove account details, private links and credentials. Copy it, open the appropriate public GitHub form when online, paste and submit it yourself. The playground includes a rule draft only if you select **Include current draft**.
+
+Follow the issue and linked pull requests for decisions and release evidence. Edit your issue to correct a mistake. Closing an issue can mean it was a duplicate. See the [contribution guide](CONTRIBUTING.md) for examples and separate review checklists for consent rules and catalog entries.
 
 Start by searching the [issues](https://github.com/toaster42/Light-Patterns/issues) and repository for the same service, task, and destination. If a pattern exists, improve or verify it; if not, open an issue or submit a pull request. AI-assisted discoveries are welcome, but distinguish what was actually tested from what is only suggested. A manual method is just as valuable as an automated one.
 

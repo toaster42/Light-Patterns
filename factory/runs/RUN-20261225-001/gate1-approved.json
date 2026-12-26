@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261225-001",
+    "specPath":  "factory/specs/SPEC-004-community-contributions.md",
+    "specSha256":  "11592a4725363a90ec98a04254949cd69c10174715a84c5e56e8e9366ae11536",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-26T00:08:52Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}

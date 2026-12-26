@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ReportDialog from "@/components/contributions/ReportDialog";
 import {
   providers,
   decide,
@@ -267,6 +268,7 @@ export default function Playground({ rules }: { rules: Rule[] }) {
                 : "Custom drafts cannot enable live styling."}
             </p>
           </aside>
+          <ReportDialog draft={draft} />
         </section>
       </div>
       <h2>Reviewed examples · {rules.length}</h2>

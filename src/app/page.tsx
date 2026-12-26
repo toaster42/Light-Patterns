@@ -1,4 +1,5 @@
 import CatalogLink from "@/components/CatalogLink";
+import ReportDialog from "@/components/contributions/ReportDialog";
 import Install from "@/components/install/Install";
 import OfflineStatus from "@/components/offline/OfflineStatus";
 import Search from "@/components/search/Search";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <div className="catalog-wrap">
         <header className="catalog-nav">
           <span className="catalog-brand">Light Patterns</span>
+          <ReportDialog />
           <CatalogLink href="/playground">Pattern playground <span aria-hidden="true">↗</span></CatalogLink>
           <Install />
         </header>

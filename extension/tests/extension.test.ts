@@ -13,6 +13,38 @@ const fixture = `<!doctype html><html lang="en">
 </div><input aria-label="Note">
 <script>window.actions=[];document.querySelectorAll("button").forEach(b=>b.onclick=()=>actions.push(b.textContent))</script>`;
 
+test("prepare a report opens a fixed PWA link without sharing the active page", async () => {
+  const { context, activate } = await launch();
+  try {
+    const page = context.pages()[0];
+    const handoffs: { url: string; referrer?: string }[] = [];
+    await context.route("**/*", route => {
+      const request = route.request();
+      if (!request.url().startsWith("https://private.example.org/")) {
+        handoffs.push({ url: request.url(), referrer: request.headers().referer });
+      }
+      return route.fulfill({ contentType: "text/html", body: "<main>Private notes</main>" });
+    });
+    await page.goto("https://private.example.org/user?token=hidden#fragment");
+    const original = await page.content();
+    const popup = await activate(page);
+    assert.match(popup.text, /Prepare a report/);
+    assert.deepEqual(handoffs, []);
+    const origin = process.env.PWA_ORIGIN ?? "http://localhost:3000";
+    const target = origin + "/#report";
+    assert.equal(await popup.evaluate("document.querySelector('#prepare').href"), target);
+    const opened = context.waitForEvent("page");
+    await popup.evaluate("setTimeout(() => document.querySelector('#prepare').click(), 50)");
+    const report = await opened;
+    await report.waitForURL(target);
+    assert.deepEqual(handoffs, [{ url: origin + "/", referrer: undefined }]);
+    assert.equal(await report.evaluate(() => window.opener), null);
+    assert.equal(await page.content(), original);
+  } finally {
+    await context.close();
+  }
+});
+
 test("toolbar, undo, invalidation and guide links", { timeout: 90000 }, async () => {
   const { context, activate } = await launch();
   try {

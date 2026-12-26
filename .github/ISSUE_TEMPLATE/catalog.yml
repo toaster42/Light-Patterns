@@ -1,0 +1,22 @@
+name: Service guide or migration
+description: Suggest a new guide or report missing, incorrect or outdated steps.
+title: "[Catalog] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Review the title and text before submitting.
+        Remove account details, private links, cookies, tokens and personal data. Leave out screenshots and exports.
+        You can report an outdated step without cancelling, deleting an account or moving any real data.
+
+        [Check for an existing report](https://github.com/toaster42/Light-Patterns/issues?q=is%3Aissue) first.
+  - type: textarea
+    id: report
+    attributes:
+      label: Guide or migration report
+      description: |
+        Paste the complete Light Patterns preview, including its backticks, or give the service, task,
+        affected step and destination if applicable. Describe expected and observed behavior, how to reproduce,
+        date, scope and what remains untested. A suggested correction is optional.
+    validations:
+      required: true

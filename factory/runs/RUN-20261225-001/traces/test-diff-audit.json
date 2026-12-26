@@ -1,0 +1,44 @@
+{
+  "newTestFiles": [
+    "shared/contributions/report.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "shared/contributions/report.test.ts",
+    "extension/tests/extension.test.ts",
+    "tests/pwa/catalog.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "testName": "reports require observations but no provider or review authority",
+      "file": "shared/contributions/report.test.ts"
+    },
+    {
+      "testName": "reject private page details and keep pasted Markdown inert",
+      "file": "shared/contributions/report.test.ts"
+    },
+    {
+      "testName": "consent proposals round-trip through the strict draft parser",
+      "file": "shared/contributions/report.test.ts"
+    },
+    {
+      "testName": "handoff links never include report data",
+      "file": "shared/contributions/report.test.ts"
+    },
+    {
+      "testName": "prepare a report opens a fixed PWA link without sharing the active page",
+      "file": "extension/tests/extension.test.ts"
+    },
+    {
+      "testName": "reports stay local until an explicit handoff and include drafts only by choice",
+      "file": "tests/pwa/catalog.test.ts"
+    }
+  ],
+  "modifiedTestFunctions": [
+    {
+      "testName": "interruption, quota, retry and a staged replacement preserve active work",
+      "file": "tests/pwa/catalog.test.ts"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Added formatter, popup and browser assertions and extended update coverage. Existing checks retained."
+}

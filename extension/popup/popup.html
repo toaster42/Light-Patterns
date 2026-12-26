@@ -18,7 +18,8 @@
   a { color: #075952; text-underline-offset: 3px }
   section a { display: block; margin-top: 12px; font-weight: 600 }
   small { display: block; color: #624413; font-weight: 500 }
-  footer { justify-content: space-between; font-size: 12px }
+  footer { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px }
+  #prepare { font-weight: 650; font-size: 14px }
   :focus-visible { outline: 3px solid #a04714; outline-offset: 3px }
 </style>
 <header>
@@ -33,6 +34,10 @@
   <button hidden>Undo changes</button>
 </main>
 <section hidden><h3>Service guides</h3></section>
-<footer>Checked locally <a rel="noreferrer" target="_blank" href="https://github.com/toaster42/Light-Patterns/issues/new">Report a pattern ↗</a></footer>
+<footer>
+  Checked locally. Page details stay in this tab.
+  <a rel="noreferrer" target="_blank" href="https://github.com/toaster42/Light-Patterns/issues/new">Open a blank GitHub issue ↗</a>
+  <a id="prepare" rel="noreferrer" target="_blank">Prepare a report ↗</a>
+</footer>
 <script src="popup.js"></script>
 </html>

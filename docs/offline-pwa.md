@@ -10,6 +10,12 @@ Open the homepage while online. Wait for **Ready offline** and a **Last synced**
 
 Search runs locally. Try “Spotify cancellation”, “library export” or “YouTube Music migration”. Use the down arrow to focus a result, Enter to open it and Escape in the search box to clear the query. If search is unavailable, browse the links below it.
 
+## Prepare a report offline
+
+After sync, choose **Prepare a report** in the catalog or playground. Preview your observations locally. Remove personal data, account links and tokens. Copy the text before closing the tab or applying an update. If clipboard access fails, use your device's copy command on the selected preview.
+
+Reports are held in memory. A catalog update from another tab waits until you close the dialog before refreshing this page. Nothing is queued or sent when you reconnect. Search existing issues online and submit through the public GitHub form yourself. Follow the issue for review decisions and edit it to correct mistakes. The [contribution guide](../CONTRIBUTING.md) explains the evidence needed for consent rules and guide corrections.
+
 ## Storage, updates and recovery
 
 **Last synced** tells you when your browser saved the catalog. Each guide's review date and verification status describe the instructions themselves. A fresh download can still contain an untested guide. External websites, sign-in and account changes require internet access.
@@ -32,6 +38,7 @@ npm run lint
 npm run build
 npx tsc --noEmit
 npm run test:extension
+npm run test:contributions
 npm run test:playground
 npm run test:pwa
 ```
