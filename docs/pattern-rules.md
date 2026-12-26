@@ -2,6 +2,12 @@
 
 Start the app with `npm run dev` and open [the playground](http://localhost:3000/playground). Pick a provider, load a reviewed example, then edit the exact page, language and labels. Try both presets and the matching-fills checkbox. The playground renders local simulations and sends no requests to the entered host.
 
+## Compare wording
+
+In the playground, choose **Neutral wording** and **Weekly newsletter**. Select **Show neutral wording**. “Send me weekly tips” becomes “Subscribe to weekly tips”, keeping the frequency clear. “No, I prefer to stay uninformed” becomes “No thanks”, so declining no longer implies a motive. Compare the originals below the prompt or choose **Undo** to restore them.
+
+Try **Factual consequence** next. “Continue without 10% off” describes a real cost difference, so the playground leaves it alone. The sample buttons are inactive. These examples cannot become consent rules or change a live site. Return to **Cookie choices** to resume your draft.
+
 ## Report a banner or propose a correction
 
 Choose **Prepare a report** in the playground to describe a new or broken rule. The report starts without a draft. Select **Include current draft** to share the current simulation as a proposal. Inspect the preview, including the host, path, labels and any free text. Remove private details before copying. Discarding the report leaves your playground draft intact.

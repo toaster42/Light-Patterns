@@ -1,0 +1,154 @@
+{
+  "runId": "RUN-20261226-001",
+  "specPath": "factory/specs/SPEC-006-neutral-wording.md",
+  "specSha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+  "verifiedAtUtc": "2026-12-26T02:46:33Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "distribution",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "package",
+      "command": "npm run package:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Production playground opens on cookie choices. Chrome Tab navigation reached the wording activity and each named synthetic example with visible outlines."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "Unit and browser tests pin both label pairs and original lists. Two compare and undo cycles preserve order, styling and offer terms. Changing samples resets the comparison."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Factual labels retain the discount consequence. No rewrite or undo is available. All six simulated choices use disabled buttons with no submission or navigation."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Consent host, preset, matching fills and reviewed count survived switching. Exported JSON parsed as a consent draft. An independent Chrome report preview with Include current draft contained example.org and none of the sample strings. No changes under extension or shared/pattern-engine. Both bundles scanned clean. Store SHA-256 remains 84ad6b6104c69e8165ce68f58dfa68545d9cb69b47bca838086a8091d82f3797."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Chromium and WebKit cold offline tests cover all three samples, undo, reload, storage and requests after homepage sync."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Chrome keyboard test verified Tab order, visible outlines, Enter and Space, and retained focus on Undo. Status text uses a live status role. Inspected original, neutral, promotion and factual captures at 1366 px, 320 px and native 200% zoom (683 CSS px). No horizontal overflow or clipped buttons."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "Verified README, docs/pattern-rules.md, docs/offline-pwa.md and the playground introduction against the built interaction. Catalog, contribution, extension, distribution, playground and PWA regression suites passed."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "file": "tests/playground/wording.test.ts",
+      "testName": "neutral wording preserves the offer and undo restores each exact pair",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/wording.test.ts against stub failed, initial visibleLabels returned the original instead of Subscribe to weekly tips",
+      "negativeCase": "Both action pairs and undo checked twice."
+    },
+    {
+      "file": "tests/playground/wording.test.ts",
+      "testName": "switching resets the comparison and factual wording cannot be rewritten",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/wording.test.ts against stub failed, state retained true instead of false after changing samples",
+      "negativeCase": "A factual example cannot enter neutral mode."
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts failed against prior production build. Timeout 3000 ms waiting for Neutral wording button.",
+      "negativeCase": "Switching activities must not modify a consent draft."
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts failed against prior production build. Timeout 3000 ms waiting for Neutral wording button.",
+      "negativeCase": "Cold offline navigation and reload cannot depend on prior visits to the playground."
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts failed against prior production build. Timeout 3000 ms waiting for Neutral wording button.",
+      "negativeCase": "Cold offline navigation and reload cannot depend on prior visits to the playground."
+    }
+  ]
+}

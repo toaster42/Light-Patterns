@@ -1,0 +1,259 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:playground"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "Wording examples and contract",
+          "owned_paths": [
+            "src/app/playground/wording.ts",
+            "tests/playground/wording.test.ts"
+          ],
+          "instructions": "Wording examples and contract per approved SPEC-006",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3"
+          ],
+          "context": {
+            "specSha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+            "exclusions": [
+              "No live rewriting, extension or schema changes, publishing, analytics or free text"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/model.ts",
+                "sha256": "81d652961fbc9007bb2cc87617169b887971588725cca96e59eceec541d8d29c"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "510a965e162a33a5d7cbc457bbd7dbe20be11384e4d9f187319b194a69326b6a"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-006-neutral-wording.md",
+                "sha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "Accessible comparison",
+          "owned_paths": [
+            "src/app/playground/page.tsx",
+            "src/app/playground/Playground.tsx",
+            "src/app/playground/Wording.tsx",
+            "src/app/playground/studio.module.css"
+          ],
+          "instructions": "Accessible comparison per approved SPEC-006",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+            "exclusions": [
+              "No live rewriting, extension or schema changes, publishing, analytics or free text"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/model.ts",
+                "sha256": "81d652961fbc9007bb2cc87617169b887971588725cca96e59eceec541d8d29c"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "510a965e162a33a5d7cbc457bbd7dbe20be11384e4d9f187319b194a69326b6a"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-006-neutral-wording.md",
+                "sha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "Browser coverage",
+          "owned_paths": [
+            "tests/playground/studio.test.ts",
+            "tests/pwa/catalog.test.ts"
+          ],
+          "instructions": "Browser coverage per approved SPEC-006",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6"
+          ],
+          "context": {
+            "specSha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+            "exclusions": [
+              "No live rewriting, extension or schema changes, publishing, analytics or free text"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/model.ts",
+                "sha256": "81d652961fbc9007bb2cc87617169b887971588725cca96e59eceec541d8d29c"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "510a965e162a33a5d7cbc457bbd7dbe20be11384e4d9f187319b194a69326b6a"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-006-neutral-wording.md",
+                "sha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-04",
+          "title": "Public guidance",
+          "owned_paths": [
+            "README.md",
+            "docs/pattern-rules.md",
+            "docs/offline-pwa.md"
+          ],
+          "instructions": "Public guidance per approved SPEC-006",
+          "acceptance_criteria": [
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+            "exclusions": [
+              "No live rewriting, extension or schema changes, publishing, analytics or free text"
+            ],
+            "contracts": [
+              {
+                "path": "shared/pattern-engine/model.ts",
+                "sha256": "81d652961fbc9007bb2cc87617169b887971588725cca96e59eceec541d8d29c"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "510a965e162a33a5d7cbc457bbd7dbe20be11384e4d9f187319b194a69326b6a"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-006-neutral-wording.md",
+                "sha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261226-001",
+  "spec_id": "SPEC-006",
+  "specSha256": "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+  "target_project": ".",
+  "base_head_ref": "8bdc55cc43f8d17a4e3059675e9ce58b83672c8146adc19183f1ec77af0a6765"
+}

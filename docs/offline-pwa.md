@@ -10,6 +10,8 @@ Open the homepage while online. Wait for **Ready offline** and a **Last synced**
 
 Search runs locally. Try “Spotify cancellation”, “library export” or “YouTube Music migration”. Use the down arrow to focus a result, Enter to open it and Escape in the search box to clear the query. If search is unavailable, browse the links below it.
 
+After **Ready offline**, disconnect and open the playground from the homepage. Select **Neutral wording** to try all three samples, even if you never opened the playground online. **Show neutral wording** and **Undo** work offline for the newsletter and promotion. Choosing a sample resets its labels. Switching back to **Cookie choices** preserves your draft. Reloading the page resets both activities, so export any draft you want to keep first.
+
 ## Prepare a report offline
 
 After sync, choose **Prepare a report** in the catalog or playground. Preview your observations locally. Remove personal data, account links and tokens. Copy the text before closing the tab or applying an update. If clipboard access fails, use your device's copy command on the selected preview.

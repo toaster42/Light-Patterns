@@ -59,7 +59,10 @@ The extension uses **activeTab** and **scripting** to inspect the top-level page
 
 ## Pattern playground
 
-Open [the playground](http://localhost:3000/playground) with the web app running. Select one of ten [reviewed examples](extension/rules/live.json), compare filled and outlined choices, simulate already balanced buttons, or edit the labels and export a draft. The examples are synthetic. Importing JSON never authorizes live changes.
+Open the [pattern playground](https://light-patterns.vercel.app/playground) or [run it locally](http://localhost:3000/playground). Both activities use synthetic examples.
+
+- **Cookie choices** opens by default. Select one of ten [reviewed examples](extension/rules/live.json), compare filled and outlined choices, simulate already balanced buttons, or edit the labels and export a draft. Importing JSON never authorizes live changes.
+- **Neutral wording** lets you compare a newsletter or promotion with a version that removes guilt from the choice. Select **Show neutral wording** to see both sets of labels, then **Undo** to restore the originals. Try [the worked example](docs/pattern-rules.md#compare-wording). Neither extension rewrites live prompts.
 
 See the [rule guide](docs/pattern-rules.md) to contribute. Run `npm run test:extension` for offline fixtures and `npm run build` followed by `npm run test:playground` for playground tests. For offline browser tests, install WebKit with `npx playwright install webkit` and run `npm run test:pwa` after the build. Separately, `npm run verify:live` visits the reviewed sites and saves fresh button crops and undo results under `build/live/` without making consent choices.
 

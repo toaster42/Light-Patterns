@@ -193,6 +193,28 @@ for (const engine of [chromium, webkit]) {
               .waitFor();
         }
         await page.waitForLoadState("networkidle");
+        const button = (name: string) =>
+          page.getByRole("button", { name, exact: true });
+        const storage = () =>
+          page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
+        const beforeStorage = await storage();
+        const beforeRequests = requests.length;
+        await button("Neutral wording").click({ timeout: 3000 });
+        await button("Show neutral wording").click();
+        assert.ok(await button("Subscribe to weekly tips").isDisabled());
+        await button("Undo").click();
+        assert.ok(await button("Send me weekly tips").isDisabled());
+        await button("Factual consequence").click();
+        assert.equal(await button("Show neutral wording").count(), 0);
+        await button("One-time promotion").click();
+        await button("Show neutral wording").click();
+        assert.ok(await button("Apply 10% off this order").isDisabled());
+        assert.equal(await storage(), beforeStorage);
+        assert.deepEqual(requests.slice(beforeRequests), []);
+        await page.reload({ waitUntil: "networkidle" });
+        await button("Neutral wording").click();
+        assert.ok(await button("Send me weekly tips").isDisabled());
+        await button("Cookie choices").click();
         const host = page.getByLabel("Exact host");
         await host.fill("private-draft.example.org");
         const download = page.waitForEvent("download");

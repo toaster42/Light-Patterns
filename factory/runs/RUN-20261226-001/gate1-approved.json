@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261226-001",
+    "specPath":  "factory/specs/SPEC-006-neutral-wording.md",
+    "specSha256":  "e885f21736913e9e080ad9da21445a733693808fc45f68c23a988917546d9cfb",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-26T02:37:50Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}

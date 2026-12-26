@@ -14,6 +14,7 @@ The [foundational principles](../../README.md#foundational-principles) apply to 
 | v0.1.0 | [SPEC-003](../specs/SPEC-003-offline-pwa.md) | Installable PWA with offline catalog, search, playground and recovery controls |
 | v0.1.0 | [SPEC-004](../specs/SPEC-004-community-contributions.md) | Private report preparation, public GitHub submissions and separate review checklists |
 | v0.1.0 | [SPEC-005](../specs/SPEC-005-extension-distribution.md) | Chrome package and listing materials, Edge smoke test and Firefox assessment |
+| v0.1.0 | [SPEC-006](../specs/SPEC-006-neutral-wording.md) | Offline comparisons of newsletter and promotional wording with undo and a factual counterexample |
 
 ## Minor Patches (In Flight / Out-of-Roadmap)
 
@@ -21,11 +22,11 @@ None recorded.
 
 ## Now
 
-Verify public support and privacy links after merge. The maintainer handles Chrome Web Store submission.
+- Public support and privacy links verified after merge. The maintainer handles Chrome Web Store submission.
 
 ## Next
 
-- Evaluate neutral wording for guilt-based prompts, buried cancellation actions, preselected extras and artificial urgency.
+- Evaluate buried cancellation actions, preselected extras and artificial urgency.
 
 ## Risks / Dependencies
 
