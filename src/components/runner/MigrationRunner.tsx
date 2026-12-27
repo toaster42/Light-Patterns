@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/CatalogLink";
 import type { Migration } from "../../../schemas/migration.schema";
+import PlaylistPreparation from "./PlaylistPreparation";
 
 export interface ResolvedStep {
   step: Migration["steps"][number];
@@ -47,7 +48,7 @@ export function MigrationRunner({ steps }: { steps: ResolvedStep[] }) {
                 : "border-neutral-200 dark:border-neutral-800"
             }`}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col items-start justify-between gap-4 wrap-anywhere sm:flex-row">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wide text-neutral-500">
                   <span>Step {idx + 1}</span>
@@ -129,7 +130,7 @@ export function MigrationRunner({ steps }: { steps: ResolvedStep[] }) {
             )}
 
             {/* Action Link */}
-            <div className="mt-4 flex items-center gap-4 text-sm">
+            <div className="mt-4 wrap-anywhere text-sm">
               {step.kind === "pattern" ? (
                 gateUnlocked ? (
                   <Link
@@ -145,6 +146,9 @@ export function MigrationRunner({ steps }: { steps: ResolvedStep[] }) {
                     Complete the safety gate above to unlock this step.
                   </span>
                 )
+              ) : step.id === "normalize-playlists" &&
+                step.script_ref === "transforms/spotify-to-yt-music.js" ? (
+                <PlaylistPreparation />
               ) : (
                 <span className="text-xs text-neutral-500">
                   Transform: <code>{step.input_format}</code> →{" "}

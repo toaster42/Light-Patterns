@@ -1,0 +1,114 @@
+.panel {
+  --ink: #103f3b;
+  --line: #b7cdc5;
+  --paper: #fff;
+  --wash: #ecf5f0;
+  --warning: #fff3d4;
+  --accent: #075952;
+  width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(12px, 3vw, 20px);
+  background: var(--wash);
+  color: var(--ink);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  .panel {
+    --ink: #f7f6ef;
+    --line: #52756e;
+    --paper: #132724;
+    --wash: #192e2b;
+    --warning: #493716;
+    --accent: #97e2cc;
+  }
+}
+.panel h4 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.panel p {
+  margin-top: 6px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.panel button {
+  border: 1px solid var(--accent);
+  background: var(--paper);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 9px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.panel button:hover:enabled {
+  text-decoration: underline;
+}
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.panel button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.panel .primary {
+  background: var(--accent);
+  color: var(--paper);
+}
+.panel .clear {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+}
+.preview {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  justify-items: start;
+}
+.preview .controls {
+  margin-top: 0;
+}
+.summary {
+  font-weight: 700;
+}
+.report, .tracks:not(:empty) {
+  width: 100%;
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--warning);
+}
+.report li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  margin-top: 6px;
+}
+.panel .tracks:not(:empty) {
+  background: var(--paper);
+}
+.tracks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+}
+.tracks li + li {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.tracks em {
+  background: var(--warning);
+}

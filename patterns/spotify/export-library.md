@@ -58,4 +58,10 @@ safety:
 3. Click **Request data**.
 4. Open the confirmation email from Spotify and click **Confirm** to start the export.
 5. Wait for the follow-up email (typically 1–5 days) and download the `my_spotify_data.zip` archive.
-6. Unzip the archive locally and verify that `Playlist1.json` and `YourLibrary.json` are present and non-empty.
+6. Keep the original ZIP private. Extract a copy on your device and look for `Playlist1.json`. Keep `YourLibrary.json` separately if present. The playlist tool does not process that liked-songs file.
+
+## Prepare a track list
+
+In step 2 of the [Spotify to YouTube Music migration](/migrations/spotify-to-yt-music), choose **Try sample** or **Choose file**. Select one extracted UTF-8 playlist JSON file up to 10 MiB and 50,000 items. Preparation works locally after offline sync.
+
+The preview keeps playlist names, track order and duplicates. Each track needs a title. Missing artists are flagged for review and albums are optional. Unsupported items and invalid titles appear in the skip report with their original positions. Review the counts, then choose **Save** to download the tracks and skip report together. Keep this JSON private and retain the ZIP for anything the preparation step left out.

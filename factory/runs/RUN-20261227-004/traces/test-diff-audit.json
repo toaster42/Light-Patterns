@@ -1,0 +1,46 @@
+{
+  "newTestFiles": [
+    "tests/playlists/transform.test.ts",
+    "tests/pwa/playlists.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/playlists/transform.test.ts",
+    "tests/pwa/playlists.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "the versioned list preserves order and reports skips without leaking raw fields"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "unusable entries are distinct from an empty library or a malformed playlist"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "the 50,000 item limit spans playlists and counts unsupported entries"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "reject malformed bytes and archives with safe diagnostics, then retry"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "accept exactly 10 MiB and reject one byte more before reading"
+    },
+    {
+      "file": "tests/pwa/playlists.test.ts",
+      "testName": "chromium prepares and saves a private playlist offline"
+    },
+    {
+      "file": "tests/pwa/playlists.test.ts",
+      "testName": "webkit prepares and saves a private playlist offline"
+    },
+    {
+      "file": "tests/pwa/playlists.test.ts",
+      "testName": "clear, replacement and worker failure never restore stale results"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Five converter tests and three production browser scenarios. Checked against the old converter with a minimal file reader stub and the pre-feature build."
+}

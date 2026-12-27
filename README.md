@@ -33,6 +33,14 @@ npm start
 
 Visit [the local catalog](http://localhost:3000). Development mode skips offline sync. The [offline PWA guide](docs/offline-pwa.md) covers updates, storage, troubleshooting, production tests, Vercel deployment and rollback.
 
+## Prepare Spotify playlists locally
+
+Open the [Spotify to YouTube Music migration](https://light-patterns.vercel.app/migrations/spotify-to-yt-music) and choose **Try sample** in step 2. You can try the fictional playlists without an account. After [offline sync](docs/offline-pwa.md#prepare-playlists-offline), preparation works without a connection.
+
+For your own playlists, keep the original Spotify ZIP, extract it locally and choose one `Playlist1.json` file. Review the tracks and skips before saving a private JSON copy. Nothing is uploaded. The tool reads playlist metadata only. Liked songs from `YourLibrary.json` and audio are outside its scope.
+
+You can stop after saving. To continue, use the list as a reference to recreate playlists manually in YouTube Music. Light Patterns makes no account changes. The end-to-end migration remains untested.
+
 ## Try the browser companion
 
 The **unpacked pilot** for desktop Chromium includes service guide shortcuts. The **Chrome store edition** focuses on comparing cookie choices, undo and voluntary reporting. Guides remain available in the web app. The [distribution guide](docs/extension-distribution.md) covers `npm run package:extension`, [browser tests](docs/browser-compatibility.md), [privacy](docs/extension-privacy.md) and manual submission. Preparing a ZIP does not publish the extension.
