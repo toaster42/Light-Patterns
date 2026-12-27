@@ -298,6 +298,88 @@ test(
       await move("Clear", overview);
       await move(cancel, review);
       await move(keep, "Subscription kept");
+      await button("Cancellation").focus();
+      await page.keyboard.press("Tab");
+      const focus = page.locator(":focus-visible");
+      assert.ok(await button("Checkout").and(focus).isVisible());
+      await page.keyboard.press("Enter");
+      const cart = page.getByRole("region", { name: "Checkout simulation" });
+      const receipt = cart.getByRole("status");
+      const items = [
+        /Warranty \$6\.00 one-time/i,
+        /Shipping insurance \$2\.50 one-time/i,
+        /Donation \$1\.50 one-time/i,
+        /Support membership \$5\.00 today, then \$5\.00 per month starting next month/i,
+      ].map((name) => cart.getByRole("checkbox", { name }));
+      assert.match(
+        await cart.innerText(),
+        /simulation only.*no order or payment/i,
+      );
+      assert.equal(
+        await cart.locator("a, form, input:not([type=checkbox])").count(),
+        0,
+      );
+      assert.equal(await cart.getByRole("button").count(), 3);
+      assert.equal(await receipt.getAttribute("aria-atomic"), "true");
+      async function checkCart(checked: boolean[], amounts: string[]) {
+        assert.match(
+          await cart.innerText(),
+          /Headphones\s+Advertised price\s+\$40\.00/i,
+        );
+        assert.deepEqual(
+          await Promise.all(items.map((item) => item.isChecked())),
+          checked,
+        );
+        assert.deepEqual(await receipt.locator("dt").allTextContents(), [
+          "Due today",
+          "Above advertised price",
+          "Monthly starting next month",
+        ]);
+        assert.deepEqual(
+          await receipt.locator("dd").allTextContents(),
+          amounts,
+        );
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+      }
+      const all = [true, true, true, true];
+      const none = [false, false, false, false];
+      const full = ["$55.00", "$15.00", "$5.00"];
+      const base = ["$40.00", "$0.00", "$0.00"];
+      await checkCart(all, full);
+      for (const item of [
+        button("Preselected extras"),
+        button("Explicit opt-in"),
+        button("Reset"),
+        ...items,
+      ]) {
+        await page.keyboard.press("Tab");
+        assert.ok(await item.and(focus).isVisible());
+      }
+      await page.keyboard.press("Space");
+      await checkCart([true, true, true, false], ["$50.00", "$10.00", "$0.00"]);
+      for (const item of items.slice(0, 3)) await item.press("Space");
+      await checkCart(none, base);
+      assert.match(await cart.innerText(), /All four extras start checked/i);
+      await activate("Reset");
+      await checkCart(all, full);
+      for (const item of items.slice(0, 3)) await item.press("Space");
+      const membership = [false, false, false, true];
+      const firstMonth = ["$45.00", "$5.00", "$5.00"];
+      await checkCart(membership, firstMonth);
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await activate("Explicit opt-in");
+      await checkCart(none, base);
+      await items[3].press("Space");
+      await checkCart(membership, firstMonth);
+      assert.match(await cart.innerText(), /All four extras start unchecked/i);
+      await activate("Preselected extras");
+      await checkCart(all, full);
+      await activate("Explicit opt-in");
+      await checkCart(none, base);
       await activate("Neutral wording");
       await checkPair([
         "Send me weekly tips",

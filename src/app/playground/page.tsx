@@ -16,7 +16,8 @@ export default function Page() {
         </nav>
         <h1>Pattern playground</h1>
         <p>
-          Balance cookie buttons, compare wording or try two ways to cancel a fictional subscription.
+          Balance cookie buttons, compare wording, cancel a fictional subscription or
+          see how preselected extras change a checkout total.
           These examples stay on your device and never act on a live site.
         </p>
         <Playground rules={validateRules(live)} />

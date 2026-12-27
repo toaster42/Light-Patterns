@@ -2,6 +2,7 @@
 
 import { useReducer, useState } from "react";
 import Cancellation from "./Cancellation";
+import Checkout from "./Checkout";
 import { examples, initialWording, visibleLabels, wordingReducer } from "./wording";
 import ReportDialog from "@/components/contributions/ReportDialog";
 import {
@@ -41,7 +42,7 @@ function sample(r: Rule): Draft {
   };
 }
 
-const activities = ["Cookie choices", "Neutral wording", "Cancellation"] as const;
+const activities = ["Cookie choices", "Neutral wording", "Cancellation", "Checkout"] as const;
 
 export default function Playground({ rules }: { rules: Rule[] }) {
   const [activity, setActivity] = useState<(typeof activities)[number]>("Cookie choices");
@@ -59,6 +60,7 @@ export default function Playground({ rules }: { rules: Rule[] }) {
       </div>
       {activity === "Neutral wording" && <Wording />}
       {activity === "Cancellation" && <Cancellation />}
+      {activity === "Checkout" && <Checkout />}
     </>
   );
 }

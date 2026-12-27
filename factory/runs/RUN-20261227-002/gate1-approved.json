@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261227-002",
+    "specPath":  "factory/specs/SPEC-009-transparent-checkout.md",
+    "specSha256":  "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-27T20:11:52Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}

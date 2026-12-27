@@ -200,8 +200,8 @@
 }
 .activities {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 540px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 720px;
   padding: 4px;
   margin-top: 24px;
   background: #fff;
@@ -370,9 +370,67 @@
   font-weight: 400;
   color: #425c56;
 }
-@media (max-width: 440px) {
+.receipt {
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.receipt h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.receipt legend {
+  padding: 22px 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.receipt label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-top: 1px solid #ccd6cb;
+  cursor: pointer;
+}
+.receipt input {
+  width: 18px;
+  height: 18px;
+  accent-color: #075952;
+}
+.receipt small {
+  grid-column: 2 / -1;
+  color: #425c56;
+  text-align: right;
+  font-size: 14px;
+}
+.receipt dl {
+  border-top: 1px dashed #79968c;
+  padding-top: 12px;
+}
+.receipt dl div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 3px 0;
+}
+.receipt dl div:first-child {
+  font-size: 20px;
+  font-weight: 650;
+}
+@media (max-width: 660px) {
   .activities {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     border-radius: 18px;
+  }
+}
+@media (max-width: 460px) {
+  .receipt label span,
+  .receipt small {
+    grid-column: 2 / -1;
+    text-align: left;
+  }
+  .receipt label span:first-of-type {
+    font-weight: 650;
   }
 }

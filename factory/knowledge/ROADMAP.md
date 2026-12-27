@@ -16,6 +16,7 @@ The [foundational principles](../../README.md#foundational-principles) apply to 
 | v0.1.0 | [SPEC-005](../specs/SPEC-005-extension-distribution.md) | Chrome package and listing materials, Edge smoke test and Firefox assessment |
 | v0.1.0 | [SPEC-006](../specs/SPEC-006-neutral-wording.md) | Offline comparisons of newsletter and promotional wording with undo and a factual counterexample |
 | v0.1.0 | [SPEC-007](../specs/SPEC-007-cancellation-transparency.md) | Offline cancellation walkthroughs and a documentation-only review of the US Spotify guide |
+| v0.1.0 | [SPEC-009](../specs/SPEC-009-transparent-checkout.md) | Offline checkout comparison with itemized extras and separate monthly renewals |
 
 ## Minor Patches (In Flight / Out-of-Roadmap)
 
@@ -27,7 +28,7 @@ None recorded.
 
 ## Next
 
-- Evaluate preselected extras and artificial urgency.
+- Evaluate artificial urgency.
 
 ## Risks / Dependencies
 

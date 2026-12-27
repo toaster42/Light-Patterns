@@ -252,10 +252,39 @@ for (const engine of [chromium, webkit]) {
         await button("Cookie choices").click();
         const host = page.getByLabel("Exact host");
         await host.fill("private-draft.example.org");
+        const checkoutStorage = await storage();
+        const checkoutRequests = requests.length;
+        await button("Checkout").click({ timeout: 3000 });
+        const cart = page.getByRole("region", { name: "Checkout simulation" });
+        const membership = cart.getByRole("checkbox", {
+          name: /Support membership/,
+        });
+        const due = cart.getByRole("status").locator("dd").first();
+        for (const [version, initial, changed] of [
+          ["Preselected extras", "$55.00", "$50.00"],
+          ["Explicit opt-in", "$40.00", "$45.00"],
+        ]) {
+          await button(version).click();
+          assert.equal(await due.innerText(), initial);
+          await membership.click();
+          assert.equal(await due.innerText(), changed);
+          await button("Reset").click();
+          assert.equal(await due.innerText(), initial);
+        }
+        await button("Cookie choices").click();
+        assert.equal(await host.inputValue(), "private-draft.example.org");
+        assert.equal(await storage(), checkoutStorage);
+        assert.deepEqual(requests.slice(checkoutRequests), []);
         const download = page.waitForEvent("download");
         await page.getByText("Export JSON").click();
         const file = await (await download).path();
+        await button("Checkout").click();
+        assert.equal(await due.innerText(), "$55.00");
+        await membership.uncheck();
         await page.reload({ waitUntil: "networkidle" });
+        await button("Checkout").click();
+        assert.equal(await due.innerText(), "$55.00");
+        await button("Cookie choices").click();
         await page.locator("input[type=file]").setInputFiles(file);
         await page.getByText("Draft loaded locally.").waitFor();
         assert.equal(await host.inputValue(), "private-draft.example.org");
