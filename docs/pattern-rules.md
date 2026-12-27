@@ -19,6 +19,19 @@ The counts describe the direct path from the overview through confirmation. Swit
 
 The exercise uses a fictional plan. The separate [Spotify cancellation guide](../patterns/spotify/cancel-subscription.md) is based on public documentation and remains **untested** on a live account.
 
+## Compare checkout defaults
+
+Choose **Checkout**. The fictional headphones cost $40.00 in both versions. **Preselected extras** starts with every box checked. Clear **Support membership** to see what the three one-time extras add. Then switch to **Explicit opt-in** and select only the membership.
+
+| Extras selected | Due today | Above advertised price | Monthly starting next month |
+| --- | ---: | ---: | ---: |
+| All four | $55.00 | $15.00 | $5.00 |
+| Warranty ($6.00), shipping insurance ($2.50) and donation ($1.50) | $50.00 | $10.00 | $0.00 |
+| None | $40.00 | $0.00 | $0.00 |
+| Support membership only | $45.00 | $5.00 | $5.00 |
+
+The first $5.00 membership payment is included in today's $45.00. The next payment is due next month. Try matching the same selections in both versions. The totals agree, but who chose the extras? **Reset** restores the current version's defaults. Switching versions always loads the new version's defaults.
+
 ## Report a banner or propose a correction
 
 Choose **Prepare a report** in the playground to describe a new or broken rule. The report starts without a draft. Select **Include current draft** to share the current simulation as a proposal. Inspect the preview, including the host, path, labels and any free text. Remove private details before copying. Discarding the report leaves your playground draft intact.

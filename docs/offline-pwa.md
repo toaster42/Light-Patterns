@@ -12,7 +12,11 @@ Search runs locally. Try “Spotify cancellation”, “library export” or “
 
 After **Ready offline**, disconnect and open the playground from the homepage. Select **Neutral wording** to try all three samples, even if you never opened the playground online. **Show neutral wording** and **Undo** work offline for the newsletter and promotion. Choosing a sample resets its labels.
 
-Select **Cancellation** to [compare both paths](pattern-rules.md#compare-cancellation-paths) offline. **Reset** returns to the current plan overview. Switching versions starts the new path at its overview. Leaving the activity clears the simulated outcome. Returning to **Cookie choices** preserves your draft, but reloading resets all three activities. Export any draft you want to keep before reloading.
+Select **Cancellation** to [compare both paths](pattern-rules.md#compare-cancellation-paths) offline. **Reset** returns to the current plan overview. Switching versions starts the new path at its overview. Leaving the activity clears the simulated outcome.
+
+Open **Checkout** to [compare the cart totals](pattern-rules.md#compare-checkout-defaults) offline. Clear **Support membership** in **Preselected extras** and watch today's total drop from $55 to $50. In **Explicit opt-in**, select the membership to bring the total from $40 to $45. **Reset** restores the current version's defaults. Leaving Checkout clears the cart selections.
+
+Return to **Cookie choices** to resume your draft. Reloading resets all four activities. Export any draft you want to keep before reloading.
 
 ## Prepare a report offline
 

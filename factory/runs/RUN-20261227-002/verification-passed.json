@@ -1,0 +1,154 @@
+{
+  "runId": "RUN-20261227-002",
+  "specPath": "factory/specs/SPEC-009-transparent-checkout.md",
+  "specSha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+  "verifiedAtUtc": "2026-12-27T20:18:51Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "distribution",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "package",
+      "command": "npm run package:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Studio keyboard navigation and simulation notice. Static cart has no submit, payment, merchant or order interface."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "All and none defaults, current reset and version round trips checked in reducer and browser."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Independent expected cent amounts, repeated toggles and 32 matching rendered receipts from production."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Worked examples show $55, $40, $45 and $50 today. Membership adds $5 today once, then $5 monthly from next month. Billing terms visible before selection."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Chromium and WebKit cold offline after homepage sync. Checked reset, requests, storage, reload and cookie draft retention."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Chrome accessibility tree showed all four price labels and an atomic polite status changing from $55/$15/$5 to $50/$10/$0. Keyboard and focus checks passed. Twelve rendered states across 1366px, 320px and Chrome 200% zoom with no overflow. No hardware screen reader session."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "README, rules, offline guide and page copy checked against production. Regression suites passed. Separate feature diff excludes CI, SPEC-008 changes and extensions."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "file": "tests/playground/checkout.test.ts",
+      "testName": "checkout switches and resets restore only the destination defaults",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/checkout.test.ts on stub failed with empty Set instead of four defaults",
+      "negativeCase": "No stale selections across reset or revisits"
+    },
+    {
+      "file": "tests/playground/checkout.test.ts",
+      "testName": "all 16 selections in both versions count the first monthly payment once",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/checkout.test.ts on stub failed with wrong amount for preselected mask 1",
+      "negativeCase": "Repeated toggles, zero extras and all 16 independent price expectations in each version"
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts on pre-feature build failed with no visible keyboard focus on Checkout after Tab",
+      "negativeCase": "No checkout payment, submission or stale extras after leaving"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts on pre-feature build failed with Chromium timeout waiting 3000ms for Checkout",
+      "negativeCase": "No interaction requests or saved choices offline"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts on pre-feature build failed with WebKit timeout waiting 3000ms for Checkout",
+      "negativeCase": "No interaction requests or saved choices offline"
+    }
+  ]
+}

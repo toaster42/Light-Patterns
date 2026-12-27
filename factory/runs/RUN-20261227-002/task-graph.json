@@ -1,0 +1,275 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:playground"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "Prices and selection totals",
+          "owned_paths": [
+            "src/app/playground/checkoutModel.ts",
+            "tests/playground/checkout.test.ts"
+          ],
+          "instructions": "Prices and selection totals per approved SPEC-009",
+          "acceptance_criteria": [
+            "AC-2",
+            "AC-3",
+            "AC-4"
+          ],
+          "context": {
+            "specSha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+            "exclusions": [
+              "No payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/cancellationFlow.ts",
+                "sha256": "54ce195720ad912e9009abc9d557f3571f70feff7ed951369be17c17ad1c81ab"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "8c113b3b4498975f038fcf7b28bcd10b5e70dfa3e0a5d01f2069466033bbd27d"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399"
+              },
+              {
+                "path": "factory/specs/SPEC-007-cancellation-transparency.md",
+                "sha256": "f09c8ee647e6de62569e206ff107525277ab681dd43b449801a36a2cc8ecda75"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "Accessible checkout",
+          "owned_paths": [
+            "src/app/playground/page.tsx",
+            "src/app/playground/Playground.tsx",
+            "src/app/playground/Checkout.tsx",
+            "src/app/playground/studio.module.css"
+          ],
+          "instructions": "Accessible checkout per approved SPEC-009",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+            "exclusions": [
+              "No payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/cancellationFlow.ts",
+                "sha256": "54ce195720ad912e9009abc9d557f3571f70feff7ed951369be17c17ad1c81ab"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "8c113b3b4498975f038fcf7b28bcd10b5e70dfa3e0a5d01f2069466033bbd27d"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399"
+              },
+              {
+                "path": "factory/specs/SPEC-007-cancellation-transparency.md",
+                "sha256": "f09c8ee647e6de62569e206ff107525277ab681dd43b449801a36a2cc8ecda75"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "Browser and offline tests",
+          "owned_paths": [
+            "tests/playground/studio.test.ts",
+            "tests/pwa/catalog.test.ts"
+          ],
+          "instructions": "Browser and offline tests per approved SPEC-009",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6"
+          ],
+          "context": {
+            "specSha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+            "exclusions": [
+              "No payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/cancellationFlow.ts",
+                "sha256": "54ce195720ad912e9009abc9d557f3571f70feff7ed951369be17c17ad1c81ab"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "8c113b3b4498975f038fcf7b28bcd10b5e70dfa3e0a5d01f2069466033bbd27d"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399"
+              },
+              {
+                "path": "factory/specs/SPEC-007-cancellation-transparency.md",
+                "sha256": "f09c8ee647e6de62569e206ff107525277ab681dd43b449801a36a2cc8ecda75"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-04",
+          "title": "Public guides",
+          "owned_paths": [
+            "README.md",
+            "docs/pattern-rules.md",
+            "docs/offline-pwa.md"
+          ],
+          "instructions": "Public guides per approved SPEC-009",
+          "acceptance_criteria": [
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+            "exclusions": [
+              "No payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/cancellationFlow.ts",
+                "sha256": "54ce195720ad912e9009abc9d557f3571f70feff7ed951369be17c17ad1c81ab"
+              },
+              {
+                "path": "shared/pattern-engine/schema.ts",
+                "sha256": "51b2daf8a86f422e7eec4ae81f686e91c5746144f079d0ffa51e0bc5d725aff9"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "8c113b3b4498975f038fcf7b28bcd10b5e70dfa3e0a5d01f2069466033bbd27d"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399"
+              },
+              {
+                "path": "factory/specs/SPEC-007-cancellation-transparency.md",
+                "sha256": "f09c8ee647e6de62569e206ff107525277ab681dd43b449801a36a2cc8ecda75"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261227-002",
+  "spec_id": "SPEC-009",
+  "specSha256": "c77b49126b4d5c67c14f7fe33a2b6a02f6ade019ec89e0a054c3e6c8947c5399",
+  "target_project": ".",
+  "base_head_ref": "1eaf9066a1ba005025dd98cd9b0ec4f6a3dba63e490556575cb2af88018da80d"
+}

@@ -1,0 +1,34 @@
+{
+  "newTestFiles": [
+    "tests/playground/checkout.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/playground/checkout.test.ts",
+    "tests/playground/studio.test.ts",
+    "tests/pwa/catalog.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/playground/checkout.test.ts",
+      "testName": "checkout switches and resets restore only the destination defaults"
+    },
+    {
+      "file": "tests/playground/checkout.test.ts",
+      "testName": "all 16 selections in both versions count the first monthly payment once"
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Two new unit cases and additional checks inside three existing browser cases. All run against a stub or previous production build before integration."
+}
