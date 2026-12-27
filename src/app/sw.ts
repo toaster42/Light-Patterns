@@ -211,13 +211,17 @@ self.addEventListener("message", (event) => {
 
 async function respond(request: Request, path: string) {
   const navigation = request.mode === "navigate";
+  // A cached response carries the cache URL, which omits the worker's
+  // bootstrap fragment. An unset response URL preserves the requested URL.
+  const fromCache = (hit: Response) =>
+    request.destination === "worker" ? new Response(hit.body, hit) : hit;
   const cached = async (url: string) =>
     caches
       .match(url, { cacheName: name, ignoreVary: true })
       .catch(() => undefined);
   if (allowed(path) && navigation === documentPath(path)) {
     const saved = await cached(path);
-    if (saved) return saved;
+    if (saved) return fromCache(saved);
     if (path.startsWith("/_next/static/")) {
       for (const key of await caches.keys().catch(() => [])) {
         if (!key.startsWith(prefix) || key === name) continue;
@@ -225,7 +229,7 @@ async function respond(request: Request, path: string) {
           cacheName: key,
           ignoreVary: true,
         });
-        if (older) return older;
+        if (older) return fromCache(older);
       }
     }
   }

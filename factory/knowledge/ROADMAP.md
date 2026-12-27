@@ -1,6 +1,6 @@
 # Light Patterns Roadmap (Now / Next / Later)
 
-_Bootstrapped 2026-12-24. Current package version **v0.1.0**. Planning starts at SPEC-001._
+_Planning update 2026-12-27. Current package version **v0.1.0**. Future milestones are proposals. Numbers are provisional until intake._
 
 The [foundational principles](../../README.md#foundational-principles) apply to every milestone.
 
@@ -18,24 +18,43 @@ The [foundational principles](../../README.md#foundational-principles) apply to 
 | v0.1.0 | [SPEC-007](../specs/SPEC-007-cancellation-transparency.md) | Offline cancellation walkthroughs and a documentation-only review of the US Spotify guide |
 | v0.1.0 | [SPEC-009](../specs/SPEC-009-transparent-checkout.md) | Offline checkout comparison with itemized extras and separate monthly renewals |
 | v0.1.0 | [SPEC-010](../specs/SPEC-010-artificial-urgency.md) | Offline comparison of a restarting countdown and a fixed deadline, with stock and viewer claims |
+| v0.1.0 | [SPEC-011](../specs/SPEC-011-local-playlist-preparation.md) | Local Spotify playlist preparation with a fictional sample, preview and downloadable JSON skip report |
 
 ## Minor Patches (In Flight / Out-of-Roadmap)
 
 None recorded.
 
-## Now
+## Now — Make one migration usable
 
-- Public support and privacy links verified after merge. The maintainer handles Chrome Web Store submission.
+**Goal** — A reader can prepare a playlist transfer, account for missing tracks and decide whether to keep the old service. Stopping after a backup is a valid outcome.
 
-## Next
+The [Spotify migration](../../migrations/spotify-to-yt-music.yaml) now prepares a private track list offline and records skipped items. The [YouTube Music guide](../../patterns/youtube-music/import-library.md) explains the manual handoff. All three service guides and the migration remain untested on live accounts. The next priority is helping readers reconcile their results.
 
-No further milestone scheduled.
+## Next — Finish and verify the route
 
-## Risks / Dependencies
+| Proposed milestone | Reader outcome | Evidence needed to move on |
+| --- | --- | --- |
+| SPEC-012 · Review the transfer | Use the prepared list alongside YouTube Music. Mark tracks found, uncertain, missing or intentionally skipped. Save a local report and resume it later. | A mixed sample reconciles every entry, including duplicates and alternate recordings. Unresolved items remain visible. A manual path works without giving Light Patterns account access. |
+| SPEC-013 · Check the migration end to end | See which steps someone actually tested, where they worked and what remains uncertain. Finish without canceling, or open the separate cancellation guide after checking the backup and destination. | Walk the route with a consenting tester and record redacted, dated evidence per step and account scope. Keep untested steps labeled. A sample run cannot verify a live service. Check that skipping cancellation works and that the app never changes an account. |
 
-- Sites vary by region, language and account. Verify each supported layout separately.
-- Catalog guide verification and live page rule verification are independent.
+**Decision after SPEC-013** — If the transfer loses entries or a tester cannot follow it, fix the first failing step before adding another service. If live testing is unavailable, publish the remaining gaps and retain the untested status. No account access or cancellation is authorized by this plan.
 
-## Open Questions
+## Ongoing — Keep the browser companion dependable
 
-- Which additional sites should get priority based on reports from the pilot?
+Run this work alongside the migration milestones. A broken live rule takes priority over new coverage.
+
+- Recheck the ten reviewed sites before an extension release and after a credible breakage report. Record the tested layout, language, region, date and undo result. Distinguish a missing banner from a failed match. Follow the [rule retirement procedure](../../docs/pattern-rules.md#retire-a-rule) when a rule breaks.
+- Choose the next site from reproducible public reports. Require a reviewed fixture, equal button treatment, intact consent behavior and one-click undo in both editions. Unreviewed matches stay explanation-only.
+- Keep the store edition focused on consent choices and voluntary reporting. The maintainer controls [Chrome Web Store submission](../../docs/extension-distribution.md). A PWA deployment does not update installed extensions.
+
+## Later — Expand where readers need help
+
+Choose one direction at the next planning review. Use voluntary [public reports](https://github.com/toaster42/Light-Patterns/issues) and walkthrough findings. Do not collect browsing history or private exports to measure demand.
+
+| Candidate | Start when | First useful release |
+| --- | --- | --- |
+| Another migration route | Readers request the same destination and a tester can check it | Reuse the track list and review workflow for one destination. Document what cannot transfer. |
+| More consent coverage | Reports identify a recurring unsupported banner variant | Add one narrowly reviewed variant with a regression case for a similar page that must stay unchanged. |
+| A new playground lesson | Reports reveal confusion the five current activities do not explain | Compare one misleading example with a legitimate counterexample offline. Require separate review before considering live changes. |
+
+If there is no clear demand, spend the next cycle rechecking older guides and resolving accessibility issues across the five activities. Include a hands-on screen reader walkthrough.

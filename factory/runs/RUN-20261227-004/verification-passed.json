@@ -1,0 +1,183 @@
+{
+  "runId": "RUN-20261227-004",
+  "specPath": "factory/specs/SPEC-011-local-playlist-preparation.md",
+  "specSha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+  "verifiedAtUtc": "2026-12-27T21:46:07Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "distribution",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "name": "playlists",
+      "command": "node --import tsx --test tests/playlists/*.test.ts",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Cold migration route includes sample, local picker and privacy notice. No automatic progression."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "Independent expected JSON checks duplicate positions and names, blank name, title-only flag and optional album."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Browser download yielded version 1, 98 ordered tracks, 2 distinct skip positions and one missing artist flag. Unrelated fields excluded."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Invalid root, malformed lists, ZIP, bad encoding and both limits tested. Empty and unsupported inputs cannot download."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Production browser tests cover worker replacement, retry, clear, failure and navigation."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Chromium and WebKit downloaded sample and synthetic file offline following homepage sync. Checked storage and requests."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "Keyboard and status checks plus desktop, 320 px and 200% Chrome zoom inspections. No physical screen reader test."
+    },
+    {
+      "id": "AC-8",
+      "status": "pass",
+      "evidence": "Documentation and guides checked against production. Regression suites passed. Scoped patch excludes extension, CI and SPEC-008 edits."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "the versioned list preserves order and reports skips without leaking raw fields",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/*.test.ts on old converter with a minimal file reader stub failed with incorrect golden JSON",
+      "negativeCase": "No raw fields and no duplicate loss"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "unusable entries are distinct from an empty library or a malformed playlist",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/*.test.ts on old converter with a minimal file reader stub failed with missing exception for invalid root",
+      "negativeCase": "Malformed input cannot masquerade as empty"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "the 50,000 item limit spans playlists and counts unsupported entries",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/*.test.ts on old converter with a minimal file reader stub failed with missing artist flag undefined and no rejection at 50001",
+      "negativeCase": "Counts unsupported entries across lists"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "reject malformed bytes and archives with safe diagnostics, then retry",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/*.test.ts on old converter with a minimal file reader stub failed with invalid UTF-8 accepted",
+      "negativeCase": "Malformed encoding and ZIP rejected"
+    },
+    {
+      "file": "tests/playlists/transform.test.ts",
+      "testName": "accept exactly 10 MiB and reject one byte more before reading",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/*.test.ts on old converter with a minimal file reader stub failed with oversized input accepted",
+      "negativeCase": "Reject before reading at one byte over"
+    },
+    {
+      "file": "tests/pwa/playlists.test.ts",
+      "testName": "chromium prepares and saves a private playlist offline",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/pwa/playlists.test.ts on pre-feature build timed out after 3000ms waiting for Playlist preparation",
+      "negativeCase": "No private data transmitted or persisted"
+    },
+    {
+      "file": "tests/pwa/playlists.test.ts",
+      "testName": "webkit prepares and saves a private playlist offline",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/pwa/playlists.test.ts on pre-feature build timed out after 3000ms waiting for Playlist preparation",
+      "negativeCase": "No private data transmitted or persisted"
+    },
+    {
+      "file": "tests/pwa/playlists.test.ts",
+      "testName": "clear, replacement and worker failure never restore stale results",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/pwa/playlists.test.ts on pre-feature build timed out after 3000ms waiting for Playlist preparation; node --import tsx --test tests/pwa/playlists.test.ts also failed pagehide releases the download URL before timers run before cleanup fix",
+      "negativeCase": "No stale result on replacement or worker failure"
+    }
+  ]
+}

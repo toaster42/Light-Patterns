@@ -20,6 +20,16 @@ Choose **Urgency** to [test two deadlines](pattern-rules.md#test-two-deadlines) 
 
 Return to **Cookie choices** to resume your draft. A browser reload resets all five activities and clears unsaved edits. Export any draft you want to keep before reloading.
 
+## Prepare playlists offline
+
+After **Ready offline**, disconnect and open the Spotify to YouTube Music migration from the catalog. In step 2, choose **Try sample**. Expect four tracks ready, two skipped and one flagged for review. **Next playlist** shows the second playlist. **Save 4 tracks with skip report** downloads `light-patterns-sample.json`.
+
+For your own export, keep the ZIP and extract it on your device. Select **Choose file** and pick one UTF-8 `Playlist1.json` file up to 10 MiB and 50,000 items across all playlists. ZIP files and the separate liked-songs library are unsupported.
+
+Check the skip report before saving. For example, **Save 98 tracks with skip report** saves one `light-patterns-tracks.json` containing 98 tracks and the skipped positions and reasons. A missing artist flags an included track. If no tracks qualify, choose another file.
+
+Preparation runs in memory. **Clear**, replacing the selection, leaving the page or reloading it discards the preview. Keep downloaded files private. Clearing the preview leaves them on your device. Recreating the playlists manually in YouTube Music requires a connection.
+
 ## Prepare a report offline
 
 After sync, choose **Prepare a report** in the catalog or playground. Preview your observations locally. Remove personal data, account links and tokens. Copy the text before closing the tab or applying an update. If clipboard access fails, use your device's copy command on the selected preview.

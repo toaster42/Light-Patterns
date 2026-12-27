@@ -1,0 +1,298 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:playground"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "conversion and fixtures",
+          "owned_paths": [
+            "transforms/spotify-to-yt-music.js",
+            "tests/playlists/transform.test.ts",
+            "src/components/runner/playlistSample.ts"
+          ],
+          "instructions": "conversion and fixtures per approved SPEC-011",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4"
+          ],
+          "context": {
+            "specSha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+            "exclusions": [
+              "No real exports, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "a0ad578cd5c1ccdd37b763a12a7c62c7376b0a37bfbc0938c1d0e076fe6058e0"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "257efbaf2bd6359b3ebf32643e1f92770144688a55725d59b9a0a0a3636d6163"
+              },
+              {
+                "path": "factory/specs/SPEC-003-offline-pwa.md",
+                "sha256": "80ecbabb754d464b55bc648ba155feff01148e02b56d643b12560b0e15c87adc"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "worker and accessible preview",
+          "owned_paths": [
+            "src/components/runner/MigrationRunner.tsx",
+            "src/components/runner/PlaylistPreparation.tsx",
+            "src/components/runner/playlist.worker.ts",
+            "src/components/runner/playlist.module.css"
+          ],
+          "instructions": "worker and accessible preview per approved SPEC-011",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+            "exclusions": [
+              "No real exports, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "a0ad578cd5c1ccdd37b763a12a7c62c7376b0a37bfbc0938c1d0e076fe6058e0"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "257efbaf2bd6359b3ebf32643e1f92770144688a55725d59b9a0a0a3636d6163"
+              },
+              {
+                "path": "factory/specs/SPEC-003-offline-pwa.md",
+                "sha256": "80ecbabb754d464b55bc648ba155feff01148e02b56d643b12560b0e15c87adc"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "production browser coverage",
+          "owned_paths": [
+            "tests/pwa/catalog.test.ts",
+            "tests/pwa/playlists.test.ts"
+          ],
+          "instructions": "production browser coverage per approved SPEC-011",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+            "exclusions": [
+              "No real exports, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "a0ad578cd5c1ccdd37b763a12a7c62c7376b0a37bfbc0938c1d0e076fe6058e0"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "257efbaf2bd6359b3ebf32643e1f92770144688a55725d59b9a0a0a3636d6163"
+              },
+              {
+                "path": "factory/specs/SPEC-003-offline-pwa.md",
+                "sha256": "80ecbabb754d464b55bc648ba155feff01148e02b56d643b12560b0e15c87adc"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-04",
+          "title": "catalog and public guidance",
+          "owned_paths": [
+            "README.md",
+            "docs/offline-pwa.md",
+            "migrations/spotify-to-yt-music.yaml",
+            "patterns/spotify/export-library.md",
+            "patterns/youtube-music/import-library.md"
+          ],
+          "instructions": "catalog and public guidance per approved SPEC-011",
+          "acceptance_criteria": [
+            "AC-8"
+          ],
+          "context": {
+            "specSha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+            "exclusions": [
+              "No real exports, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "schemas/pattern.schema.ts",
+                "sha256": "fc4fb86ebe04e3479d06170fdb4bab3495d71134099177fbcd78d3fbe36c5198"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "a0ad578cd5c1ccdd37b763a12a7c62c7376b0a37bfbc0938c1d0e076fe6058e0"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "257efbaf2bd6359b3ebf32643e1f92770144688a55725d59b9a0a0a3636d6163"
+              },
+              {
+                "path": "factory/specs/SPEC-003-offline-pwa.md",
+                "sha256": "80ecbabb754d464b55bc648ba155feff01148e02b56d643b12560b0e15c87adc"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261227-004",
+  "spec_id": "SPEC-011",
+  "specSha256": "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+  "target_project": ".",
+  "base_head_ref": "fcf9382edcc86da0696305cd0ceaf27d32b70a54518a9da779d7ab83003c5e4c"
+}

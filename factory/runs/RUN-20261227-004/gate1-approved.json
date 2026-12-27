@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261227-004",
+    "specPath":  "factory/specs/SPEC-011-local-playlist-preparation.md",
+    "specSha256":  "7b4611a9c98cbeb013c9b0bccd7ac1d982bb54533c7d8d58998243ddee1218d6",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-27T21:34:23Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}
