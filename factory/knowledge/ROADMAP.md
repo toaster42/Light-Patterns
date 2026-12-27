@@ -17,6 +17,7 @@ The [foundational principles](../../README.md#foundational-principles) apply to 
 | v0.1.0 | [SPEC-006](../specs/SPEC-006-neutral-wording.md) | Offline comparisons of newsletter and promotional wording with undo and a factual counterexample |
 | v0.1.0 | [SPEC-007](../specs/SPEC-007-cancellation-transparency.md) | Offline cancellation walkthroughs and a documentation-only review of the US Spotify guide |
 | v0.1.0 | [SPEC-009](../specs/SPEC-009-transparent-checkout.md) | Offline checkout comparison with itemized extras and separate monthly renewals |
+| v0.1.0 | [SPEC-010](../specs/SPEC-010-artificial-urgency.md) | Offline comparison of a restarting countdown and a fixed deadline, with stock and viewer claims |
 
 ## Minor Patches (In Flight / Out-of-Roadmap)
 
@@ -28,7 +29,7 @@ None recorded.
 
 ## Next
 
-- Evaluate artificial urgency.
+No further milestone scheduled.
 
 ## Risks / Dependencies
 

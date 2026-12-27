@@ -1,0 +1,275 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:playground"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-01",
+          "title": "Simulated time model and boundary tests",
+          "owned_paths": [
+            "src/app/playground/urgencyModel.ts",
+            "tests/playground/urgency.test.ts"
+          ],
+          "instructions": "Simulated time model and boundary tests per approved SPEC-010",
+          "acceptance_criteria": [
+            "AC-2",
+            "AC-3",
+            "AC-4"
+          ],
+          "context": {
+            "specSha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+            "exclusions": [
+              "No real timers, payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/checkoutModel.ts",
+                "sha256": "8591c241a981fc2d028946e8cb66da2ec3e9f715ed62d4a1a7945659bec0ad16"
+              },
+              {
+                "path": "src/app/playground/wording.ts",
+                "sha256": "2cfa93e47f69c01dbb2d1b522e9d38109f99a21400adbf6e072048825e623d3d"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "04a36092e2cd193abce3f9af8403ecf62d0cbd17d6aae7e4078e8f10bc87f7c7"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-010-artificial-urgency.md",
+                "sha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448"
+              },
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "12170af94f72c3dcecc5dad67fca7c6f77ebf5493685f05767d94bc540f1e3e3"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "id": "T-02",
+          "title": "Accessible urgency comparison",
+          "owned_paths": [
+            "src/app/playground/page.tsx",
+            "src/app/playground/Playground.tsx",
+            "src/app/playground/Urgency.tsx",
+            "src/app/playground/studio.module.css"
+          ],
+          "instructions": "Accessible urgency comparison per approved SPEC-010",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+            "exclusions": [
+              "No real timers, payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/checkoutModel.ts",
+                "sha256": "8591c241a981fc2d028946e8cb66da2ec3e9f715ed62d4a1a7945659bec0ad16"
+              },
+              {
+                "path": "src/app/playground/wording.ts",
+                "sha256": "2cfa93e47f69c01dbb2d1b522e9d38109f99a21400adbf6e072048825e623d3d"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "04a36092e2cd193abce3f9af8403ecf62d0cbd17d6aae7e4078e8f10bc87f7c7"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-010-artificial-urgency.md",
+                "sha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448"
+              },
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "12170af94f72c3dcecc5dad67fca7c6f77ebf5493685f05767d94bc540f1e3e3"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "id": "T-03",
+          "title": "Browser and offline tests",
+          "owned_paths": [
+            "tests/playground/studio.test.ts",
+            "tests/pwa/catalog.test.ts"
+          ],
+          "instructions": "Browser and offline tests per approved SPEC-010",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6"
+          ],
+          "context": {
+            "specSha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+            "exclusions": [
+              "No real timers, payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/checkoutModel.ts",
+                "sha256": "8591c241a981fc2d028946e8cb66da2ec3e9f715ed62d4a1a7945659bec0ad16"
+              },
+              {
+                "path": "src/app/playground/wording.ts",
+                "sha256": "2cfa93e47f69c01dbb2d1b522e9d38109f99a21400adbf6e072048825e623d3d"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "04a36092e2cd193abce3f9af8403ecf62d0cbd17d6aae7e4078e8f10bc87f7c7"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-010-artificial-urgency.md",
+                "sha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448"
+              },
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "12170af94f72c3dcecc5dad67fca7c6f77ebf5493685f05767d94bc540f1e3e3"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "id": "T-04",
+          "title": "Public guides",
+          "owned_paths": [
+            "README.md",
+            "docs/pattern-rules.md",
+            "docs/offline-pwa.md"
+          ],
+          "instructions": "Public guides per approved SPEC-010",
+          "acceptance_criteria": [
+            "AC-7"
+          ],
+          "context": {
+            "specSha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+            "exclusions": [
+              "No real timers, payments, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "src/app/playground/checkoutModel.ts",
+                "sha256": "8591c241a981fc2d028946e8cb66da2ec3e9f715ed62d4a1a7945659bec0ad16"
+              },
+              {
+                "path": "src/app/playground/wording.ts",
+                "sha256": "2cfa93e47f69c01dbb2d1b522e9d38109f99a21400adbf6e072048825e623d3d"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "04a36092e2cd193abce3f9af8403ecf62d0cbd17d6aae7e4078e8f10bc87f7c7"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-010-artificial-urgency.md",
+                "sha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448"
+              },
+              {
+                "path": "factory/specs/SPEC-009-transparent-checkout.md",
+                "sha256": "12170af94f72c3dcecc5dad67fca7c6f77ebf5493685f05767d94bc540f1e3e3"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261227-003",
+  "spec_id": "SPEC-010",
+  "specSha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+  "target_project": ".",
+  "base_head_ref": "e97e2b29c96c9bb50b5e2c1f941209f17e58e10445a28105714702869a8fe3a8"
+}

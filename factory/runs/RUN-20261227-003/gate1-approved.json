@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261227-003",
+    "specPath":  "factory/specs/SPEC-010-artificial-urgency.md",
+    "specSha256":  "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-27T20:52:45Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}

@@ -1,0 +1,34 @@
+{
+  "newTestFiles": [
+    "tests/playground/urgency.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/playground/urgency.test.ts",
+    "tests/playground/studio.test.ts",
+    "tests/pwa/catalog.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/playground/urgency.test.ts",
+      "testName": "refresh restarts only the misleading offer, even after expiry"
+    },
+    {
+      "file": "tests/playground/urgency.test.ts",
+      "testName": "both offers expire at the boundary and stay expired across midnight"
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Two new model tests plus expanded studio and cold offline scenarios. Failing stub and previous production build checked before integration."
+}

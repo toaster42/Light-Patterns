@@ -32,6 +32,18 @@ Choose **Checkout**. The fictional headphones cost $40.00 in both versions. **Pr
 
 The first $5.00 membership payment is included in today's $45.00. The next payment is due next month. Try matching the same selections in both versions. The totals agree, but who chose the extras? **Reset** restores the current version's defaults. Switching versions always loads the new version's defaults.
 
+## Test two deadlines
+
+Open **Urgency**. At noon, both offers promise 10% off for ten minutes. Time moves only when you choose **Advance time**.
+
+1. **Advance time** to 12:05. Both offers have five minutes left.
+2. **Simulate refresh**. The clock stays at 12:05. The **Misleading offer** gets a fresh ten minutes. The **Fixed offer** still ends at 12:10.
+3. **Advance time** to 12:10. The fixed offer expires. Advance once more to expire both, then simulate another refresh. Only the misleading offer comes back.
+
+**Reset** restores both offers to noon. Simulating a refresh keeps the page open and preserves your cookie draft. A browser reload clears unsaved work.
+
+Below the timers, check the fictional shop's records. The inventory record shows four in stock at noon on May 8 despite the claim “Only 2 left”. A viewer count tells you neither how many items remain nor when they ship. The dispatch schedule gives you a shipping estimate of two business days.
+
 ## Report a banner or propose a correction
 
 Choose **Prepare a report** in the playground to describe a new or broken rule. The report starts without a draft. Select **Include current draft** to share the current simulation as a proposal. Inspect the preview, including the host, path, labels and any free text. Remove private details before copying. Discarding the report leaves your playground draft intact.
