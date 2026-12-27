@@ -16,7 +16,9 @@ Select **Cancellation** to [compare both paths](pattern-rules.md#compare-cancell
 
 Open **Checkout** to [compare the cart totals](pattern-rules.md#compare-checkout-defaults) offline. Clear **Support membership** in **Preselected extras** and watch today's total drop from $55 to $50. In **Explicit opt-in**, select the membership to bring the total from $40 to $45. **Reset** restores the current version's defaults. Leaving Checkout clears the cart selections.
 
-Return to **Cookie choices** to resume your draft. Reloading resets all four activities. Export any draft you want to keep before reloading.
+Choose **Urgency** to [test two deadlines](pattern-rules.md#test-two-deadlines) offline. **Advance time** moves both offers forward five minutes. **Simulate refresh** restarts only the misleading countdown without reloading the page. **Reset** or leaving and returning to Urgency restores both offers to noon.
+
+Return to **Cookie choices** to resume your draft. A browser reload resets all five activities and clears unsaved edits. Export any draft you want to keep before reloading.
 
 ## Prepare a report offline
 

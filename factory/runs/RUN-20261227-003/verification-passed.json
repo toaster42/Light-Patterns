@@ -1,0 +1,149 @@
+{
+  "runId": "RUN-20261227-003",
+  "specPath": "factory/specs/SPEC-010-artificial-urgency.md",
+  "specSha256": "cc52abc437005f7c67d9bdf9d35dd46a9e1a057f386432aa837d9acf42a91448",
+  "verifiedAtUtc": "2026-12-27T20:59:43Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "distribution",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Keyboard selection from Cookie choices, simulation labels, two named offers and shared controls. No purchase or navigation."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "Rendered controls reproduced timing table. Without refresh both offers expire exactly at 12:10. No wall clock timers."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Reducer tests cover repeated refresh and midnight. Reset and re-entry restore both offers."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Factual stock and dispatch comparisons checked against the fictional evidence in the UI."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Chromium and WebKit cold offline after sync. Checked requests, storage, cookie edits, reset and actual reload."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Keyboard and focus checks. Chrome accessibility tree exposes a polite atomic status. Nine rendered states across 1366px, 320px and Chrome 200% zoom. No physical screen reader test."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "README, rules, offline guide and introduction checked against production. Regression suites passed. Scoped diff excludes CI, SPEC-008 changes and extensions."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "file": "tests/playground/urgency.test.ts",
+      "testName": "refresh restarts only the misleading offer, even after expiry",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/urgency.test.ts on frozen stub failed with 12:00 instead of 12:05",
+      "negativeCase": "Repeated refresh never stacks time and never revives the fixed offer"
+    },
+    {
+      "file": "tests/playground/urgency.test.ts",
+      "testName": "both offers expire at the boundary and stay expired across midnight",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playground/urgency.test.ts on frozen stub failed with available true instead of false at expiry",
+      "negativeCase": "No revival at day 2 noon, no negative minutes"
+    },
+    {
+      "file": "tests/playground/studio.test.ts",
+      "testName": "playground is local, keyboard accessible and round-trips drafts",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts on pre-feature build failed with no visible focus on Urgency after Tab",
+      "negativeCase": "Expiry boundary and reset without real navigation"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "chromium cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts on pre-feature build failed with Chromium timeout waiting for Urgency",
+      "negativeCase": "Offline interaction without requests or saved selections"
+    },
+    {
+      "file": "tests/pwa/catalog.test.ts",
+      "testName": "webkit cold offline catalog, keyboard search, draft and privacy",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test --test-name-pattern='playground is local|cold offline catalog' tests/playground/studio.test.ts tests/pwa/catalog.test.ts on pre-feature build failed with WebKit timeout waiting for Urgency",
+      "negativeCase": "Offline interaction without requests or saved selections"
+    }
+  ]
+}

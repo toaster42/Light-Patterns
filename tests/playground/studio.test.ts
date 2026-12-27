@@ -351,6 +351,7 @@ test(
       const base = ["$40.00", "$0.00", "$0.00"];
       await checkCart(all, full);
       for (const item of [
+        button("Urgency"),
         button("Preselected extras"),
         button("Explicit opt-in"),
         button("Reset"),
@@ -380,6 +381,62 @@ test(
       await checkCart(all, full);
       await activate("Explicit opt-in");
       await checkCart(none, base);
+      await button("Checkout").focus();
+      await page.keyboard.press("Tab");
+      assert.ok(await button("Urgency").and(focus).isVisible());
+      await page.keyboard.press("Enter");
+      const urgency = page.getByRole("region", { name: "Urgency simulation" });
+      const summary = urgency.getByRole("status");
+      const misleading = urgency.getByRole("region", { name: "Misleading offer" });
+      const fixed = urgency.getByRole("region", { name: "Fixed offer" });
+      assert.equal(await summary.getAttribute("aria-atomic"), "true");
+      assert.equal(await urgency.locator("a, form, input").count(), 0);
+      assert.equal(await urgency.getByRole("button").count(), 3);
+      const claims = await urgency.innerText();
+      assert.match(claims, /Only 2 left[\s\S]*inventory record[\s\S]*4 in stock on May 8/i);
+      assert.match(claims, /17 people are viewing this[\s\S]*dispatch schedule[\s\S]*2 business days/i);
+      async function checkOffers(time: string, restarting: number, stable: number) {
+        assert.ok(await urgency.getByText("Simulated time " + time).isVisible());
+        assert.match(await fixed.innerText(), /Ends at 12:10/);
+        for (const [panel, minutes] of [[misleading, restarting], [fixed, stable]] as const) {
+          assert.ok(await panel.getByText("10% off").isVisible());
+          assert.ok(await panel.getByText(minutes + " minutes left", { exact: true }).isVisible());
+          assert.ok(await panel.getByText(minutes ? "Available" : "Expired", { exact: true }).isVisible());
+        }
+        const result = (m: number) => m ? m + " minutes left" : "expired";
+        assert.equal(await summary.textContent(),
+          time + ". Misleading offer, " + result(restarting) + ". Fixed offer, " + result(stable) + ".");
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+      async function clockAction(name: string) {
+        await button(name).press("Space");
+        assert.ok(await button(name).and(focus).isVisible());
+      }
+      await checkOffers("12:00", 10, 10);
+      for (const name of ["Advance time", "Simulate refresh", "Reset"]) {
+        await page.keyboard.press("Tab");
+        assert.ok(await button(name).and(focus).isVisible());
+      }
+      await page.setViewportSize({ width: 320, height: 900 });
+      await clockAction("Advance time");
+      await checkOffers("12:05", 5, 5);
+      await clockAction("Simulate refresh");
+      await checkOffers("12:05", 10, 5);
+      await clockAction("Advance time");
+      await checkOffers("12:10", 5, 0);
+      await clockAction("Advance time");
+      await checkOffers("12:15", 0, 0);
+      await clockAction("Simulate refresh");
+      await checkOffers("12:15", 10, 0);
+      await clockAction("Reset");
+      await checkOffers("12:00", 10, 10);
+      await clockAction("Advance time");
+      await clockAction("Advance time");
+      await checkOffers("12:10", 0, 0);
+      await activate("Checkout");
+      await activate("Urgency");
+      await checkOffers("12:00", 10, 10);
+      await page.setViewportSize({ width: 1280, height: 900 });
       await activate("Neutral wording");
       await checkPair([
         "Send me weekly tips",
