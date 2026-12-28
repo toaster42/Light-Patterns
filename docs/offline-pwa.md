@@ -30,6 +30,16 @@ Check the skip report before saving. For example, **Save 98 tracks with skip rep
 
 Preparation runs in memory. **Clear**, replacing the selection, leaving the page or reloading it discards the preview. Keep downloaded files private. Clearing the preview leaves them on your device. Recreating the playlists manually in YouTube Music requires a connection.
 
+## Review a transfer offline
+
+In step 3, choose **Try example** to compare eight fictional source items without an account. Select the studio recording of Southbound at A · 1 and choose **Confirm found**. Select source item 4, the second copy. It needs its own match. Select A · 2, a live recording, and choose **Mark uncertain** if you need to check the version.
+
+For your own review, choose **Open prepared list** and select the step 2 JSON (up to 32 MiB). Enter the [destination details](../patterns/youtube-music/import-library.md#review-your-transfer) yourself. Apply each decision before switching items. **Needs attention** shows unreviewed, uncertain and missing tracks.
+
+Choose **Save review** even if you have work left. Check that the download finished before leaving. Choose **Clear review**, then **Resume review** and open `light-patterns-review.json` or `light-patterns-example-review.json` (up to 64 MiB). The file includes your source, destination entries and decisions. You don't need to reopen step 2.
+
+Unsaved work is lost when you clear the review, leave or reload. Downloads stay on your device. Keep the readable JSON private and out of public contribution reports.
+
 ## Prepare a report offline
 
 After sync, choose **Prepare a report** in the catalog or playground. Preview your observations locally. Remove personal data, account links and tokens. Copy the text before closing the tab or applying an update. If clipboard access fails, use your device's copy command on the selected preview.

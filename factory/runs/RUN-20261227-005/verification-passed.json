@@ -1,0 +1,204 @@
+{
+  "runId": "RUN-20261227-005",
+  "specPath": "factory/specs/SPEC-012-playlist-transfer-review.md",
+  "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+  "verifiedAtUtc": "2026-12-28T07:56:18Z",
+  "commands": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0
+    },
+    {
+      "name": "install",
+      "command": "npm install",
+      "exitCode": 0
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "test",
+      "command": "npm run test:playground",
+      "exitCode": 0
+    },
+    {
+      "name": "offline",
+      "command": "npm run test:pwa",
+      "exitCode": 0
+    },
+    {
+      "name": "validate",
+      "command": "npm run validate",
+      "exitCode": 0
+    },
+    {
+      "name": "contributions",
+      "command": "npm run test:contributions",
+      "exitCode": 0
+    },
+    {
+      "name": "extension",
+      "command": "npm run test:extension",
+      "exitCode": 0
+    },
+    {
+      "name": "distribution",
+      "command": "npm run test:distribution",
+      "exitCode": 0
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "name": "playlists",
+      "command": "node --import tsx --test tests/playlists/*.test.ts",
+      "exitCode": 0
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "Homepage sync and cold entry in both engines. Synthetic demo and SPEC-011 list available without login."
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "Worked example 8 source occurrences including 2 preparation skips. All 15,625 assignments of statuses to tracks produced matching per-list and global sums."
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "Checked occupied destination conflicts, release and reuse, distinct playlist positions and two uncertain candidates."
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "Filtering, paging and editing preserve hidden decisions. Cancellation safety gate and checklist stay independent."
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "Single-file resume for personal and example modes. High tide marked missing leaves four needing attention."
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "Invalid kinds, versions, encoding, position gaps, invalid references, limits and conflicts rejected. No replacement on parse failure. Chromium simulated empty selection and cancel event, dismissed valid replacements for both inputs, then accepted a retry."
+    },
+    {
+      "id": "AC-7",
+      "status": "pass",
+      "evidence": "Offline checks, inert metadata and navigation cleanup. Synthetic data only."
+    },
+    {
+      "id": "AC-8",
+      "status": "pass",
+      "evidence": "Production keyboard, accessible status and responsive captures at desktop, 320px and Chrome 200% zoom. 50,000 entry stress check. No physical screen reader test."
+    },
+    {
+      "id": "AC-9",
+      "status": "pass",
+      "evidence": "Public guidance, catalog validation and regression suites. Scoped patch excludes CI, extension, SPEC-008 work and prior local runs."
+    }
+  ],
+  "reviewerApproved": true,
+  "qaApproved": true,
+  "testOracles": [
+    {
+      "file": "tests/playlists/review.test.ts",
+      "testName": "the partial example accounts for every occurrence before and after resume",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/review.test.ts on no-op reducer failed with empty totals instead of 8 source and 6 needing attention",
+      "negativeCase": "No duplicate collapse or inflated totals"
+    },
+    {
+      "file": "tests/playlists/review.test.ts",
+      "testName": "only a confirmed match reserves an occurrence and reset releases it",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/review.test.ts on no-op reducer failed with no error for duplicate assignment",
+      "negativeCase": "Double reservation leaves prior choices intact"
+    },
+    {
+      "file": "tests/playlists/review.test.ts",
+      "testName": "same-named and empty playlists keep independent identities across edits",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/review.test.ts on no-op reducer failed with undefined empty playlist count",
+      "negativeCase": "Playlist identity independent of label"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "one file restores the partial review and keeps prepared and sample modes distinct",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/reviewFiles.test.ts on parse-only stub failed with empty MIME instead of application/json",
+      "negativeCase": "Wrong file kind rejected"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "prepared input requires dense original positions, valid metadata and skip reasons",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/reviewFiles.test.ts on parse-only stub failed with malformed positions accepted",
+      "negativeCase": "No gaps, invalid flags or extra metadata"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "invalid references, double assignments and decisions on skips cannot resume",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/reviewFiles.test.ts on parse-only stub failed with missing decisions accepted",
+      "negativeCase": "Unknown states, missing decisions and invalid links rejected"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "reject oversize files before reading and enforce the source limit including skips",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/reviewFiles.test.ts on parse-only stub failed with SyntaxError instead of 32 MiB size diagnostic",
+      "negativeCase": "Reject before reading above limit"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "invalid encoding and parser errors never echo private text",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/playlists/reviewFiles.test.ts on parse-only stub failed with malformed UTF-8 accepted",
+      "negativeCase": "No echo of private input"
+    },
+    {
+      "file": "tests/pwa/transferReview.test.ts",
+      "testName": "chromium reviews and resumes playlist transfers offline",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/pwa/transferReview.test.ts on pre-feature build failed with 3000ms timeout waiting for Review transfer",
+      "negativeCase": "No automatic confirmation or unintended account actions, preserve private state on invalid input"
+    },
+    {
+      "file": "tests/pwa/transferReview.test.ts",
+      "testName": "webkit reviews and resumes playlist transfers offline",
+      "redStateObserved": true,
+      "passAfterFix": true,
+      "redStateEvidence": "node --import tsx --test tests/pwa/transferReview.test.ts on pre-feature build failed with 3000ms timeout waiting for Review transfer",
+      "negativeCase": "No automatic confirmation or unintended account actions, preserve private state on invalid input"
+    }
+  ]
+}

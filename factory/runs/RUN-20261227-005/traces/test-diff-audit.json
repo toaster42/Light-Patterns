@@ -1,0 +1,56 @@
+{
+  "newTestFiles": [
+    "tests/playlists/review.test.ts",
+    "tests/playlists/reviewFiles.test.ts",
+    "tests/pwa/transferReview.test.ts"
+  ],
+  "inspectedTestFiles": [
+    "tests/playlists/review.test.ts",
+    "tests/playlists/reviewFiles.test.ts",
+    "tests/pwa/transferReview.test.ts"
+  ],
+  "newTestFunctions": [
+    {
+      "file": "tests/playlists/review.test.ts",
+      "testName": "the partial example accounts for every occurrence before and after resume"
+    },
+    {
+      "file": "tests/playlists/review.test.ts",
+      "testName": "only a confirmed match reserves an occurrence and reset releases it"
+    },
+    {
+      "file": "tests/playlists/review.test.ts",
+      "testName": "same-named and empty playlists keep independent identities across edits"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "one file restores the partial review and keeps prepared and sample modes distinct"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "prepared input requires dense original positions, valid metadata and skip reasons"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "invalid references, double assignments and decisions on skips cannot resume"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "reject oversize files before reading and enforce the source limit including skips"
+    },
+    {
+      "file": "tests/playlists/reviewFiles.test.ts",
+      "testName": "invalid encoding and parser errors never echo private text"
+    },
+    {
+      "file": "tests/pwa/transferReview.test.ts",
+      "testName": "chromium reviews and resumes playlist transfers offline"
+    },
+    {
+      "file": "tests/pwa/transferReview.test.ts",
+      "testName": "webkit reviews and resumes playlist transfers offline"
+    }
+  ],
+  "hardViolations": [],
+  "notes": "Model tests failed on no-op reducer, file tests on parse-only stub and browser cases against pre-feature production build."
+}

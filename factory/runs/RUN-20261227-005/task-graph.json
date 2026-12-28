@@ -1,0 +1,364 @@
+{
+  "stack_profile": {
+    "host_hint": "t3_code",
+    "install_cmd": "npm install",
+    "build_cmd": "npm run build",
+    "lint_cmd": "npm run lint",
+    "typecheck_cmd": "npx tsc --noEmit",
+    "test_cmd": "npm run test:playground"
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "context": {
+            "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+            "exclusions": [
+              "No real data, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "transforms/spotify-to-yt-music.js",
+                "sha256": "1d72a20f1b5018b37fca9412d47e86ce15fb70bac96b5ce3944c32eb09bd53f5"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "9c385ffd679aa2b2d21d8f48ce7fa46124c10295a7ef299218a97a25fef15e46"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-012-playlist-transfer-review.md",
+                "sha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "1e8123c33c0944533f90201fef57b1b61bbdfe4b8c0da5810696577648d8dd8f"
+              },
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7e714f5dff704d964beb7bf7a12096c0384aaa72a049386dfe3cc57929774d8f"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "owned_paths": [
+            "src/components/runner/transferReview.ts",
+            "src/components/runner/reviewSample.ts",
+            "tests/playlists/review.test.ts"
+          ],
+          "id": "T-01",
+          "title": "model, contract and fixtures",
+          "instructions": "model, contract and fixtures per approved SPEC-012",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5"
+          ],
+          "depends_on": []
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        {
+          "context": {
+            "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+            "exclusions": [
+              "No real data, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "transforms/spotify-to-yt-music.js",
+                "sha256": "1d72a20f1b5018b37fca9412d47e86ce15fb70bac96b5ce3944c32eb09bd53f5"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "9c385ffd679aa2b2d21d8f48ce7fa46124c10295a7ef299218a97a25fef15e46"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-012-playlist-transfer-review.md",
+                "sha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "1e8123c33c0944533f90201fef57b1b61bbdfe4b8c0da5810696577648d8dd8f"
+              },
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7e714f5dff704d964beb7bf7a12096c0384aaa72a049386dfe3cc57929774d8f"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "owned_paths": [
+            "src/components/runner/review.worker.ts",
+            "src/components/runner/reviewFiles.ts",
+            "tests/playlists/reviewFiles.test.ts"
+          ],
+          "id": "T-02",
+          "title": "local file processing",
+          "instructions": "local file processing per approved SPEC-012",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-5",
+            "AC-6",
+            "AC-7"
+          ],
+          "depends_on": [
+            "T-01"
+          ]
+        },
+        {
+          "context": {
+            "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+            "exclusions": [
+              "No real data, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "transforms/spotify-to-yt-music.js",
+                "sha256": "1d72a20f1b5018b37fca9412d47e86ce15fb70bac96b5ce3944c32eb09bd53f5"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "9c385ffd679aa2b2d21d8f48ce7fa46124c10295a7ef299218a97a25fef15e46"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-012-playlist-transfer-review.md",
+                "sha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "1e8123c33c0944533f90201fef57b1b61bbdfe4b8c0da5810696577648d8dd8f"
+              },
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7e714f5dff704d964beb7bf7a12096c0384aaa72a049386dfe3cc57929774d8f"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "owned_paths": [
+            "src/components/runner/MigrationRunner.tsx",
+            "src/components/runner/TransferReview.tsx",
+            "src/components/runner/review.module.css"
+          ],
+          "id": "T-03",
+          "title": "accessible comparison",
+          "instructions": "accessible comparison per approved SPEC-012",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8",
+            "AC-9"
+          ],
+          "depends_on": [
+            "T-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        {
+          "context": {
+            "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+            "exclusions": [
+              "No real data, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "transforms/spotify-to-yt-music.js",
+                "sha256": "1d72a20f1b5018b37fca9412d47e86ce15fb70bac96b5ce3944c32eb09bd53f5"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "9c385ffd679aa2b2d21d8f48ce7fa46124c10295a7ef299218a97a25fef15e46"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-012-playlist-transfer-review.md",
+                "sha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "1e8123c33c0944533f90201fef57b1b61bbdfe4b8c0da5810696577648d8dd8f"
+              },
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7e714f5dff704d964beb7bf7a12096c0384aaa72a049386dfe3cc57929774d8f"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "owned_paths": [
+            "tests/pwa/transferReview.test.ts"
+          ],
+          "id": "T-04",
+          "title": "production browser coverage",
+          "instructions": "production browser coverage per approved SPEC-012",
+          "acceptance_criteria": [
+            "AC-1",
+            "AC-2",
+            "AC-3",
+            "AC-4",
+            "AC-5",
+            "AC-6",
+            "AC-7",
+            "AC-8",
+            "AC-9"
+          ],
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        },
+        {
+          "context": {
+            "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+            "exclusions": [
+              "No real data, account access, uploads, external actions, CI edits, SPEC-008 changes, publishing or extension changes"
+            ],
+            "contracts": [
+              {
+                "path": "schemas/migration.schema.ts",
+                "sha256": "02563033af0b056d81492f59e5c6c3cc741d9334a46295ef11cd8f7df72bad3a"
+              },
+              {
+                "path": "transforms/spotify-to-yt-music.js",
+                "sha256": "1d72a20f1b5018b37fca9412d47e86ce15fb70bac96b5ce3944c32eb09bd53f5"
+              }
+            ],
+            "terminology": [
+              {
+                "path": "factory/knowledge/GLOSSARY.md",
+                "sha256": "9c385ffd679aa2b2d21d8f48ce7fa46124c10295a7ef299218a97a25fef15e46"
+              }
+            ],
+            "decisions": [
+              {
+                "path": "factory/specs/SPEC-012-playlist-transfer-review.md",
+                "sha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699"
+              },
+              {
+                "path": "factory/knowledge/ROADMAP.md",
+                "sha256": "1e8123c33c0944533f90201fef57b1b61bbdfe4b8c0da5810696577648d8dd8f"
+              },
+              {
+                "path": "factory/specs/SPEC-011-local-playlist-preparation.md",
+                "sha256": "7e714f5dff704d964beb7bf7a12096c0384aaa72a049386dfe3cc57929774d8f"
+              }
+            ],
+            "lessons": [
+              {
+                "path": "factory/lessons/raw/20261224-210555-9e887b-testing-playwright.json",
+                "sha256": "f546ab8fbe79b828dbece66adcdbb2d690dff0a66625f0fd5a006cc6c330b45c"
+              },
+              {
+                "path": "factory/lessons/raw/20261224-220703-2578d4-testing-chromium.json",
+                "sha256": "c473198dd8f5048a39a0429d905f6a9a8ce084e76314c412a0863ddb581c9416"
+              }
+            ]
+          },
+          "owned_paths": [
+            "README.md",
+            "docs/offline-pwa.md",
+            "migrations/spotify-to-yt-music.yaml",
+            "patterns/youtube-music/import-library.md"
+          ],
+          "id": "T-05",
+          "title": "reader guidance",
+          "instructions": "reader guidance per approved SPEC-012",
+          "acceptance_criteria": [
+            "AC-9"
+          ],
+          "depends_on": [
+            "T-02",
+            "T-03"
+          ]
+        }
+      ]
+    }
+  ],
+  "runId": "RUN-20261227-005",
+  "spec_id": "SPEC-012",
+  "specSha256": "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+  "target_project": ".",
+  "base_head_ref": "77c9e1ede416e6fa38f730004f303959e155f429dba79347aae3572ac656e73e"
+}

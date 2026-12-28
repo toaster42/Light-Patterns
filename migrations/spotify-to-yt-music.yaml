@@ -26,7 +26,7 @@ steps:
     pattern_ref: youtube-music/import-library
     optional: false
     destructive: false
-    notes: Recreate the playlists yourself in YouTube Music. Compare each result with the original before deciding whether to keep Spotify.
+    notes: Recreate playlists yourself in YouTube Music. Compare recordings manually with Review transfer, then save a private review file to resume later. You can practice offline without an account.
 
   - kind: pattern
     id: cancel-spotify

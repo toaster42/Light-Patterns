@@ -34,7 +34,7 @@ The [Spotify migration](../../migrations/spotify-to-yt-music.yaml) now prepares 
 
 | Proposed milestone | Reader outcome | Evidence needed to move on |
 | --- | --- | --- |
-| SPEC-012 · Review the transfer | Use the prepared list alongside YouTube Music. Mark tracks found, uncertain, missing or intentionally skipped. Save a local report and resume it later. | A mixed sample reconciles every entry, including duplicates and alternate recordings. Unresolved items remain visible. A manual path works without giving Light Patterns account access. |
+| [SPEC-012](../specs/SPEC-012-playlist-transfer-review.md) · Review the transfer (draft) | Compare the prepared list manually, try a fictional destination or record observations from your own comparison. Save and reopen a private review file. | Account for every source position, including duplicates and preparation skips. Keep uncertain and missing recordings visible. No account is required. |
 | SPEC-013 · Check the migration end to end | See which steps someone actually tested, where they worked and what remains uncertain. Finish without canceling, or open the separate cancellation guide after checking the backup and destination. | Walk the route with a consenting tester and record redacted, dated evidence per step and account scope. Keep untested steps labeled. A sample run cannot verify a live service. Check that skipping cancellation works and that the app never changes an account. |
 
 **Decision after SPEC-013** — If the transfer loses entries or a tester cannot follow it, fix the first failing step before adding another service. If live testing is unavailable, publish the remaining gaps and retain the untested status. No account access or cancellation is authorized by this plan.

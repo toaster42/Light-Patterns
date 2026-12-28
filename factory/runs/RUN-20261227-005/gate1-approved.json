@@ -1,0 +1,10 @@
+{
+    "runId":  "RUN-20261227-005",
+    "specPath":  "factory/specs/SPEC-012-playlist-transfer-review.md",
+    "specSha256":  "d63193eb043e7afed35088845cf6bfce6216d55a1c54904c9e9212181b11e699",
+    "targetProject":  ".",
+    "approvedAtUtc":  "2026-12-28T07:44:43Z",
+    "approvalMode":  "standard",
+    "decisionBasis":  "human",
+    "approvedBy":  "user"
+}
