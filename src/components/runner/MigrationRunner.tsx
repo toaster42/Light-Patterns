@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "@/components/CatalogLink";
 import type { Migration } from "../../../schemas/migration.schema";
 import PlaylistPreparation from "./PlaylistPreparation";
+import TransferReview from "./TransferReviewPanel";
 
 export interface ResolvedStep {
   step: Migration["steps"][number];
@@ -155,6 +156,8 @@ export function MigrationRunner({ steps }: { steps: ResolvedStep[] }) {
                   <code>{step.output_format}</code> (<code>{step.script_ref}</code>)
                 </span>
               )}
+              {step.kind === "pattern" && step.id === "import-yt-music" &&
+                step.pattern_ref === "youtube-music/import-library" && <TransferReview />}
             </div>
           </li>
         );

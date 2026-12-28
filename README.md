@@ -39,7 +39,9 @@ Open the [Spotify to YouTube Music migration](https://light-patterns.vercel.app/
 
 For your own playlists, keep the original Spotify ZIP, extract it locally and choose one `Playlist1.json` file. Review the tracks and skips before saving a private JSON copy. Nothing is uploaded. The tool reads playlist metadata only. Liked songs from `YourLibrary.json` and audio are outside its scope.
 
-You can stop after saving. To continue, use the list as a reference to recreate playlists manually in YouTube Music. Light Patterns makes no account changes. The end-to-end migration remains untested.
+You can stop after saving. To continue, recreate playlists manually in YouTube Music. In step 3, **Review transfer** lets you compare each recording and track missing or uncertain copies. Choose **Try example** to practice without an account or **Open prepared list** to use your step 2 JSON.
+
+Choose **Save review** before leaving. You can [resume offline](docs/offline-pwa.md#review-a-transfer-offline) from this private file alone. Light Patterns records your decisions and makes no account changes. The end-to-end migration remains untested.
 
 ## Try the browser companion
 
